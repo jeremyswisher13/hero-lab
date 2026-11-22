@@ -3846,7 +3846,7 @@ video { max-width:100%; }
   display: flex;
   align-items: center;
   gap: clamp(20px, 3vw, 44px);
-  margin-top: 28px;
+  margin-top: 18px;
 }
 
 .app-feature-download p {
@@ -3855,8 +3855,7 @@ video { max-width:100%; }
   font-size: .875rem;
 }
 
-.app-feature-badge,
-.app-feature-details {
+.app-feature-badge {
   display: table;
 }
 
@@ -3867,8 +3866,12 @@ video { max-width:100%; }
 }
 
 .app-feature-details {
-  padding-block: 10px;
-  font-size: .875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 44px;
+  margin-top: .5rem;
+  font-size: 1.05rem;
   font-weight: 650;
   color: #155e69;
   text-decoration: underline;
@@ -3893,51 +3896,28 @@ video { max-width:100%; }
   font-size: .75rem;
 }
 
-.app-feature-screens {
-  display: flex;
-  align-self: center;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 3.5%;
-  height: clamp(390px, 36vw, 480px);
-  overflow: hidden;
-  border-radius: 8px;
-  background: linear-gradient(145deg, #c8e8e6 0%, #d8ebe5 54%, #a5cece 100%);
-}
-
-.app-feature-screens img {
+.app-feature-photo {
   display: block;
+  border-radius: 8px;
+}
+
+.app-feature-photo img {
+  display: block;
+  width: 100%;
   height: auto;
-  border: 3px solid #294448;
-  border-radius: 30px;
-  box-shadow: 0 16px 32px #153f472b;
+  border-radius: inherit;
 }
 
-.app-screen-today {
-  width: 43%;
-  max-width: 253px;
-  margin-top: 32px;
+@media (max-width: 1024px), (pointer: coarse) {
+  .app-feature-qr {
+    display: none;
+  }
 }
 
-.app-screen-plan {
-  width: 39%;
-  max-width: 225px;
-  margin-top: 95px;
-}
-
-@media (max-width: 800px) {
+@media (max-width: 720px) {
   .app-feature-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
-  }
-
-  .app-feature-screens {
-    height: clamp(265px, 62vw, 400px);
-    min-height: 0;
-  }
-
-  .app-feature-qr {
-    display: none;
   }
 }
 
@@ -3970,20 +3950,4 @@ video { max-width:100%; }
     margin-top: 20px;
   }
 
-  .app-feature-download {
-    margin-top: 20px;
-  }
-
-  .app-feature-screens img {
-    border-width: 2px;
-    border-radius: 20px;
-  }
-
-  .app-screen-today {
-    margin-top: 16px;
-  }
-
-  .app-screen-plan {
-    margin-top: 48px;
-  }
 }

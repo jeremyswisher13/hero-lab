@@ -55,7 +55,7 @@ a:hover { text-decoration-thickness: 2px; }
 .wordmark, .desktop-nav a, .mobile-web-link { text-decoration: none; color: var(--ink); }
 .wordmark { display: inline-flex; align-items: center; gap: .65rem; font-size: clamp(1.3rem, 1.85vw, 1.8rem); line-height: 1; letter-spacing: -.045em; }
 .wordmark strong { font-weight: 780; }
-.brand-mark { width: 1.35em; height: 1.35em; background: currentColor; mask: url("assets/hero-mark.png") center / contain no-repeat; -webkit-mask: url("assets/hero-mark.png") center / contain no-repeat; }
+.brand-mark { width: 1.35em; height: 1.35em; background: currentColor; mask: url("assets/hero-mark-96.webp") center / contain no-repeat; -webkit-mask: url("assets/hero-mark-96.webp") center / contain no-repeat; }
 .desktop-nav { display: flex; gap: clamp(1.5rem, 3vw, 3.1rem); }
 .desktop-nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .desktop-nav a[aria-current], .desktop-nav a:hover, .mobile-web-link:hover { text-decoration: underline; text-underline-offset: .5em; text-decoration-color: var(--brass); text-decoration-thickness: 2px; }
@@ -127,7 +127,7 @@ main, .footer { max-width: 1680px; margin-inline: auto; }
   .lock-section, .sample-section, .sleep-section, .resources { margin-inline: 5.5rem; }
   .footer { max-width: 1504px; margin-inline: auto; }
 }
-@media (max-width: 700px) {
+@media (max-width: 1024px), (max-width: 1440px) and (any-pointer: coarse) {
   .masthead { position: relative; z-index: 1; background: #0a1521; color: white; }
   .masthead-inner { min-height: 3.6rem; border: 0; }
   .wordmark, .mobile-web-link { color: #fff; }
@@ -145,12 +145,26 @@ main, .footer { max-width: 1680px; margin-inline: auto; }
   .hero-deck { max-width: 23rem; font: 400 clamp(1rem, 4.2vw, 1.2rem)/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; margin-top: .85rem; color: white; }
   .hero-actions { margin-top: 1.25rem; }
   .store-badge img { height: 44px; }
+  .lock-example img { border-radius: .85rem; }
+}
+/* Give the wider touch layout space for the window view and a readable sample card. */
+@media (min-width: 701px) and (max-width: 1024px), (min-width: 701px) and (max-width: 1440px) and (any-pointer: coarse) {
+  .masthead-inner { min-height: 4rem; }
+  .hero-photo img { object-position: 50% 62%; }
+  .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(7 16 29 / 78%), transparent 77%); }
+  .hero-copy { display: grid; justify-items: start; align-content: center; min-height: clamp(25rem, 43vw, 33rem); padding-block: 2.75rem; }
+  .hero h1 { font-size: clamp(4.75rem, 7.8vw, 6.75rem); }
+  .hero-name { font-size: .8rem; }
+  .hero-deck { max-width: 26rem; }
+  .lock-copy h2 { font-size: clamp(2.5rem, 4.9vw, 4.1rem); }
+  .lock-section { padding-block: clamp(2rem, 4vw, 3.5rem); }
+}
+@media (max-width: 700px) {
   .lock-section, .sample-section, .sleep-section, .resources { grid-template-columns: 1fr; }
   .lock-section { display: flex; flex-direction: column; align-items: stretch; gap: 1rem; padding-block: 2rem; border-top: 0; }
   .lock-copy, .lock-note { align-self: stretch; margin: 0; }
   .lock-copy h2 { font: 650 clamp(1.65rem, 6.5vw, 2.5rem)/1.07 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: -.045em; }
   .lock-copy .label { margin-bottom: .6rem; }
-  .lock-example img { border-radius: .85rem; }
   .lock-note p { font-size: .94rem; }
   .sample-section, .sleep-section, .resources { gap: 1.6rem; padding-block: 2.6rem; }
   .sample-intro h2, .sleep-copy h2 { margin-block: .65rem 1rem; }

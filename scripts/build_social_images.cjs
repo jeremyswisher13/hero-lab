@@ -5,7 +5,8 @@ const path = require('node:path');
 const { Resvg } = require('@resvg/resvg-js');
 const root = path.resolve(__dirname, '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'link-previews.json'), 'utf8'));
-const images = [...new Set(manifest.map(entry => entry.image))];
+// The native SVG artwork renders to PNG. The app preview is a finished JPEG.
+const images = [...new Set(manifest.filter(entry => entry.type === 'image/png').map(entry => entry.image))];
 for (const image of images) {
   const output = path.join(root, image.replace(/^\//, ''));
   const key = path.basename(output).replace(/-\d{8}\.png$/, '');

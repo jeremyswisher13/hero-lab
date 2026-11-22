@@ -9,6 +9,15 @@
     "type": "image/png"
   },
   {
+    "path": "app/index.html",
+    "title": "HERO: Recovery & Performance | Athlete Travel Planner",
+    "image": "app/og/hero-travel-planner.jpg",
+    "alt": "HERO Lab’s “Arrive ready to perform” headline beside a travel bag and an iPhone showing the Los Angeles to New York trip plan.",
+    "width": 1200,
+    "height": 630,
+    "type": "image/jpeg"
+  },
+  {
     "path": "faq.html",
     "title": "Athlete Research: Frequently Asked Questions",
     "image": "images/social/lab-20261106.png",

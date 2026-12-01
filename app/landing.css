@@ -74,7 +74,7 @@ main, .footer { max-width: 1680px; margin-inline: auto; }
 .store-badge img { height: clamp(2.75rem, 3.65vw, 3.6rem); width: auto; }
 .desktop-web-link, .text-link, .resource-links a { font-weight: 600; }
 .desktop-web-link { font-size: clamp(.98rem, 1.35vw, 1.25rem); }
-.lock-section, .sample-section, .sleep-section, .resources, .footer { margin-inline: var(--gutter); border-top: 1px solid var(--rule); }
+.lock-section, .reel-section, .sample-section, .sleep-section, .resources, .footer { margin-inline: var(--gutter); border-top: 1px solid var(--rule); }
 .lock-section {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -90,8 +90,13 @@ main, .footer { max-width: 1680px; margin-inline: auto; }
 .lock-note { grid-area: 2 / 1; align-self: start; margin-top: 1.15rem; }
 .lock-note p, .sample-intro > p:last-child, .sleep-copy > p:last-child, .resources p { max-width: 47ch; color: var(--muted); }
 .text-link { display: inline-block; margin-top: .9rem; }
-.sample-section, .sleep-section { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(2rem, 4vw, 4rem); padding-block: clamp(3rem, 6vw, 6rem); scroll-margin-top: 1rem; }
-.sample-intro h2, .sleep-copy h2 { margin: .9rem 0 1.35rem; font-size: clamp(3rem, 5.15vw, 5.4rem); line-height: .98; letter-spacing: -.035em; }
+.reel-section, .sample-section, .sleep-section { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(2rem, 4vw, 4rem); padding-block: clamp(3rem, 6vw, 6rem); scroll-margin-top: 1rem; }
+.reel-copy h2, .sample-intro h2, .sleep-copy h2 { margin: .9rem 0 1.35rem; font-size: clamp(3rem, 5.15vw, 5.4rem); line-height: .98; letter-spacing: -.035em; }
+.reel-section { align-items: center; }
+.reel-copy h2 { max-width: 12ch; }
+.reel-copy p:not(.label) { max-width: 43ch; color: var(--muted); }
+.reel-credit { margin-top: 1.25rem; font-size: .875rem; }
+.reel-player { display: block; justify-self: center; width: min(100%, 18rem); height: auto; aspect-ratio: 9 / 16; border-radius: .75rem; background: #000; }
 .day-picker { position: relative; margin: 0 0 1.6rem; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
 .day-picker legend { padding: 0; margin-bottom: .65rem; font-size: .875rem; font-weight: 600; }
 .day-picker label { padding: .65rem .95rem; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; border: 1px solid #9baba3; border-radius: 2rem; font-size: .9rem; }
@@ -160,14 +165,14 @@ main, .footer { max-width: 1680px; margin-inline: auto; }
   .lock-section { padding-block: clamp(2rem, 4vw, 3.5rem); }
 }
 @media (max-width: 700px) {
-  .lock-section, .sample-section, .sleep-section, .resources { grid-template-columns: 1fr; }
+  .lock-section, .reel-section, .sample-section, .sleep-section, .resources { grid-template-columns: 1fr; }
   .lock-section { display: flex; flex-direction: column; align-items: stretch; gap: 1rem; padding-block: 2rem; border-top: 0; }
   .lock-copy, .lock-note { align-self: stretch; margin: 0; }
   .lock-copy h2 { font: 650 clamp(1.65rem, 6.5vw, 2.5rem)/1.07 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: -.045em; }
   .lock-copy .label { margin-bottom: .6rem; }
   .lock-note p { font-size: .94rem; }
-  .sample-section, .sleep-section, .resources { gap: 1.6rem; padding-block: 2.6rem; }
-  .sample-intro h2, .sleep-copy h2 { margin-block: .65rem 1rem; }
+  .reel-section, .sample-section, .sleep-section, .resources { gap: 1.6rem; padding-block: 2.6rem; }
+  .reel-copy h2, .sample-intro h2, .sleep-copy h2 { margin-block: .65rem 1rem; }
   .day-picker { margin-bottom: 1rem; }
   .day-picker label { padding-inline: .72rem; }
   .resources { gap: 2.35rem; }

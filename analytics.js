@@ -515,7 +515,7 @@
     if (!target || !/^(A|BUTTON)$/.test(target.tagName) || target.disabled) return;
     if (page[0] === 'summit' && target.tagName === 'A' && target.getAttribute('href') === summitInterestForm) {
       var placement = target.getAttribute('data-summit-interest');
-      if (placement === 'hero' || placement === 'footer') send('summit-interest:' + placement, page[1], true);
+      if (placement === 'header' || placement === 'hero' || placement === 'footer') send('summit-interest:' + placement, page[1], true);
       return;
     }
     var kind = target.getAttribute('data-analytics');

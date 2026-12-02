@@ -1627,25 +1627,32 @@ test('November issue, archive and Summit organic visits retain canonical page co
   }
 });
 
-test('the two Summit form links each emit one consented outbound event with fixed page and placement', () => {
+test('the three Summit form links describe the new tab and each emit one consented event with fixed placement', () => {
   const f = accept(boot({location: {pathname: '/summit/', search: newsletterQuery(NOVEMBER_SUBJECT) + '&token=private-token'}}));
   const html = fs.readFileSync(path.join(root, 'summit/index.html'), 'utf8');
-  const anchors = f.document.createElement('div');
-  anchors.innerHTML = (html.match(/<a\b[^>]*>[\s\S]*?<\/a>/gi) || []).join('');
-  f.document.body.append(anchors);
-  const links = anchors.querySelectorAll('a[data-summit-interest]');
-  assert.deepEqual(links.map(link => link.getAttribute('data-summit-interest')), ['hero', 'footer']);
+  const content = f.document.createElement('div');
+  content.innerHTML = html.match(/<body>([\s\S]*)<\/body>/)[1];
+  f.document.body.append(content);
+  const links = content.querySelectorAll('a[data-summit-interest]');
+  const placements = ['header', 'hero', 'footer'];
+  assert.deepEqual(links.map(link => link.getAttribute('data-summit-interest')), placements);
+  assert.equal(links[0], content.querySelector('header a.header-cta'));
+  assert.match(links[0].textContent, /^Join the interest list/);
   const view = pageviews(f)[0][2];
   assert.equal(view.page_id, 'summit');
   assert.equal(view.page_location, 'https://herolabsportsmedicine.com/summit/');
   assert.equal(view.campaign_id, 'hero_brief_2026_11');
   for (const link of links) {
     assert.equal(link.getAttribute('href'), SUMMIT_FORM);
+    assert.equal(link.getAttribute('target'), '_blank');
+    assert.deepEqual(link.getAttribute('rel').split(/\s+/).sort(), ['noopener', 'noreferrer']);
+    const hint = f.document.getElementById(link.getAttribute('aria-describedby'));
+    assert.match(hint.textContent, /opens in a new tab/i);
     const target = link.querySelector('span') || link;
     target.dispatchEvent({type: 'auxclick', isTrusted: true, button: 1, bubbles: true});
     link.click();
   }
-  assert.deepEqual(customEvents(f), ['hero', 'footer'].map(action_id =>
+  assert.deepEqual(customEvents(f), placements.map(action_id =>
     ['event', 'hero_summit_form_click', {...view, action_id}]));
   assert.doesNotMatch(JSON.stringify([f.calls(), f.storageWrites, f.sessionWrites]), /docs\.google|viewform|private-token|utm_|smarter recovery/);
 });
@@ -1673,8 +1680,10 @@ test('Summit form clicks require the Summit page, a trusted click, an approved p
 test('Summit clicks wait for consent and tag readiness and stop after withdrawal', () => {
   const f = boot({location: {pathname: '/summit/', search: newsletterQuery(NOVEMBER_SUBJECT)}});
   const suppressedClick = () => {
-    const link = clickLink(f, SUMMIT_FORM, {summitPlacement: 'hero', noRead: true});
-    assert.equal(link.hrefReads, 0);
+    for (const summitPlacement of ['header', 'hero', 'footer']) {
+      const link = clickLink(f, SUMMIT_FORM, {summitPlacement, noRead: true});
+      assert.equal(link.hrefReads, 0);
+    }
     assert.deepEqual(customEvents(f), []);
   };
   suppressedClick();

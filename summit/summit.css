@@ -943,6 +943,10 @@ h1>span {
   font-weight:550
 }
 
+.footer-links .hero-analytics-preferences :focus-visible {
+  outline-color:var(--teal)
+}
+
 .hero-copy,.signup-area {
   min-width:0
 }

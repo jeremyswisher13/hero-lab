@@ -239,10 +239,11 @@ For the weekly Summit check, use the same complete dates in the GA4 property's
 reporting time zone and in the private interest-form responses. Filter GA4 to
 the exact page path `/summit/`. Report `page_view` and
 `hero_summit_form_click` event counts separately. The existing `action_id`
-dimension distinguishes the top button (`hero`) and bottom button (`footer`).
-Each button can count once per consenting page visit. Either button opens the
-same form. Count first-time, consenting interest-list contacts by submission
-date, deduplicating across prior responses and excluding known tests. Report
+dimension identifies the link in the header (`header`), the introduction
+(`hero`), or the signup section (`footer`). All three open the same form.
+Each link can count once per consenting page visit. Count first-time,
+consenting interest-list contacts by submission date, deduplicating across
+prior responses and excluding known tests. Report
 these counts alongside one another. Clicks and form responses cover different
 people, so their ratio is not a verified completion rate. Mark dates before
 tracking began or for which GA data is unavailable as unmeasured.

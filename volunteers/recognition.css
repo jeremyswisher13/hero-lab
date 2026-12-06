@@ -1,0 +1,123 @@
+/* Shared site styles draw the fixed navigation and footer. */
+.volunteer-page main {
+  padding-top: var(--navbar-height);
+}
+
+.volunteer-page .nav-study-link [aria-hidden] {
+  font-family: "DejaVu Sans", "Segoe UI Symbol", Arial, sans-serif;
+}
+
+@media (min-width: 54em) and (max-width: 60em) {
+  .volunteer-page .nav-container { gap: 12px; }
+  .volunteer-page .nav-links { gap: 8px; }
+}
+
+@media (max-width: 54em) {
+  .volunteer-page .navbar .nav-links.active { display: flex; }
+}
+.recognition {
+  color: #102e38;
+  background: #fff;
+}
+
+.recognition-wrap {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.recognition-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(108deg, #0a192a 0%, #0c3547 64%, #105460 100%);
+}
+
+.recognition-hero .recognition-wrap {
+  position: relative;
+  padding-block: clamp(52px, 6.5vw, 90px);
+}
+
+.recognition-kicker {
+  display: flex;
+  color: #9be1e4;
+  align-items: center;
+  gap: 12px;
+  font-size: .75rem;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.recognition-kicker::before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: currentColor;
+}
+
+.recognition h1 {
+  margin: 18px 0 16px;
+  max-width: 18ch;
+  color: #fff;
+  font-size: clamp(2.65rem, 5.2vw, 4.25rem);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.recognition-intro {
+  max-width: 52ch;
+  margin: 0;
+  color: #dce9ec;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.65;
+}
+
+/* A quiet track bend, drawn in CSS so it scales without an image request. */
+.track-detail {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 51%;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, #000 23%);
+}
+.track-bend {
+  position: absolute;
+  right: -230px;
+  top: 25%;
+  width: clamp(520px, 50vw, 845px);
+  height: clamp(270px, 26vw, 418px);
+  transform: rotate(-23deg);
+  border: 1px solid #a6e2dd;
+  border-radius: 999px;
+  opacity: .23;
+}
+.track-bend i {
+  position: absolute;
+  inset: calc(var(--lane) * 14px);
+  border: 1px solid #a6e2dd;
+  border-radius: 999px;
+}
+
+@media (max-width: 54em) {
+  .track-detail { inset-inline-start: 55%; }
+}
+
+@media (max-width: 42em) {
+  .recognition-wrap { padding-inline: 20px; }
+  .recognition-hero .recognition-wrap { padding-block: 48px 46px; }
+  .recognition h1 { max-width: 14ch; }
+  .recognition-intro { max-width: 40ch; }
+  .track-detail { inset-inline-start: 68%; opacity: .55; }
+  .track-bend { right: -358px; top: 38%; }
+}
+
+@media (forced-colors: active) {
+  .recognition-kicker::before { background: CanvasText; }
+  .track-detail { display: none; }
+}

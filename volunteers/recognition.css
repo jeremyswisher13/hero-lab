@@ -117,7 +117,160 @@
   .track-bend { right: -358px; top: 38%; }
 }
 
+.recognition-feature {
+  padding-block: clamp(32px, 4.8vw, 68px);
+  background: #f1f7f7;
+}
+
+.honoree-card {
+  display: grid;
+  grid-template-columns: minmax(225px, 27%) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid #d6e5e7;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 12px 38px rgba(16, 46, 56, .05);
+}
+
+.honoree-award {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 48px);
+  color: #fff;
+  background: linear-gradient(152deg, #113847, #0f505d);
+}
+
+.honoree-award::after {
+  position: absolute;
+  z-index: -1;
+  inset: auto -136px -204px auto;
+  width: 310px;
+  height: 310px;
+  border: 1px solid #b0e1df;
+  border-radius: 50%;
+  box-shadow: 0 0 0 16px #0f505d, 0 0 0 17px #b0e1df,
+    0 0 0 33px #0f505d, 0 0 0 34px #b0e1df,
+    0 0 0 50px #0f505d, 0 0 0 51px #b0e1df;
+  opacity: .23;
+  content: "";
+}
+
+.honoree-year,
+.honoree-award-title {
+  display: block;
+}
+
+.honoree-year {
+  color: #f1ffff;
+  font-size: clamp(2.75rem, 4.4vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -.075em;
+  line-height: 1;
+}
+
+.honoree-award-title {
+  margin-top: 16px;
+  color: #b9f1ee;
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.honoree-copy {
+  padding: clamp(28px, 4.7vw, 66px);
+}
+
+.honoree-copy h2 {
+  margin: 0 0 18px;
+  color: #102e38;
+  font-size: clamp(2.25rem, 4.6vw, 4rem);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -.06em;
+}
+
+.honoree-copy p {
+  max-width: 62ch;
+  margin: 0;
+  color: #36515b;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.65;
+}
+
+.honoree-copy .honoree-mentorship {
+  margin-top: 14px;
+}
+
+.honoree-copy .honoree-thanks {
+  margin-top: 20px;
+  color: #205763;
+  font-weight: 650;
+}
+
+.recognition-tiers {
+  padding-block: clamp(32px, 4.8vw, 68px);
+  border-top: 1px solid #d6e5e7;
+}
+
+.recognition-tiers h2 {
+  margin: 0 0 24px;
+  color: #102e38;
+  font-size: clamp(1.65rem, 3.1vw, 2.5rem);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+
+.recognition-tier-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+.recognition-tier {
+  padding: 20px 24px;
+  border: 1px solid #d6e5e7;
+  border-top: 3px solid var(--tier-accent);
+  border-radius: 6px;
+}
+
+.recognition-tier-gold { --tier-accent: #ad7b18; }
+.recognition-tier-silver { --tier-accent: #7a8897; }
+.recognition-tier-bronze { --tier-accent: #a35e3c; }
+
+.recognition-tier h3 {
+  margin: 0 0 4px;
+  color: #102e38;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.recognition-tier p {
+  margin: 0;
+  color: #36515b;
+}
+
+@media (max-width: 42em) {
+  .honoree-card { grid-template-columns: minmax(0, 1fr); }
+  .honoree-award { padding: 20px 24px; }
+  .honoree-award p { display: flex; align-items: center; gap: 16px; }
+  .honoree-year { font-size: 2.375rem; }
+  .honoree-award-title { max-width: 24ch; margin-top: 0; }
+  .honoree-copy { padding: 28px 24px; }
+  .recognition-tier-list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .recognition-tier { padding: 14px 20px; }
+}
+
 @media (forced-colors: active) {
   .recognition-kicker::before { background: CanvasText; }
-  .track-detail { display: none; }
+  .track-detail, .honoree-award::after { display: none; }
+  .honoree-card { border-color: CanvasText; }
+  .honoree-award { border-block-end: 1px solid CanvasText; }
 }

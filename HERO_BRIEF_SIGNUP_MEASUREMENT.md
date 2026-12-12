@@ -265,8 +265,11 @@ tracking began or for which GA data is unavailable as unmeasured.
   events and all-provider subscriber counts have different coverage and cannot
   be divided to produce an exact signup-to-confirmation conversion rate.
 - Requests and responses, email addresses, form values, raw query strings,
-  fragments, and referring-page URLs are never supplied to the analytics bridge
-  or custom event payloads. Advertising and enhanced measurement stay disabled.
+  fragments and raw referring-page URLs are excluded from the analytics bridge
+  and custom events. With permission, GA4 can receive a fixed source domain
+  under the referral rules in [the site build notes](scripts/README.md#referral-tracking).
+  These domains never fill a source or placement field in MailerLite.
+  Advertising and enhanced measurement stay disabled.
 
 Run `node --test scripts/test_analytics.cjs scripts/test_newsletter.cjs` and
 `python3 scripts/check_public_copy.py` before release. These offline checks do

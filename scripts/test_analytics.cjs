@@ -235,6 +235,7 @@ function boot(options = {}) {
   const storageReads = [];
   const storageWrites = [];
   const queryReads = [];
+  const referrerReads = [];
   const sessionReads = [];
   const sessionWrites = [];
   const sessionRemovals = [];
@@ -274,8 +275,13 @@ function boot(options = {}) {
     if (options.queryFailure) throw new Error('Query unavailable');
     return options.location?.search || '';
   } });
+  Object.defineProperty(document, 'referrer', { get() {
+    referrerReads.push('referrer');
+    if (!Object.prototype.hasOwnProperty.call(options, 'referrer')) throw new Error('Private field read: referrer');
+    return options.referrer;
+  } });
   // Consent storage and cookie deletion are intentional; unrelated input is not.
-  for (const [object, fields] of [[document, ['title', 'referrer']], [window.location, ['hash']]]) {
+  for (const [object, fields] of [[document, ['title']], [window.location, ['hash']]]) {
     fields.forEach(field => Object.defineProperty(object, field, { get() { throw new Error('Private field read: ' + field); } }));
   }
   const videos = [];
@@ -360,7 +366,7 @@ function boot(options = {}) {
     return target;
   };
   return {
-    window, document, preference, stored, storageReads, storageWrites, queryReads, videos, calls, events, click, load,
+    window, document, preference, stored, storageReads, storageWrites, queryReads, referrerReads, videos, calls, events, click, load,
     sessionStore, sessionReads, sessionWrites, sessionRemovals,
     form, email, permission, sourceInput,
     get placementInput() { return form?.querySelectorAll('input[type="hidden"]').find(input => input.getAttribute('name') === 'fields[hero_signup_placement]'); },
@@ -948,6 +954,107 @@ function beginRequest(f) {
   f.providerEvent('ajaxSend', request);
   return request;
 }
+
+test('referrer reads require consent and an eligible public page with no privacy override', () => {
+  const referrer = 'https://profiles.ucla.edu/private-profile';
+  const f = signupBoot({referrer, location: {search: ''}});
+  const attempted = beginRequest(f);
+  f.providerEvent('ajaxError', attempted);
+  assert.deepEqual(f.referrerReads, []);
+  f.decline();
+  f.preference.click();
+  assert.deepEqual(f.referrerReads, []);
+  accept(f);
+  assert.deepEqual(f.referrerReads, ['referrer']);
+  assert.equal(pageviews(f)[0][2].page_referrer, 'https://www.ucla.edu/');
+  f.decline();
+  f.click('study-cta', 'hero-study');
+  beginRequest(f);
+  assert.deepEqual(f.referrerReads, ['referrer']);
+  assert.deepEqual(customEvents(f), []);
+  const pending = boot({referrer, stored: granted()});
+  pending.window.navigator.globalPrivacyControl = true;
+  pending.load();
+  assert.deepEqual(pending.referrerReads, []);
+  assert.deepEqual(contexts(pending), []);
+  for (const guard of [
+    {stored: denied()}, {stored: JSON.stringify({choice: 'granted', expires: Date.now() - 1})},
+    {navigator: {globalPrivacyControl: true}}, {navigator: {doNotTrack: '1'}},
+    {navigator: {webdriver: true}}, {frame: true}, {prerendering: true},
+    {config: {enabled: false}}, {location: {protocol: 'http:'}},
+    {location: {hostname: 'preview.herolabsportsmedicine.com'}}, {location: {pathname: '/workspace/'}}
+  ]) {
+    const blocked = boot({referrer, stored: granted(), ...guard});
+    blocked.click('study-cta', 'hero-study');
+    assert.deepEqual(blocked.referrerReads, [], JSON.stringify(guard));
+    assert.deepEqual(blocked.calls(), []);
+    assert.equal(scripts(blocked).length, 0);
+  }
+});
+
+test('only fixed referral origins reach GA config and events, with no changes to storage or MailerLite', () => {
+  function visit(referrer) {
+    // Hold timestamps constant so every write and GA call can be compared with a direct visit.
+    const f = accept(signupBoot({referrer, now: Date.parse('2026-01-02T03:04:05Z'), location: {search: ''}}));
+    f.click('study-cta', 'hero-study');
+    const request = beginRequest(f);
+    const fields = f.form.querySelectorAll('input[type="hidden"]').map(input => [input.getAttribute('name'), input.value]);
+    f.providerEvent('ajaxSuccess', request, {success: true});
+    return {calls: f.calls(), fields, storage: [f.storageWrites, f.sessionWrites, f.document.cookieWrites]};
+  }
+  const direct = visit('');
+  assert.deepEqual(direct.calls.filter(call => call[0] === 'event').map(call => call[1]),
+    ['page_view', 'hero_study_cta', 'hero_newsletter_submit', 'hero_newsletter_accepted']);
+  for (const [type, , params] of direct.calls) {
+    if (type !== 'config' && type !== 'event') continue;
+    assert.equal(params.page_referrer, '');
+    assert.ok(CAMPAIGN_KEYS.every(key => params[key] === ''));
+  }
+  assert.deepEqual(direct.fields, [['fields[hero_signup_source]', 'not_recorded'], ['fields[hero_signup_placement]', 'not_recorded']]);
+  const suffix = '/private-profile?email=private-reader%40example.com&token=private-token#private-fragment';
+  for (const [origin, hosts] of [
+    ['https://www.google.com/', ['google.com', 'www.google.com', 'WWW.Google.com:443']],
+    ['https://www.instagram.com/', ['instagram.com', 'www.instagram.com', 'l.instagram.com', 'lm.instagram.com', 'm.instagram.com']],
+    ['https://www.ucla.edu/', ['ucla.edu', 'www.ucla.edu', 'profiles.ucla.edu', 'medschool.ucla.edu']]
+  ]) {
+    const expected = plain(direct);
+    for (const call of expected.calls) {
+      if (call[0] === 'config' || call[0] === 'event') call[2].page_referrer = origin;
+    }
+    for (const host of hosts) assert.deepEqual(visit('https://' + host + suffix), expected, host);
+  }
+  for (const referrer of [
+    'malformed referrer', 'https://[invalid', '//www.google.com', 'http://www.google.com',
+    'https:google.com', 'https://%67oogle.com', 'https://www.google.com\\@private-host.example',
+    'https://private-reader@www.google.com', 'https://private-reader:private-password@profiles.ucla.edu',
+    'https://www.instagram.com:8443', 'https://www.google.com@private-host.example',
+    'https://www.google.com.private-host.example', 'https://notinstagram.com', 'https://private-host.example',
+    'https://maps.google.com', 'https://help.instagram.com', 'https://private.ucla.edu',
+    'https://herolabsportsmedicine.com', 'https://www.herolabsportsmedicine.com'
+  ]) assert.deepEqual(visit(referrer + suffix), direct, referrer);
+});
+
+test('explicit campaigns and malformed queries suppress referral reads and preserve approved labels', () => {
+  const referrer = 'https://www.google.com/search?q=private-query';
+  for (const [search, campaign, source] of [
+    [newsletterQuery(NOVEMBER_SUBJECT), 'hero_brief_2026_11', 'not_recorded'],
+    [signupQuery(), 'hero_brief_signup', 'instagram_story'],
+    ['?utm_source=unknown', '', 'not_recorded'],
+    ['?%55TM_MEDIUM=unknown', '', 'not_recorded'],
+    ['?unknown=%ZZ', '', 'not_recorded']
+  ]) {
+    const f = accept(signupBoot({referrer, location: {search}}));
+    const request = beginRequest(f);
+    f.providerEvent('ajaxSuccess', request, {success: true});
+    assert.deepEqual(f.referrerReads, []);
+    assert.equal(f.sourceInput.value, source);
+    for (const params of contexts(f)) {
+      assert.equal(params.campaign_id, campaign);
+      assert.equal(params.page_referrer, '');
+    }
+    assert.doesNotMatch(JSON.stringify([f.calls(), f.storageWrites, f.sessionWrites]), /google\.com|private-query/);
+  }
+});
 
 test('five approved signup tuples map to fixed campaigns and optional source labels in either script order', () => {
   for (const formFirst of [false, true]) for (const [source, medium, content, label] of SIGNUP_SOURCES) {

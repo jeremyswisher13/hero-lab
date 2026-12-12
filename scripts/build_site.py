@@ -10,6 +10,24 @@ import build_styles
 from site_layout import ROOT, EXISTING, asset, render_page
 
 
+def version_analytics(check):
+    """Refresh existing script references, including web editions and Summit."""
+    versioned = asset('analytics.js').lstrip('/').encode()
+    pattern = rb'(<script\b[^>]*\ssrc="/?)analytics\.js(?:\?v=[^"]*)?"'
+    stale = []
+    editions = sorted(p.name for p in ROOT.glob('hero-brief-*.html') if build_newsletter.EDITION.fullmatch(p.name))
+    for name in [*EXISTING, 'summit/index.html', *editions]:
+        path = ROOT / name
+        current = path.read_bytes()
+        updated = re.sub(pattern, rb'\1' + versioned + b'"', current)
+        if updated != current:
+            stale.append(name)
+            if not check:
+                path.write_bytes(updated)
+    if check and stale:
+        raise SystemExit('Run python3 scripts/build_site.py to update analytics in ' + ', '.join(stale))
+
+
 def sample_trip(html):
     app = (ROOT / 'app/index.html').read_text()
     start = app.index('<div class="itinerary">', app.index('id="sample-trip"'))
@@ -46,6 +64,7 @@ def build(check):
         raise SystemExit('Run python3 scripts/build_site.py to update ' + ', '.join(stale))
     subprocess.run([sys.executable, str(ROOT / 'scripts/build_profiles.py')] +
                    (['--check'] if check else []), check=True)
+    version_analytics(check)
     print('Site build verified.' if check else 'Static pages updated.')
 
 

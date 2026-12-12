@@ -21,6 +21,34 @@ Preview locally with `python3 scripts/preview.py` and open
 - Run `python3 scripts/check_site.py` to inspect links and section targets, and
   `python3 scripts/check_link_previews.py` to check the social preview manifest.
 
+## Referral tracking
+
+On eligible pages, the Google tag loads only after analytics consent. At tag
+initialization HERO checks the referrer once if the landing query is valid and
+contains no UTM parameters. The GA4 configuration and events share the same
+fixed `page_referrer` for that page. Google assigns the traffic channel.
+
+| Accepted HTTPS hosts | Fixed referral sent to GA4 |
+| --- | --- |
+| google.com, www.google.com | `https://www.google.com/` |
+| instagram.com, www.instagram.com, m.instagram.com, l.instagram.com, lm.instagram.com | `https://www.instagram.com/` |
+| ucla.edu, www.ucla.edu, profiles.ucla.edu, medschool.ucla.edu | `https://www.ucla.edu/` |
+
+An unknown or internal site, a missing referrer, a malformed query, or an
+explicit UTM parameter leaves the field empty. Approved campaign tags still
+set their normal campaign fields. Never add a wildcard or forward a raw URL.
+The referral does not populate MailerLite fields or HERO's signup storage.
+The public privacy page describes these controls.
+
+Run `python3 scripts/build_site.py` when changing analytics. It refreshes the
+version on existing script references, including published web editions. It
+does not add tracking to additional pages. Verify changes with
+`node --test scripts/test_analytics.cjs` before release. These tests check
+what HERO queues for Google and send no hits. After release, check real
+visits in GA4 under Traffic acquisition, using Session source / medium.
+Browser privacy controls and apps can suppress the source. Keep Search
+Console clicks and consented sessions separate when comparing reports.
+
 ## Stylesheet bundles
 
 Public website and newsletter copy must not use em dashes. Use periods,

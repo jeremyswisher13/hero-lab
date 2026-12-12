@@ -142,6 +142,7 @@
   var active = false;
   var campaignDefaults = {campaign_id: '', campaign_name: '', campaign_source: '', campaign_medium: '', campaign_term: '', campaign_content: ''};
   var campaign = campaignDefaults;
+  var pageReferrer = '';
   var signupContext = null;
   var landingAttributionEvaluated = false;
   var consentGeneration = 0;
@@ -166,6 +167,36 @@
   }
   function consented() { return choice === 'granted' && choiceExpires > Date.now(); }
   function gtag() { window.dataLayer.push(arguments); }
+  // Only the GA tag uses this value. Never pass through a raw URL, store it
+  // in the tab's signup attribution or infer a campaign from a referring host.
+  function approvedReferrer(context) {
+    if (!context.validQuery || context.explicitUtm) return '';
+    try {
+      var raw = document.referrer;
+      // Match the whole HTTPS authority before the path. Reject userinfo,
+      // nonstandard ports, encoded hosts and URL parser normalization tricks.
+      if (typeof raw !== 'string' || /[\s\\]/.test(raw)) return '';
+      var authority = /^https:\/\/([a-z0-9.-]+)(?::443)?(?:[/?#]|$)/i.exec(raw);
+      if (!authority) return '';
+      switch (authority[1].toLowerCase()) {
+        case 'google.com':
+        case 'www.google.com':
+          return 'https://www.google.com/';
+        case 'instagram.com':
+        case 'www.instagram.com':
+        case 'm.instagram.com':
+        case 'l.instagram.com':
+        case 'lm.instagram.com':
+          return 'https://www.instagram.com/';
+        case 'ucla.edu':
+        case 'www.ucla.edu':
+        case 'profiles.ucla.edu':
+        case 'medschool.ucla.edu':
+          return 'https://www.ucla.edu/';
+      }
+    } catch (_) { /* Browsers may withhold the referrer. */ }
+    return '';
+  }
   function campaignContext() {
     // Read only after consent. Subjects identify approved public campaigns;
     // only fixed labels below reach Google, never any query value or date.
@@ -284,6 +315,7 @@
   }
   function stop() {
     active = false;
+    pageReferrer = '';
     consentGeneration += 1;
     signupContext = null;
     clearSignupSession();
@@ -327,11 +359,13 @@
       window[disableKey] = false;
       gtag('consent', 'update', {analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
       gtag('js', new Date());
-      campaign = currentContext().campaign;
+      var context = currentContext();
+      campaign = context.campaign;
+      pageReferrer = approvedReferrer(context);
       gtag('config', config.measurementId, Object.assign({
         send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
         page_location: 'https://herolabsportsmedicine.com' + pagePath,
-        page_title: page[1], page_referrer: '', cookie_prefix: 'hero',
+        page_title: page[1], page_referrer: pageReferrer, cookie_prefix: 'hero',
         cookie_domain: 'none', cookie_expires: 15552000, cookie_update: false
       }, campaign));
       active = true;
@@ -346,7 +380,7 @@
   panel.className = 'hero-analytics-panel';
   panel.setAttribute('aria-labelledby', 'hero-analytics-title');
   panel.innerHTML = '<h2 id="hero-analytics-title">Optional website analytics</h2>' +
-    '<p>HERO Lab uses optional Google Analytics cookies to measure visits, newsletter signup activity, and clicks to the Summit interest form.</p>' +
+    '<p>Google Analytics cookies help HERO Lab measure visits, referrals from Google, Instagram and UCLA, newsletter signup requests and Summit form clicks.</p>' +
     '<p id="hero-analytics-status"></p><div class="hero-analytics-actions"><button type="button" id="hero-analytics-allow">Allow analytics</button>' +
     '<button type="button" id="hero-analytics-decline">Decline</button></div>' +
     '<a class="hero-analytics-details" href="/privacy.html#analytics">Analytics privacy details</a>';
@@ -421,7 +455,7 @@
 
   // Only approved campaign tuples are read from page queries after consent.
   // Payloads use fixed labels, never link destinations, dynamic titles,
-  // referrers or form values. Google also collects standard session information.
+  // raw referrers or form values. Google also collects standard session information.
   function send(path, title, event, signupPlacement) {
     // A consented signup can finish while its reader switches to their inbox.
     // Only that request's acceptance callback may finish in a hidden tab.
@@ -429,7 +463,7 @@
         (document.visibilityState === 'hidden' && path !== 'newsletter:accepted') || seen[path]) return;
     seen[path] = true;
     var params = Object.assign({ send_to: config.measurementId, page_id: page[0],
-      page_location: 'https://herolabsportsmedicine.com' + pagePath, page_title: page[1], page_referrer: '' }, campaign);
+      page_location: 'https://herolabsportsmedicine.com' + pagePath, page_title: page[1], page_referrer: pageReferrer }, campaign);
     var name = 'page_view';
     if (event) {
       var parts = path.split(':');

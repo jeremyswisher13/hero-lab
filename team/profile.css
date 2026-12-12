@@ -1,0 +1,82 @@
+/* Investigator profiles */
+body { margin: 0; font: 400 1rem/1.65 Inter, system-ui, sans-serif; color: #314f57; }
+.profile { --ink: #102e38; --teal: #125e6b; --line: #c8dadd; overflow-wrap: anywhere; }
+.profile *, .profile *::before, .profile *::after { box-sizing: border-box; }
+.profile :where(h1,h2,h3,p,ul) { margin: 0; }
+.profile a { color: var(--teal); font-weight: 600; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.profile a:hover { text-decoration-thickness: 2px; }
+.profile a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+.profile-wrap { width: min(100% - 48px, 70rem); margin-inline: auto; }
+.profile-grid, .profile-work { display: grid; grid-template-columns: 30% minmax(0, 1fr); column-gap: 7%; }
+.profile-header { background: #0a2b36; color: #e4eef1; padding: 1.5rem 0 clamp(2.5rem, 5vw, 4.5rem); }
+.profile-header a { color: #bcf1f0; }
+.profile-header a:hover { color: white; }
+.profile-back, .profile-links a, .profile-library {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  font-size: .9375rem;
+}
+.profile-back { margin-bottom: 1.5rem; text-decoration: none; }
+.profile-back:hover { text-decoration: underline; }
+.profile-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: center top;
+  align-self: center;
+  grid-row: 1/3;
+  border-radius: 4px;
+  background: #e6edf1;
+}
+.profile-identity { align-self: end; }
+.profile-role { color: #a5dfe1; font-weight: 700; font-size: .8125rem; text-transform: uppercase; letter-spacing: .09em; }
+.profile h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.75rem);
+  color: white;
+  letter-spacing: -.05em;
+  line-height: 1.1;
+  margin-top: .7rem;
+  text-wrap: balance;
+}
+.profile h1 span { display: inline-block; font-weight: 500; font-size: .5em; color: #c9e7eb; letter-spacing: -.03em; }
+.profile-about { max-width: 64ch; font-size: clamp(1rem, 1.4vw, 1.125rem); }
+.profile-appointment { font-size: 1rem; line-height: 1.55; color: #bcd5da; margin: .85rem 0 1.4rem; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 0 1.45rem; margin-top: 1.1rem; }
+.profile-research { padding: clamp(2.5rem, 5vw, 4.5rem) 0 4rem; }
+.profile-work { border-top: 2px solid var(--ink); margin-bottom: 2.5rem; }
+.profile-work h2 { color: var(--ink); font-size: clamp(1.6rem, 2.7vw, 2.2rem); line-height: 1.18; letter-spacing: -.04em; margin-top: 1.5rem; }
+.profile-work ul { list-style: none; padding: 0; }
+.profile-work li { padding: 1.5rem 0; }
+.profile-work li + li { border-top: 1px solid var(--line); }
+.profile-credit { color: #47636d; font-size: .875rem; font-weight: 500; }
+.profile-credit a { display: inline-block; min-height: 24px; }
+.profile h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); letter-spacing: -.025em; line-height: 1.35; margin: .45rem 0 0; }
+.profile h3 a { color: var(--ink); text-decoration: none; }
+.profile h3 a:is(:hover, :focus-visible) { color: var(--teal); text-decoration: underline; }
+.profile h3 span { color: var(--teal); }
+.profile-note { margin-top: .5rem; }
+.profile-library { border-top: 1px solid var(--line); width: 100%; padding-top: 1.5rem; }
+@media (max-width: 52rem) {
+  .profile-grid, .profile-work { column-gap: 5%; }
+  .profile-photo { align-self: start; }
+  .profile-work { grid-template-columns: 1fr; }
+}
+@media (max-width: 40rem) {
+  .profile-wrap { width: calc(100% - 40px); }
+  .profile-header { padding-top: .75rem; }
+  .profile-back { margin-bottom: 1rem; }
+  .profile-grid { grid-template-columns: 28vw minmax(0, 1fr); align-items: center; }
+  .profile-photo { grid-row: 1; align-self: center; }
+  .profile-identity { align-self: center; }
+  .profile-role { font-size: .75rem; line-height: 1.45; letter-spacing: .06em; }
+  .profile h1 { font-size: clamp(1.7rem, 7vw, 2.5rem); margin-top: .5rem; }
+  .profile h1 span { display: block; font-size: 1rem; margin-top: .45rem; letter-spacing: 0; }
+  .profile-about { grid-column: 1/-1; }
+  .profile-appointment { margin: 1.4rem 0 1rem; }
+  .profile-links { column-gap: 1rem; }
+  .profile-work { margin-bottom: 1.25rem; }
+  .profile-work li { padding-block: 1.25rem; }
+}

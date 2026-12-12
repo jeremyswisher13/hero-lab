@@ -3574,6 +3574,18 @@ video { max-width:100%; }
 .nav-links .nav-study-link { background:transparent; color:#304f59; border:1px solid #c7d8dc; }
 .nav-links .nav-study-link:hover,.nav-links .nav-study-link:focus-visible { background:#edf5f6; color:#143b46; }
 
+/* Direct access to profiles and archive groups on the lab homepage. */
+.premium-home .team-card .profile-link, .premium-home .library-link {
+  display:inline-flex; gap:8px; align-items:center; min-height:44px;
+  text-decoration:underline; text-underline-offset:4px;
+  color:#125963; font-weight:650; font-size:.91rem;
+}
+.premium-home .profile-link:hover,.premium-home .library-link:hover { color:#092631; }
+.premium-home .archive-group { font-size:1.4rem; letter-spacing:-.025em; color:#113d48; margin:32px 0 0; }
+.premium-home .archive-disclosure .publications-grid { padding-top:16px; }
+.premium-home .archive-disclosure[open] > summary span { transform:rotate(45deg); }
+.premium-home .research-disclosure[open] [data-reveal] { opacity:1; transform:none; }
+
 /* Source: evidence-guide.css */
 /* Focused evidence summaries, extending the existing HERO Lab theme. */
 .evidence-section > .container { max-width: 88ch; }

@@ -53,7 +53,7 @@
       "name": "Can NCAA athletes participate in HERO Lab studies?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Our studies primarily involve UCLA Division I varsity athletes. The research team can explain eligibility and timing for each study. UCLA athletes can ask about the planned spring 2027 magnesium cohort."
+        "text": "Many HERO Lab studies involve UCLA varsity athletes. Each project has its own eligibility criteria. Compare study opportunities and ask the team which studies may fit."
       }
     },
     {
@@ -61,7 +61,7 @@
       "name": "How do I enroll as an athlete?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Start with the magnesium study participation page and email the research team to ask about eligibility, visits, and timing for spring 2027. You can also read the formulation trial registration (NCT07640685) . The earlier MgT trial (NCT07015047) has a separate research-status record; its analysis and completion details remain under review. Participation is confirmed by the study team and requires informed consent and IRB-approved procedures."
+        "text": "Choose a project on the study participation page and email the study team about eligibility and timing. The team confirms eligibility through screening. Participation requires informed consent and IRB-approved procedures."
       }
     },
     {
@@ -220,24 +220,79 @@
   </script>
   <link rel="stylesheet" href="research-navigation.css?v=20260907">
   <link rel="stylesheet" href="analytics-consent.css?v=3bd3fe42654f">
+  <script>
+    document.documentElement.classList.add('lab-pending');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('lab-pending'));
+  </script>
+  <link rel="stylesheet" href="/lab-navigation.css?v=55b7aac7603e">
+  <script src="/lab-navigation.js?v=d7c3ee8bfe31" defer></script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
   <!-- Navigation -->
-  <nav class="navbar" id="navbar" aria-label="Primary">
-    <div class="nav-container">
-      <a href="/" class="nav-logo">
-        <img src="images/herolab-icon.png" alt="HERO Lab" class="logo-img" width="82" height="82">
-        <span class="logo-text">HERO Lab</span>
-      </a>
-      <button type="button" class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Open navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div class="nav-links" id="navLinks"><a href="/#research">Research</a><a href="/#team">Team</a><a href="/#evidence">Evidence</a><a class="nav-newsletter-link" href="newsletter.html">Newsletter</a><a href="/#contact">Collaborate</a><a href="magnesium-formulation-study.html#participate" class="nav-study-link" data-analytics="study-cta" data-analytics-id="nav-participate">Study participation <span aria-hidden="true">↗</span></a></div>
+  <nav class="lab-nav lab-fixed" id="navbar" aria-label="Primary">
+  <div class="lab-inner">
+    <a class="lab-brand" href="/#home"><img src="/images/herolab-icon.png" alt="" width="30" height="30">HERO Lab</a>
+    <button class="lab-toggle" type="button" aria-expanded="false" aria-controls="lab-links">Menu</button>
+    <div class="lab-links" id="lab-links">
+      <details name="lab-sections">
+        <summary>Research</summary>
+        <div class="lab-options">
+          <a href="/research/">Research library</a>
+          <a href="/#research">Selected publications</a>
+          <a href="/#studies">Current studies</a>
+          <a href="/#publications">All publications</a>
+          <a href="/#conferences">Conference archive</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>Evidence</summary>
+        <div class="lab-options">
+          <a href="/#evidence">All evidence guides</a>
+          <a href="/magnesium.html">Magnesium &amp; sleep</a>
+          <a href="/cold-water-immersion.html">Cold water immersion</a>
+          <a href="/concussion.html">Concussion recovery</a>
+          <a href="/wearables.html">Sleep &amp; wearables</a>
+          <a href="/travel-circadian.html">Athlete travel</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>Our Team</summary>
+        <div class="lab-options">
+          <a href="/#team">Investigators</a>
+          <a href="/volunteers/">Research volunteers</a>
+          <a href="/#contact-research-team">Volunteer with the lab</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>HERO App</summary>
+        <div class="lab-options">
+          <a href="/app/">App overview</a>
+          <a href="/#sample-trip">Try a sample trip</a>
+          <a href="/app/#app-reel">Watch the app reel</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>HERO Brief</summary>
+        <div class="lab-options">
+          <a href="/newsletter.html#subscribe">Subscribe for free</a>
+          <a href="/newsletter-archive.html">Past issues</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>Collaborate</summary>
+        <div class="lab-options">
+          <a href="/#contact">All opportunities</a>
+          <a href="/#contact-researchers">Research inquiries</a>
+          <a href="/#contact-partners">Industry partnerships</a>
+          <a href="/#contact-research-team">Volunteer opportunities</a>
+          <a href="/press.html">Press &amp; media</a>
+        </div>
+      </details>
+      <a class="lab-join" href="/participate/" data-analytics="study-cta" data-analytics-id="nav-participate">Participate in Research</a>
     </div>
-  </nav>
+  </div>
+</nav>
 
   <!-- Hero -->
   <main id="main" tabindex="-1">
@@ -249,7 +304,7 @@
       <p>Answers for prospective athlete participants, researchers, and anyone curious about our work, plus a plain-language glossary.</p>
     </div>
   </section>
-<aside class="container upcoming-study-link" style="margin-top:32px;margin-bottom:32px" aria-label="Current magnesium formulation study"><div><span>SPRING 2027 COHORT PLANNED</span><h3>The magnesium formulation study</h3><p>A three-arm comparison of glycinate, L-threonate, and placebo in UCLA varsity athletes. Ask the study team about eligibility and timing.</p></div><a href="magnesium-formulation-study.html" data-analytics="study-cta" data-analytics-id="study-explore">Explore the study &rarr;</a></aside>
+<aside class="container upcoming-study-link" style="margin-top:32px;margin-bottom:32px" aria-label="Research participation"><div><span>FOR ATHLETES</span><h2>Interested in a study?</h2><p>Compare the concussion recovery study with the planned magnesium cohort and find the right contact.</p></div><a href="/participate/" data-analytics="study-cta" data-analytics-id="study-explore">Explore study participation &rarr;</a></aside>
 
 
   <!-- FAQ -->
@@ -258,11 +313,11 @@
       <div class="faq-list">
         <details class="faq-item" open>
           <summary>Can NCAA athletes participate in HERO Lab studies?</summary>
-          <div class="faq-answer">Our studies primarily involve UCLA Division I varsity athletes. The research team can explain eligibility and timing for each study. UCLA athletes can <a href="magnesium-formulation-study.html#participate">ask about the planned spring 2027 magnesium cohort</a>.</div>
+          <div class="faq-answer">Many HERO Lab studies involve UCLA varsity athletes. Each project has its own eligibility criteria. <a href="/participate/">Compare study opportunities</a> and ask the team which studies may fit.</div>
         </details>
         <details class="faq-item">
           <summary>How do I enroll as an athlete?</summary>
-          <div class="faq-answer">Start with the <a href="magnesium-formulation-study.html#participate">magnesium study participation page</a> and email the research team to ask about eligibility, visits, and timing for spring 2027. You can also read the <a href="https://clinicaltrials.gov/study/NCT07640685" target="_blank" rel="noopener">formulation trial registration (NCT07640685)</a>. The earlier MgT trial (NCT07015047) has a separate research-status record; its analysis and completion details remain under review. Participation is confirmed by the study team and requires informed consent and IRB-approved procedures.</div>
+          <div class="faq-answer">Choose a project on the <a href="/participate/">study participation page</a> and email the study team about eligibility and timing. The team confirms eligibility through screening. Participation requires informed consent and IRB-approved procedures.</div>
         </details>
         <details class="faq-item">
           <summary>What is magnesium L-threonate (MgT)?</summary>
@@ -362,7 +417,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=ff2e447b1db7" defer></script>
+  <script src="/script.js?v=f8a6ee36bcdc" defer></script>
 
   <script src="analytics-config.js?v=20260907-ga4" defer></script>
   <script src="analytics.js?v=d8d2bbc7a108" defer></script>

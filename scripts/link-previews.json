@@ -196,5 +196,95 @@
     "width": 1200,
     "height": 630,
     "type": "image/png"
+  },
+  {
+    "path": "research/index.html",
+    "title": "Research Library | HERO Lab",
+    "image": "images/social/lab-20261106.png",
+    "alt": "Editorial illustration of intertwined waveform arcs for HERO Lab sports medicine research.",
+    "width": 1200,
+    "height": 630,
+    "type": "image/png"
+  },
+  {
+    "path": "participate/index.html",
+    "title": "Participate in Research | HERO Lab",
+    "image": "images/social/lab-20261106.png",
+    "alt": "Editorial illustration of intertwined waveform arcs for HERO Lab sports medicine research.",
+    "width": 1200,
+    "height": 630,
+    "type": "image/png"
+  },
+  {
+    "path": "team/brian-donohoe/index.html",
+    "title": "Brian Donohoe, MD | HERO Lab",
+    "image": "images/social/lab-20261106.png",
+    "alt": "Editorial illustration of intertwined waveform arcs for HERO Lab sports medicine research.",
+    "width": 1200,
+    "height": 630,
+    "type": "image/png"
+  },
+  {
+    "path": "team/calvin-duffaut/index.html",
+    "title": "Calvin Duffaut, MD | HERO Lab",
+    "image": "images/social/lab-20261106.png",
+    "alt": "Editorial illustration of intertwined waveform arcs for HERO Lab sports medicine research.",
+    "width": 1200,
+    "height": 630,
+    "type": "image/png"
+  },
+  {
+    "path": "team/jeremy-swisher/index.html",
+    "title": "Jeremy Swisher, MD | HERO Lab",
+    "image": "images/social/lab-20261106.png",
+    "alt": "Editorial illustration of intertwined waveform arcs for HERO Lab sports medicine research.",
+    "width": 1200,
+    "height": 630,
+    "type": "image/png"
+  },
+  {
+    "path": "team/jeremy-vail/index.html",
+    "title": "Jeremy Vail, PT, SCS, OCS | HERO Lab",
+    "image": "images/social/lab-20261106.png",
+    "alt": "Editorial illustration of intertwined waveform arcs for HERO Lab sports medicine research.",
+    "width": 1200,
+    "height": 630,
+    "type": "image/png"
+  },
+  {
+    "path": "team/joshua-goldman/index.html",
+    "title": "Joshua Goldman, MD, MBA | HERO Lab",
+    "image": "images/social/lab-20261106.png",
+    "alt": "Editorial illustration of intertwined waveform arcs for HERO Lab sports medicine research.",
+    "width": 1200,
+    "height": 630,
+    "type": "image/png"
+  },
+  {
+    "path": "team/kimberly-burbank/index.html",
+    "title": "Kimberly Burbank, MD | HERO Lab",
+    "image": "images/social/lab-20261106.png",
+    "alt": "Editorial illustration of intertwined waveform arcs for HERO Lab sports medicine research.",
+    "width": 1200,
+    "height": 630,
+    "type": "image/png"
+  },
+  {
+    "path": "team/nelson-boland/index.html",
+    "title": "Nelson Boland, MD | HERO Lab",
+    "image": "images/social/lab-20261106.png",
+    "alt": "Editorial illustration of intertwined waveform arcs for HERO Lab sports medicine research.",
+    "width": 1200,
+    "height": 630,
+    "type": "image/png"
+  },
+  {
+    "path": "team/nicolas-hatamiya/index.html",
+    "title": "Nicolas Hatamiya, DO | HERO Lab",
+    "image": "images/social/lab-20261106.png",
+    "alt": "Editorial illustration of intertwined waveform arcs for HERO Lab sports medicine research.",
+    "width": 1200,
+    "height": 630,
+    "type": "image/png"
   }
 ]

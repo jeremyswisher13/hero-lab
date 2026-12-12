@@ -7,9 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const body = document.body;
   const newsBanner = document.getElementById('newsBanner');
   const newsBannerClose = document.getElementById('newsBannerClose');
-  const navbar = document.getElementById('navbar');
-  const navToggle = document.getElementById('navToggle');
-  const navLinks = document.getElementById('navLinks');
 
   let currentBannerHeight = 0;
   let bannerResizeObserver = null;
@@ -93,73 +90,6 @@ document.addEventListener('DOMContentLoaded', () => {
     body.classList.add('header-offset-ready');
   });
 
-  // Mobile navigation toggle
-  const setMobileNavOpen = (isOpen) => {
-    if (!navToggle || !navLinks) return;
-
-    navToggle.classList.toggle('active', isOpen);
-    navLinks.classList.toggle('active', isOpen);
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-    navToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-  };
-
-  if (navToggle && navLinks) {
-    const mobileNavQuery = window.matchMedia('(max-width: 54em)');
-    const navRegion = navToggle.closest('nav') || navToggle.parentElement;
-    navToggle.setAttribute('aria-controls', navLinks.id);
-    setMobileNavOpen(false);
-
-    navToggle.addEventListener('click', () => {
-      setMobileNavOpen(!navLinks.classList.contains('active'));
-    });
-
-    // Close mobile nav on link click
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => setMobileNavOpen(false));
-    });
-
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && navLinks.classList.contains('active')) {
-        event.preventDefault();
-        setMobileNavOpen(false);
-        navToggle.focus({ preventScroll: true });
-      }
-    });
-
-    // The disclosure is nonmodal: Tab follows the document and closes it on exit.
-    document.addEventListener('focusin', event => {
-      if (!navRegion.contains(event.target)) setMobileNavOpen(false);
-    });
-    document.addEventListener('click', event => {
-      if (!navRegion.contains(event.target)) setMobileNavOpen(false);
-    });
-
-    const handleBreakpointChange = event => {
-      const focusedElement = document.activeElement;
-      setMobileNavOpen(false);
-
-      // Preserve a visible focus target when the responsive layout hides it.
-      if (event.matches && navLinks.contains(focusedElement)) {
-        navToggle.focus({ preventScroll: true });
-      } else if (!event.matches && focusedElement === navToggle) {
-        navLinks.querySelector('a')?.focus({ preventScroll: true });
-      }
-    };
-
-    if (mobileNavQuery.addEventListener) {
-      mobileNavQuery.addEventListener('change', handleBreakpointChange);
-    } else {
-      mobileNavQuery.addListener(handleBreakpointChange);
-    }
-  }
-
-  // Navbar scroll effect
-  const onScroll = () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 20);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
   // Restrained, one-shot reveal motion for explicitly marked content.
   // Elements remain visible when JavaScript is unavailable, motion is reduced,
   // or IntersectionObserver is unsupported.
@@ -196,38 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
       observer.observe(el);
     });
   }
-
-  // Smooth active nav link highlighting
-  const sections = document.querySelectorAll('section[id]');
-  const navAnchors = navLinks.querySelectorAll('a');
-
-  const highlightNav = () => {
-    const scrollPos =
-      window.scrollY +
-      currentBannerHeight +
-      (navbar?.offsetHeight || 0) +
-      16;
-
-    sections.forEach(section => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute('id');
-
-      if (scrollPos >= top && scrollPos < top + height) {
-        navAnchors.forEach(a => {
-          a.classList.remove('active');
-          a.removeAttribute('aria-current');
-          if (a.getAttribute('href') === `#${id}`) {
-            a.classList.add('active');
-            a.setAttribute('aria-current', 'true');
-          }
-        });
-      }
-    });
-  };
-
-  window.addEventListener('scroll', highlightNav, { passive: true });
-  highlightNav();
 
   // Instagram embeds load eagerly via embed.js (included in the page). This
   // fallback ONLY replaces them if embed.js was genuinely blocked (ad blockers,

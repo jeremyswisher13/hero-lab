@@ -236,24 +236,79 @@
   <link rel="stylesheet" href="evidence-guide.css?v=20261017-signup">
   <link rel="stylesheet" href="research-navigation.css?v=20260907">
   <link rel="stylesheet" href="analytics-consent.css?v=3bd3fe42654f">
+  <script>
+    document.documentElement.classList.add('lab-pending');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('lab-pending'));
+  </script>
+  <link rel="stylesheet" href="/lab-navigation.css?v=55b7aac7603e">
+  <script src="/lab-navigation.js?v=d7c3ee8bfe31" defer></script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
   <!-- Navigation -->
-  <nav class="navbar" id="navbar" aria-label="Primary">
-    <div class="nav-container">
-      <a href="/" class="nav-logo">
-        <img src="images/herolab-icon.png" alt="HERO Lab" class="logo-img" width="82" height="82">
-        <span class="logo-text">HERO Lab</span>
-      </a>
-      <button type="button" class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Open navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div class="nav-links" id="navLinks"><a href="/#research">Research</a><a href="/#team">Team</a><a href="/#evidence">Evidence</a><a class="nav-newsletter-link" href="newsletter.html?hero_signup_placement=cwi_nav">Newsletter</a><a href="/#contact">Collaborate</a><a href="magnesium-formulation-study.html#participate" class="nav-study-link" data-analytics="study-cta" data-analytics-id="nav-participate">Study participation <span aria-hidden="true">↗</span></a></div>
+  <nav class="lab-nav lab-fixed" id="navbar" aria-label="Primary">
+  <div class="lab-inner">
+    <a class="lab-brand" href="/#home"><img src="/images/herolab-icon.png" alt="" width="30" height="30">HERO Lab</a>
+    <button class="lab-toggle" type="button" aria-expanded="false" aria-controls="lab-links">Menu</button>
+    <div class="lab-links" id="lab-links">
+      <details name="lab-sections">
+        <summary>Research</summary>
+        <div class="lab-options">
+          <a href="/research/">Research library</a>
+          <a href="/#research">Selected publications</a>
+          <a href="/#studies">Current studies</a>
+          <a href="/#publications">All publications</a>
+          <a href="/#conferences">Conference archive</a>
+        </div>
+      </details>
+      <details name="lab-sections" class="lab-current">
+        <summary>Evidence</summary>
+        <div class="lab-options">
+          <a href="/#evidence">All evidence guides</a>
+          <a href="/magnesium.html">Magnesium &amp; sleep</a>
+          <a href="/cold-water-immersion.html" aria-current="page">Cold water immersion</a>
+          <a href="/concussion.html">Concussion recovery</a>
+          <a href="/wearables.html">Sleep &amp; wearables</a>
+          <a href="/travel-circadian.html">Athlete travel</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>Our Team</summary>
+        <div class="lab-options">
+          <a href="/#team">Investigators</a>
+          <a href="/volunteers/">Research volunteers</a>
+          <a href="/#contact-research-team">Volunteer with the lab</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>HERO App</summary>
+        <div class="lab-options">
+          <a href="/app/">App overview</a>
+          <a href="/#sample-trip">Try a sample trip</a>
+          <a href="/app/#app-reel">Watch the app reel</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>HERO Brief</summary>
+        <div class="lab-options">
+          <a href="/newsletter.html?hero_signup_placement=cwi_nav#subscribe" data-analytics="newsletter-cta" data-analytics-id="cwi_nav">Subscribe for free</a>
+          <a href="/newsletter-archive.html">Past issues</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>Collaborate</summary>
+        <div class="lab-options">
+          <a href="/#contact">All opportunities</a>
+          <a href="/#contact-researchers">Research inquiries</a>
+          <a href="/#contact-partners">Industry partnerships</a>
+          <a href="/#contact-research-team">Volunteer opportunities</a>
+          <a href="/press.html">Press &amp; media</a>
+        </div>
+      </details>
+      <a class="lab-join" href="/participate/" data-analytics="study-cta" data-analytics-id="nav-participate">Participate in Research</a>
     </div>
-  </nav>
+  </div>
+</nav>
 
   <!-- Hero -->
   <main id="main" tabindex="-1">
@@ -285,6 +340,7 @@
         <div class="evidence-newsletter-text">
           <h2 id="hero-brief-early-heading">More recovery research, once a month.</h2>
           <p>Get lab updates and three research reads in The HERO Brief. Free, once a month.</p>
+          <p data-brief="latest" class="evidence-sources"><a href="hero-brief-2026-11-10.html">Read the November 10 issue <span aria-hidden="true">&rarr;</span></a></p>
         </div>
         <a class="evidence-newsletter-link" href="newsletter.html?hero_signup_placement=cwi_inline#subscribe">Get the free HERO Brief</a>
       </aside>
@@ -353,7 +409,7 @@
           <p>UCLA varsity athletes can ask the study team about eligibility and timing for the magnesium formulation study. Researchers and partners can contact us about collaboration.</p>
         </div>
         <div class="deep-cta-actions">
-          <a href="magnesium-formulation-study.html#participate" class="btn btn-primary" data-analytics="study-cta" data-analytics-id="evidence-participate">Check study eligibility</a>
+          <a href="/participate/" class="btn btn-primary" data-analytics="study-cta" data-analytics-id="evidence-participate">Explore study participation</a>
           <a href="/#contact-researchers" class="btn btn-outline">Collaborate</a>
         </div>
       </div>
@@ -412,7 +468,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=ff2e447b1db7" defer></script>
+  <script src="/script.js?v=f8a6ee36bcdc" defer></script>
 
   <script src="analytics-config.js?v=20260907-ga4" defer></script>
   <script src="analytics.js?v=d8d2bbc7a108" defer></script>

@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Build or check the lab site, including all generated page fragments."""
+import argparse
+import re
+import subprocess
+import sys
+
+import build_newsletter
+import build_styles
+from site_layout import ROOT, EXISTING, asset, render_page
+
+
+def sample_trip(html):
+    app = (ROOT / 'app/index.html').read_text()
+    start = app.index('<div class="itinerary">', app.index('id="sample-trip"'))
+    end = app.index('\n    </section>', start)
+    sample = app[start:end].rstrip()
+    if not all(f'id="{key}"' in sample for key in ['fly', 'prepare', 'arrive']):
+        raise ValueError('The sample trip controls have changed. Check app-feature.css.')
+    html, count = re.subn(r'<!-- Sample itinerary -->.*?<!-- End sample itinerary -->',
+                          lambda _: f'<!-- Sample itinerary -->\n      {sample}\n      <!-- End sample itinerary -->',
+                          html, flags=re.S)
+    if count != 1:
+        raise ValueError('Missing home itinerary slot')
+    return html
+
+
+def build(check):
+    build_styles.build(check)
+    build_newsletter.build(check=check)
+    stale = []
+    for page in EXISTING + ['research/index.html', 'participate/index.html']:
+        path = ROOT / page
+        current = path.read_text()
+        output = render_page(current, page)
+        if page == 'index.html':
+            output = sample_trip(output)
+        if page.startswith(('research/', 'participate/')):
+            output = re.sub(r'(/(?:research/library\.(?:css|js)|participate/participate.css))(?:\?v=[a-f0-9]+)?',
+                            lambda m: asset(m[1].lstrip('/')), output)
+        if current != output:
+            stale.append(page)
+            if not check:
+                path.write_text(output)
+    if stale and check:
+        raise SystemExit('Run python3 scripts/build_site.py to update ' + ', '.join(stale))
+    subprocess.run([sys.executable, str(ROOT / 'scripts/build_profiles.py')] +
+                   (['--check'] if check else []), check=True)
+    print('Site build verified.' if check else 'Static pages updated.')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='Fail on stale generated pages without writing')
+    build(parser.parse_args().check)

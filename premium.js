@@ -26,22 +26,35 @@ document.addEventListener('DOMContentLoaded', () => {
     reducedMotion.addEventListener('change', () => { video.pause(); idleLabel(); });
   }
 
-  // Deep links retain access to full studies even when their disclosures are closed.
-  const revealHashTarget = () => {
+  // Open archives on direct entry, Back/Forward, and a repeat click after collapse.
+  function revealHashTarget() {
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-    if (!id) return;
     const target = document.getElementById(id);
     if (!target) return;
-    let parent = target.parentElement;
-    let opened = false;
-    while (parent) {
-      if (parent.tagName === 'DETAILS' && !parent.open) { parent.open = true; opened = true; }
-      parent = parent.parentElement;
+    const archive = id === 'publications' || id === 'conferences';
+    const disclosure = id === 'publications'
+      ? target.querySelector('.archive-disclosure')
+      : target.closest('details');
+    if (!disclosure) return;
+    disclosure.open = true;
+    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+    if (archive || disclosure.classList.contains('research-disclosure')) {
+      requestAnimationFrame(() => {
+        if (location.hash.slice(1) !== encodeURIComponent(id)) return;
+        target.focus({preventScroll: true});
+        target.scrollIntoView({behavior: 'instant', block: 'start'});
+      });
     }
-    if (opened) requestAnimationFrame(() => target.scrollIntoView({behavior:'instant',block:'start'}));
-  };
-  window.addEventListener('hashchange',revealHashTarget);
+  }
+  window.addEventListener('hashchange', revealHashTarget);
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && !event.defaultPrevented && !event.metaKey && !event.ctrlKey &&
+        !event.shiftKey && !event.altKey && link.hash === location.hash) {
+      revealHashTarget();
+    }
+  });
   revealHashTarget();
 
   const videos = Array.from(document.querySelectorAll('video'));

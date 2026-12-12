@@ -1,4 +1,27 @@
-# Stylesheet bundles
+# Public site
+
+Run `python3 scripts/build_site.py` after editing the site and include the
+regenerated files with your change. Use `python3 scripts/build_site.py --check`
+to check for stale pages without writing. Use Python 3.10 or later.
+Preview locally with `python3 scripts/preview.py` and open
+[the homepage](http://127.0.0.1:8512/). Root-relative links need a web server.
+
+- Edit the shared navigation and new-page footer in `scripts/site_layout.py`.
+  The lab uses static HTML so visitors can follow these links even without scripts.
+- Edit the sample trip in `app/index.html`. The build copies its itinerary to the
+  homepage. Home styling lives in `app-feature.css`.
+- Edit the investigator directory on the homepage and profile information in
+  `scripts/build_profiles.py`. The profile builder reuses the directory
+  portraits and checks that each image exists. Only list studies and papers with documented investigator credit.
+- Maintain the library entries and filter values in `research/index.html`.
+  Keep the study descriptions and dates consistent with `participate/index.html`.
+  Run `node --test scripts/test_library.cjs` to verify search, filters and links.
+- See [HERO Brief publication](HERO_BRIEF.md) for adding published web editions,
+  testing automatic updates and optionally refreshing staged files on commit.
+- Run `python3 scripts/check_site.py` to inspect links and section targets, and
+  `python3 scripts/check_link_previews.py` to check the social preview manifest.
+
+## Stylesheet bundles
 
 Public website and newsletter copy must not use em dashes. Use periods,
 commas, colons, or parentheses as appropriate. Run

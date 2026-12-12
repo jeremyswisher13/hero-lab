@@ -98,21 +98,78 @@
     ml('account','2676652');
   </script>
   <!-- End MailerLite Universal -->
+  <script>
+    document.documentElement.classList.add('lab-pending');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('lab-pending'));
+  </script>
+  <link rel="stylesheet" href="/lab-navigation.css?v=55b7aac7603e">
+  <script src="/lab-navigation.js?v=d7c3ee8bfe31" defer></script>
 </head>
 <body class="newsletter-page">
   <a class="skip-link" href="#subscribe">Skip to newsletter signup</a>
-  <header class="newsletter-header">
-    <div class="container">
-      <a class="nav-logo" href="/" aria-label="HERO Lab home">
-        <img class="logo-img" src="images/herolab-icon.png" width="82" height="82" alt="">
-        <span class="logo-text">HERO Lab</span>
-      </a>
-      <nav class="newsletter-header-links" aria-label="Primary">
-        <a class="newsletter-back" href="/#research">Research</a>
-        <a class="newsletter-back" href="/#evidence">Evidence</a>
-      </nav>
+  <nav class="lab-nav lab-sticky" id="navbar" aria-label="Primary">
+  <div class="lab-inner">
+    <a class="lab-brand" href="/#home"><img src="/images/herolab-icon.png" alt="" width="30" height="30">HERO Lab</a>
+    <button class="lab-toggle" type="button" aria-expanded="false" aria-controls="lab-links">Menu</button>
+    <div class="lab-links" id="lab-links">
+      <details name="lab-sections">
+        <summary>Research</summary>
+        <div class="lab-options">
+          <a href="/research/">Research library</a>
+          <a href="/#research">Selected publications</a>
+          <a href="/#studies">Current studies</a>
+          <a href="/#publications">All publications</a>
+          <a href="/#conferences">Conference archive</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>Evidence</summary>
+        <div class="lab-options">
+          <a href="/#evidence">All evidence guides</a>
+          <a href="/magnesium.html">Magnesium &amp; sleep</a>
+          <a href="/cold-water-immersion.html">Cold water immersion</a>
+          <a href="/concussion.html">Concussion recovery</a>
+          <a href="/wearables.html">Sleep &amp; wearables</a>
+          <a href="/travel-circadian.html">Athlete travel</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>Our Team</summary>
+        <div class="lab-options">
+          <a href="/#team">Investigators</a>
+          <a href="/volunteers/">Research volunteers</a>
+          <a href="/#contact-research-team">Volunteer with the lab</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>HERO App</summary>
+        <div class="lab-options">
+          <a href="/app/">App overview</a>
+          <a href="/#sample-trip">Try a sample trip</a>
+          <a href="/app/#app-reel">Watch the app reel</a>
+        </div>
+      </details>
+      <details name="lab-sections" class="lab-current">
+        <summary>HERO Brief</summary>
+        <div class="lab-options">
+          <a href="#subscribe" data-analytics="newsletter-cta" data-analytics-id="newsletter_repeat">Subscribe for free</a>
+          <a href="/newsletter-archive.html">Past issues</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>Collaborate</summary>
+        <div class="lab-options">
+          <a href="/#contact">All opportunities</a>
+          <a href="/#contact-researchers">Research inquiries</a>
+          <a href="/#contact-partners">Industry partnerships</a>
+          <a href="/#contact-research-team">Volunteer opportunities</a>
+          <a href="/press.html">Press &amp; media</a>
+        </div>
+      </details>
+      <a class="lab-join" href="/participate/" data-analytics="study-cta" data-analytics-id="nav-participate">Participate in Research</a>
     </div>
-  </header>
+  </div>
+</nav>
   <main class="newsletter-main" id="main-content">
     <div class="newsletter-signup-layout">
       <div class="newsletter-intro">
@@ -133,12 +190,12 @@
         <p class="newsletter-form-note">Form not loading? <a href="https://preview.mailerlite.io/forms/2676652/201948685938984749/share" target="_blank" rel="noopener noreferrer">Open signup in a new tab &rarr;</a></p>
       </section>
       <section class="newsletter-issue-preview" aria-labelledby="newsletter-preview-title">
-        <p class="newsletter-eyebrow">From the November 10, 2026 issue</p>
+        <p class="newsletter-eyebrow">Latest issue &middot; <time datetime="2026-11-10">November 10, 2026</time></p>
         <h2 id="newsletter-preview-title">More sleep, smarter recovery</h2>
         <blockquote>
           <p><strong>Later practice, more sleep.</strong> In a small crossover study, 25 adolescent swimmers averaged an extra hour of sleep when training started at 9 instead of 7 a.m. Swim performance and most perceived recovery measures showed no clear improvement during the short camps.</p>
         </blockquote>
-        <a class="newsletter-preview-link" href="hero-brief-2026-11-10.html#research-reading">Read the November issue <span aria-hidden="true">&rarr;</span></a>
+        <a class="newsletter-preview-link" href="hero-brief-2026-11-10.html#research-reading">Read the November 10 issue <span aria-hidden="true">&rarr;</span></a>
       </section>
     </div>
     <section class="newsletter-details" aria-labelledby="newsletter-details-title">
@@ -194,7 +251,7 @@
       <h2 id="newsletter-faq-title">About your subscription</h2>
       <details>
         <summary>Can I read an issue before subscribing?</summary>
-        <p>Yes. <a href="hero-brief-2026-11-10.html">Read the November 10 issue</a> for a look at the writing, research links, and limitations we include. Our <a href="newsletter-archive.html">newsletter archive</a> contains issues that have been sent to subscribers.</p>
+        <p>Yes. <a data-brief="sample" href="hero-brief-2026-11-10.html">Read the November 10 issue</a> for a look at the writing, research links, and limitations we include. Our <a href="newsletter-archive.html">newsletter archive</a> contains issues that have been sent to subscribers.</p>
       </details>
       <details>
         <summary>What is in each issue of The HERO Brief?</summary>

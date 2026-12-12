@@ -8,7 +8,7 @@
   <meta name="keywords" content="HERO Lab, UCLA sports medicine research, athletic performance research, sleep research athletes, recovery science, WHOOP research, NCAA athlete study, concussion recovery, magnesium L-threonate athletes, cold water immersion study, UCLA UCSF collaboration, wearable technology sports, HRV athletes, sports medicine clinical trials">
   <link rel="canonical" href="https://herolabsportsmedicine.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="home-bundle.css?v=d10523db9ea6">
+  <link rel="stylesheet" href="home-bundle.css?v=60d7d4983b5b">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
@@ -372,6 +372,18 @@
   ]
 }
   </script>
+  <noscript>
+    <style>
+      .premium-home .news-banner, .premium-home .lab-nav { position:static; }
+      .premium-home .news-banner-close { display:none; }
+    </style>
+  </noscript>
+  <script>
+    document.documentElement.classList.add('lab-pending');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('lab-pending'));
+  </script>
+  <link rel="stylesheet" href="/lab-navigation.css?v=55b7aac7603e">
+  <script src="/lab-navigation.js?v=d7c3ee8bfe31" defer></script>
 </head>
 <body class="homepage-refresh premium-home">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -400,23 +412,69 @@
   </script>
 
   <!-- Navigation -->
-  <nav class="navbar" id="navbar" aria-label="Primary">
-    <div class="nav-container">
-      <a href="#home" class="nav-logo">
-        <img src="images/herolab-icon.png" alt="HERO Lab" class="logo-img" width="82" height="82">
-        <span class="logo-text">HERO Lab</span>
-      </a>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div class="nav-links" id="navLinks">
-  <a href="#research">Research</a><a href="#team">Team</a><a href="#evidence">Evidence</a><a href="app/">HERO App</a><a class="nav-newsletter-link" href="newsletter.html?hero_signup_placement=home_nav#subscribe" data-analytics="newsletter-cta" data-analytics-id="home_nav">Subscribe to HERO Brief</a><a href="#contact">Collaborate</a>
-  <a class="nav-study-link" href="magnesium-formulation-study.html#participate" data-analytics="study-cta" data-analytics-id="nav-participate">Study participation <span aria-hidden="true">↗</span></a>
-</div>
+  <nav class="lab-nav lab-fixed" id="navbar" aria-label="Primary">
+  <div class="lab-inner">
+    <a class="lab-brand" href="#home"><img src="/images/herolab-icon.png" alt="" width="30" height="30">HERO Lab</a>
+    <button class="lab-toggle" type="button" aria-expanded="false" aria-controls="lab-links">Menu</button>
+    <div class="lab-links" id="lab-links">
+      <details name="lab-sections">
+        <summary>Research</summary>
+        <div class="lab-options">
+          <a href="/research/">Research library</a>
+          <a href="#research">Selected publications</a>
+          <a href="#studies">Current studies</a>
+          <a href="#publications">All publications</a>
+          <a href="#conferences">Conference archive</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>Evidence</summary>
+        <div class="lab-options">
+          <a href="#evidence">All evidence guides</a>
+          <a href="/magnesium.html">Magnesium &amp; sleep</a>
+          <a href="/cold-water-immersion.html">Cold water immersion</a>
+          <a href="/concussion.html">Concussion recovery</a>
+          <a href="/wearables.html">Sleep &amp; wearables</a>
+          <a href="/travel-circadian.html">Athlete travel</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>Our Team</summary>
+        <div class="lab-options">
+          <a href="#team">Investigators</a>
+          <a href="/volunteers/">Research volunteers</a>
+          <a href="#contact-research-team">Volunteer with the lab</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>HERO App</summary>
+        <div class="lab-options">
+          <a href="/app/">App overview</a>
+          <a href="#sample-trip">Try a sample trip</a>
+          <a href="/app/#app-reel">Watch the app reel</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>HERO Brief</summary>
+        <div class="lab-options">
+          <a href="/newsletter.html?hero_signup_placement=home_nav#subscribe" data-analytics="newsletter-cta" data-analytics-id="home_nav">Subscribe for free</a>
+          <a href="/newsletter-archive.html">Past issues</a>
+        </div>
+      </details>
+      <details name="lab-sections">
+        <summary>Collaborate</summary>
+        <div class="lab-options">
+          <a href="#contact">All opportunities</a>
+          <a href="#contact-researchers">Research inquiries</a>
+          <a href="#contact-partners">Industry partnerships</a>
+          <a href="#contact-research-team">Volunteer opportunities</a>
+          <a href="/press.html">Press &amp; media</a>
+        </div>
+      </details>
+      <a class="lab-join" href="/participate/" data-analytics="study-cta" data-analytics-id="nav-participate">Participate in Research</a>
     </div>
-  </nav>
+  </div>
+</nav>
 
 
 <main id="main-content" tabindex="-1">
@@ -462,9 +520,45 @@
         </figure>
       </div>
     </div>
-    <a class="app-feature-photo" href="app/">
-      <img src="app/assets/travel-still-life.webp" width="849" height="705" loading="lazy" decoding="async" alt="Explore the HERO app. A phone beside a travel bag shows the Los Angeles to New York plan, with sleep and caffeine times for travel day.">
-    </a>
+    <div class="trip-sample" id="sample-trip" tabindex="-1">
+      <div class="trip-route">
+        <div><p>Sample trip</p><h3>Los Angeles<br>to New York</h3></div>
+        <img src="app/assets/travel-still-life.webp" width="849" height="705" loading="lazy" decoding="async" alt="HERO trip plan on iPhone beside a travel bag">
+      </div>
+      <!-- Sample itinerary -->
+      <div class="itinerary">
+        <fieldset class="day-picker">
+          <legend>Explore the sample trip</legend>
+          <input class="visually-hidden" type="radio" id="prepare" name="trip-day" value="prepare"><label for="prepare">Before departure</label>
+          <input class="visually-hidden" type="radio" id="fly" name="trip-day" value="fly" checked><label for="fly">Travel day</label>
+          <input class="visually-hidden" type="radio" id="arrive" name="trip-day" value="arrive"><label for="arrive">After landing</label>
+        </fieldset>
+        <section class="day-panel prepare-panel">
+          <p class="day-place">Los Angeles</p>
+          <h3>Build the trip.</h3>
+          <p>Paste a booking, find flights in your calendar, or enter them by hand. Add the flight home to plan the return journey too.</p>
+          <p>HERO uses your flights and your usual schedule to map out sleep, light, caffeine and training.</p>
+        </section>
+        <section class="day-panel fly-panel">
+          <p class="day-place">Saturday, November 21</p>
+          <h3>Fly from Los Angeles.</h3>
+          <dl class="plan-rows">
+            <div><dt>Next</dt><dd>Last caffeine by about <strong>5:45&nbsp;PM</strong><small>New York time</small></dd></div>
+            <div><dt>Tonight</dt><dd>Sleep <strong>2:45&nbsp;AM to 10:45&nbsp;AM</strong><small>New York time</small></dd></div>
+          </dl>
+        </section>
+        <section class="day-panel arrive-panel">
+          <p class="day-place">Sunday, November 22 · New York time</p>
+          <h3>Land in New York.</h3>
+          <dl class="plan-rows">
+            <div><dt>1:15 AM</dt><dd>Land in New York.<small>The plan sets aside 90 minutes after landing.</small></dd></div>
+            <div><dt>2:45 AM</dt><dd>Sleep until <strong>10:45 AM</strong>.<small>Eight hours set aside for sleep.</small></dd></div>
+            <div><dt>1:30 PM</dt><dd>Last caffeine by about <strong>1:30 PM</strong>.</dd></div>
+          </dl>
+        </section>
+      </div>
+      <!-- End sample itinerary -->
+    </div>
   </div>
 </section>
 
@@ -508,7 +602,7 @@
       </article>
     </div>
     <nav class="research-program-links" aria-label="Explore the research portfolio">
-      <span>Follow the work</span><a href="#studies">Current studies &amp; analysis status</a><a href="#evidence">Evidence guides</a><a href="#publications">Conference archive</a>
+      <span>Follow the work</span><a href="/research/">Search the research library</a><a href="#studies">Current studies &amp; analysis status</a><a href="#evidence">Evidence guides</a><a href="#conferences">Conference archive</a>
     </nav>
   </div>
 </section>
@@ -522,7 +616,7 @@
     </div>
     <div class="newsletter-action">
       <a class="btn" href="newsletter.html?hero_signup_placement=home_section#subscribe" data-analytics="newsletter-cta" data-analytics-id="home_section">Subscribe for free <span aria-hidden="true">&rarr;</span></a>
-      <a class="newsletter-archive-link" href="hero-brief-2026-11-10.html">Read the November issue <span aria-hidden="true">&rarr;</span></a>
+      <a class="newsletter-archive-link" href="hero-brief-2026-11-10.html">Read the November 10 issue <span aria-hidden="true">&rarr;</span></a>
       <small>One email each month, on the second Tuesday. Unsubscribe anytime.</small>
     </div>
   </div>
@@ -555,7 +649,7 @@
 </div></section>
 
 <section class="section premium-research" id="studies">
-<div class="container"><header class="premium-section-heading"><p class="refresh-eyebrow">Current studies &amp; research status</p><h2>The questions we are studying.</h2><p>Explore ongoing work, posted results, and analyses under review. Each summary keeps the study design and its current status together.</p></header>
+<div class="container"><header class="premium-section-heading"><p class="refresh-eyebrow">Current studies &amp; research status</p><h2>The questions we are studying.</h2><p>Explore ongoing work, posted results, and analyses under review.</p><a class="text-link library-link" href="/participate/">Find a study to ask about <span aria-hidden="true">→</span></a></header>
 <details class="research-disclosure">
   <summary>
     <span class="disclosure-status">Analysis underway</span>
@@ -782,6 +876,7 @@
 <h3>Jeremy Swisher, MD</h3>
 <p class="team-role">Principal Investigator</p>
 <p class="team-affiliation">UCLA</p>
+<a href="/team/jeremy-swisher/" class="profile-link" aria-label="View profile for Jeremy Swisher">View profile <span aria-hidden="true">→</span></a>
 
 
 
@@ -799,6 +894,7 @@
 <h3>Joshua Goldman, MD, MBA</h3>
 <p class="team-role">Principal Investigator</p>
 <p class="team-affiliation">UCLA</p>
+<a href="/team/joshua-goldman/" class="profile-link" aria-label="View profile for Joshua Goldman">View profile <span aria-hidden="true">→</span></a>
 
 
 
@@ -815,6 +911,7 @@
 <h3>Kimberly Burbank, MD</h3>
 <p class="team-role">Principal Investigator</p>
 <p class="team-affiliation">UCLA</p>
+<a href="/team/kimberly-burbank/" class="profile-link" aria-label="View profile for Kimberly Burbank">View profile <span aria-hidden="true">→</span></a>
 
 
 
@@ -830,6 +927,7 @@
 <h3>Brian Donohoe, MD</h3>
 <p class="team-role">Co-Investigator</p>
 <p class="team-affiliation">UCLA</p>
+<a href="/team/brian-donohoe/" class="profile-link" aria-label="View profile for Brian Donohoe">View profile <span aria-hidden="true">→</span></a>
 
 
 
@@ -845,6 +943,7 @@
 <h3>Calvin Duffaut, MD</h3>
 <p class="team-role">Co-Investigator</p>
 <p class="team-affiliation">UCLA</p>
+<a href="/team/calvin-duffaut/" class="profile-link" aria-label="View profile for Calvin Duffaut">View profile <span aria-hidden="true">→</span></a>
 
 
 
@@ -861,6 +960,7 @@
 <h3>Nelson Boland, MD</h3>
 <p class="team-role">Co-Investigator</p>
 <p class="team-affiliation">UCLA</p>
+<a href="/team/nelson-boland/" class="profile-link" aria-label="View profile for Nelson Boland">View profile <span aria-hidden="true">→</span></a>
 
 
 
@@ -876,6 +976,7 @@
 <h3>Nicolas Hatamiya, DO</h3>
 <p class="team-role">Collaborating Investigator</p>
 <p class="team-affiliation">UCSF</p>
+<a href="/team/nicolas-hatamiya/" class="profile-link" aria-label="View profile for Nicolas Hatamiya">View profile <span aria-hidden="true">→</span></a>
 
 
 
@@ -891,6 +992,7 @@
 <h3>Jeremy Vail, PT, SCS, OCS</h3>
 <p class="team-role">Director of Rehabilitation</p>
 <p class="team-affiliation">UCLA Athletics</p>
+<a href="/team/jeremy-vail/" class="profile-link" aria-label="View profile for Jeremy Vail">View profile <span aria-hidden="true">→</span></a>
 
 
 
@@ -973,8 +1075,9 @@
 
 
 
-<section class="section premium-archive" id="publications">
-<div class="container"><header class="premium-section-heading"><p class="refresh-eyebrow">Publications &amp; presentations</p><h2>The work, in detail.</h2></header><details class="archive-disclosure"><summary>Browse publications, conference presentations, and manuscripts <span aria-hidden="true">+</span></summary><div class="publications-grid" data-reveal-group="">
+<section class="section premium-archive" id="publications" tabindex="-1">
+<div class="container"><header class="premium-section-heading"><p class="refresh-eyebrow">Publications &amp; presentations</p><h2>The work, in detail.</h2><a class="text-link library-link" href="/research/">Search and filter research <span aria-hidden="true">→</span></a></header><details class="archive-disclosure"><summary>Browse publications, conference presentations, and manuscripts <span aria-hidden="true">+</span></summary><h2 class="archive-group">Journal articles</h2>
+<div class="publications-grid">
 <article class="pub-card">
 <div class="pub-type pub-type--published">Peer-Reviewed Publication</div>
 <h3>Enhancing Sleep in NCAA Division I Athletes: A Study of Sleep Extension Feasibility</h3>
@@ -1005,6 +1108,9 @@
 <span aria-hidden="true">→</span>
 </a>
 </article>
+</div>
+<h2 class="archive-group" id="conferences" tabindex="-1">Conference presentations</h2>
+<div class="publications-grid">
 <article class="pub-card">
 <div class="pub-type pub-type--presented">Podium Presentation</div>
 <h3>The Impact of Cold Water Immersion on Recovery and Performance in Division I Athletes</h3>
@@ -1035,6 +1141,9 @@
 <span aria-hidden="true">→</span>
 </a>
 </article>
+</div>
+<h2 class="archive-group">Manuscripts</h2>
+<div class="publications-grid">
 <article class="pub-card">
 <div class="pub-type pub-type--prep">Manuscript In Preparation</div>
 <h3>Magnesium L-Threonate in NCAA Division I Athletes: Full Trial Analysis</h3>
@@ -1078,10 +1187,9 @@
 </div>
 <div class="contact-card" id="contact-athletes">
 <h3>For Athletes</h3>
-<p>UCLA varsity athletes can ask the study team about eligibility, visits, and timing for the planned spring 2027 magnesium cohort.</p>
+<p>Compare the concussion recovery study and the planned spring 2027 magnesium cohort. Ask the team about eligibility, visits and timing.</p>
 <div class="contact-card-actions">
-<a class="btn btn-primary" href="mailto:jswisher@mednet.ucla.edu?subject=Athlete%20Study%20Enrollment%3A%20HERO%20Lab&amp;body=I%20am%20a%20UCLA%20varsity%20athlete%20interested%20in%20participating%20in%20a%20HERO%20Lab%20study." data-analytics="inquiry" data-analytics-id="athlete-participation">Ask about participation</a>
-<a class="contact-link" href="magnesium-formulation-study.html" data-analytics="study-cta" data-analytics-id="contact-study">Explore the magnesium study →</a>
+<a class="btn btn-primary" href="/participate/" data-analytics="study-cta" data-analytics-id="contact-study">Explore study participation</a>
 </div>
 </div>
 <div class="contact-card" id="contact-partners">
@@ -1119,6 +1227,8 @@
         <div class="footer-links">
           <div class="footer-col">
             <h4>Research</h4>
+            <a href="/research/">Research library</a>
+            <a href="/participate/">Participate in research</a>
             <a href="#studies">Current Studies</a>
             <a href="#publications">Publications</a>
             <a href="press.html">Press &amp; Media</a>
@@ -1154,9 +1264,9 @@
     </div>
   </footer>
 
-  <script src="script.js?v=ca8392487b0a" defer></script>
+  <script src="/script.js?v=f8a6ee36bcdc" defer></script>
 
-<script src="premium.js?v=20260906-premium" defer></script>
+<script src="/premium.js?v=fa731169757f" defer></script>
   <script src="analytics-config.js?v=20260907-ga4" defer></script>
   <script src="analytics.js?v=d8d2bbc7a108" defer></script>
   <script src="study-film.js?v=20260906-film" defer></script>

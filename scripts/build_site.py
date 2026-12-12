@@ -50,7 +50,7 @@ def build(check):
     for page in EXISTING + ['research/index.html', 'participate/index.html']:
         path = ROOT / page
         current = path.read_text()
-        output = render_page(current, page)
+        output = render_page(current, page, view_only=page == 'research/index.html')
         if page == 'index.html':
             output = sample_trip(output)
         if page.startswith(('research/', 'participate/')):

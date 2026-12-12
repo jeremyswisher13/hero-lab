@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Research Library | HERO Lab</title>
   <meta name="description" content="Search HERO Lab journal articles, conference presentations and studies. Explore what researchers found, how they studied athletes and which questions remain open.">
@@ -34,8 +35,13 @@
     document.documentElement.classList.add('lab-pending');
     document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('lab-pending'));
   </script>
-  <link rel="stylesheet" href="/lab-navigation.css?v=55b7aac7603e">
+  <link rel="stylesheet" href="/lab-navigation.css?v=1ea297bac6b6">
   <script src="/lab-navigation.js?v=d7c3ee8bfe31" defer></script>
+  <!-- Page analytics -->
+  <link rel="stylesheet" href="/analytics-consent.css?v=3bd3fe42654f">
+  <script src="/analytics-config.js?v=53d42e9a1603" defer></script>
+  <script src="/analytics.js?v=920badd8d0ea" defer></script>
+  <!-- End page analytics -->
 </head>
 <body>
   <a class="lab-skip" href="#main-content">Skip to main content</a>
@@ -98,10 +104,11 @@
           <a href="/press.html">Press &amp; media</a>
         </div>
       </details>
-      <a class="lab-join" href="/participate/" data-analytics="study-cta" data-analytics-id="nav-participate">Participate in Research</a>
+      <a class="lab-join" href="/participate/">Participate in Research</a>
     </div>
   </div>
 </nav>
+<div id="lab-consent"></div>
   <main id="main-content" tabindex="-1" class="library">
     <header class="library-intro">
       <div class="library-shell">
@@ -118,7 +125,7 @@
             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
             </svg>
-            <input type="search" id="library-query" placeholder="Keyword, title or trial ID" autocomplete="off" enterkeyhint="search" aria-controls="results">
+            <input type="search" id="library-query" placeholder="Keyword, title or trial ID" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="results">
           </span>
         </label>
         <label>Topic
@@ -193,7 +200,7 @@
             <p>In a study of 50 athletes, daily reminders encouraged 10 hours of sleep a night. WHOOP estimates showed no significant increase in nighttime sleep. WHOOP’s sleep consistency score rose, but without a comparison group we can’t tell whether the reminders caused that change.</p>
             <div class="library-links">
               <a href="/sleep-extension-2026.html">Findings and limitations <span aria-hidden="true">→</span></a>
-              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13716884/" data-analytics="publication-source" data-analytics-id="sleep-extension-2026">Full text on PubMed Central <span aria-hidden="true">↗</span></a>
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13716884/">Full text on PubMed Central <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
@@ -211,7 +218,7 @@
             <p>This narrative review explains how jet lag differs from travel fatigue and brings together research on sleep and recovery during long trips. The authors did not test whether a particular travel plan improved performance.</p>
             <div class="library-links">
               <a href="/athlete-travel-2026.html">Review and limitations <span aria-hidden="true">→</span></a>
-              <a href="https://link.springer.com/article/10.1007/s40279-026-02455-y" data-analytics="publication-source" data-analytics-id="athlete-travel-2026">Full text in Sports Medicine <span aria-hidden="true">↗</span></a>
+              <a href="https://link.springer.com/article/10.1007/s40279-026-02455-y">Full text in Sports Medicine <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
@@ -229,7 +236,7 @@
             <p>WHOOP estimated that 82 athletes slept an average of 6 hours and 49 minutes a night. That figure describes this group. It doesn’t tell us how much sleep athletes need or how accurately the device measures sleep.</p>
             <div class="library-links">
               <a href="/collegiate-athlete-sleep-2024.html">Findings and limitations <span aria-hidden="true">→</span></a>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/38174994/" data-analytics="publication-source" data-analytics-id="collegiate-athlete-sleep-2024">Abstract on PubMed <span aria-hidden="true">↗</span></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/38174994/">Abstract on PubMed <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
@@ -395,6 +402,7 @@
     <a href="/faq.html">FAQ</a>
     <a href="/#contact">Contact</a>
     <a href="/privacy.html">Privacy</a>
+    <button type="button" data-analytics-preferences hidden>Analytics preferences</button>
   </nav>
 </footer>
 </body>

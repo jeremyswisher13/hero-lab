@@ -1807,3 +1807,198 @@ test('Summit clicks wait for consent and tag readiness and stop after withdrawal
   f.decline();
   suppressedClick();
 });
+
+const VIEW_ONLY_PAGES = [
+  ['/research/', 'research-library', 'HERO Lab research library'],
+  ...[
+    ['brian-donohoe', 'Brian Donohoe'], ['calvin-duffaut', 'Calvin Duffaut'],
+    ['jeremy-swisher', 'Jeremy Swisher'], ['jeremy-vail', 'Jeremy Vail'],
+    ['joshua-goldman', 'Joshua Goldman'], ['kimberly-burbank', 'Kimberly Burbank'],
+    ['nelson-boland', 'Nelson Boland'], ['nicolas-hatamiya', 'Nicolas Hatamiya']
+  ].map(([slug, name]) => ['/team/' + slug + '/', 'team-' + slug, name + ' | HERO Lab'])
+];
+const LIBRARY_QUERY = 'topic=concussion&status=enrolling&type=study&year=undated&q=private-search&email=private-reader%40example.com';
+
+function assertNoCollection(f, pathname) {
+  assert.equal(scripts(f).length, 0, pathname);
+  assert.deepEqual(f.calls(), [], pathname);
+  assert.deepEqual(f.queryReads, [], pathname);
+  assert.deepEqual(f.referrerReads, [], pathname);
+}
+
+test('library and profile routes each emit one consented, canonical pageview with only approved attribution', () => {
+  for (const [canonical, page_id, page_title] of VIEW_ONLY_PAGES) {
+    for (const suffix of ['', 'index.html']) {
+      const pathname = canonical + suffix;
+      const search = (suffix ? newsletterQuery() + '&utm_term=private-term&' : '?') + LIBRARY_QUERY;
+      const referrer = 'https://profiles.ucla.edu/private-path?q=private-query#private-fragment';
+      const f = boot({location: {pathname, search}, referrer, stored: suffix ? granted() : undefined});
+      if (!suffix) {
+        assertNoCollection(f, pathname);
+        f.decline();
+        assertNoCollection(f, pathname);
+        f.preference.click();
+        f.allow();
+      }
+      assert.deepEqual(contexts(f), [], pathname);
+      const script = f.load();
+      assert.equal(script.referrerPolicy, 'no-referrer');
+      assert.equal(script.src, 'https://www.googletagmanager.com/gtag/js?id=' + ID);
+      f.rerun();
+      f.fire('visibilitychange');
+      f.window.dispatchEvent({type: 'pageshow', persisted: true});
+      assert.equal(scripts(f).length, 1, pathname);
+      const context = {
+        page_title, page_location: 'https://herolabsportsmedicine.com' + canonical,
+        page_referrer: suffix ? '' : 'https://www.ucla.edu/',
+        campaign_source: suffix ? 'newsletter' : '', campaign_medium: suffix ? 'email' : '',
+        campaign_id: suffix ? 'hero_brief_2026_10' : '', campaign_name: suffix ? 'hero_brief_2026_10' : '',
+        campaign_term: '', campaign_content: ''
+      };
+      const configs = f.calls().filter(call => call[0] === 'config');
+      assert.equal(configs.length, 1, pathname);
+      assert.equal(configs[0][2].send_page_view, false);
+      for (const [key, value] of Object.entries(context)) assert.equal(configs[0][2][key], value, pathname);
+      assert.deepEqual(f.events(), [['event', 'page_view', {send_to: ID, page_id, ...context}]], pathname);
+      assert.doesNotMatch(JSON.stringify([f.calls(), f.storageWrites, f.sessionWrites]),
+        /private-|utm_|concussion|enrolling|undated|topic=|status=|type=|year=|What helps recovery/);
+      f.preference.click();
+      f.decline();
+      f.fire('visibilitychange');
+      assert.equal(f.window['ga-disable-' + ID], true);
+      assert.equal(f.events().length, 1);
+    }
+  }
+});
+
+test('participation, directory listings, unlisted profiles and nested pages cannot start analytics', () => {
+  for (const pathname of [
+    '/participate/', '/participate/index.html', '/team/', '/team/index.html',
+    '/team/unlisted/', '/team/unlisted/index.html', '/team/jeremy-swisher/private/',
+    '/team/%6aeremy-swisher/', '/research/private/', '/research/results.html'
+  ]) {
+    const f = boot({stored: granted(), location: {pathname, search: signupQuery()}});
+    f.fire('visibilitychange');
+    f.click('study-cta', 'nav-participate');
+    assertNoCollection(f, pathname);
+    assert.deepEqual(f.storageReads, [], pathname);
+    assert.deepEqual(f.sessionWrites, [], pathname);
+    assert.equal(f.document.getElementById('hero-analytics-allow'), null, pathname);
+  }
+});
+
+test('library and profile pageviews honor privacy guards before and during tag loading', () => {
+  for (const pathname of ['/research/', '/team/jeremy-swisher/']) {
+    const location = {pathname, search: '?' + LIBRARY_QUERY};
+    for (const guard of [
+      {stored: denied()}, {navigator: {doNotTrack: '1'}}, {navigator: {globalPrivacyControl: true}},
+      {navigator: {webdriver: true}}, {frame: true}, {prerendering: true},
+      {location: {...location, hostname: 'localhost'}}, {location: {...location, protocol: 'http:'}}
+    ]) {
+      const f = boot({stored: granted(), location, ...guard});
+      assertNoCollection(f, pathname);
+    }
+    for (const interrupt of [
+      f => f.decline(),
+      f => { f.window.navigator.globalPrivacyControl = true; },
+      f => { f.window.location.pathname = '/participate/'; }
+    ]) {
+      const f = boot({location, stored: granted()});
+      interrupt(f);
+      f.load();
+      assert.deepEqual(contexts(f), [], pathname);
+      assert.equal(f.window['ga-disable-' + ID], true);
+    }
+  }
+});
+
+test('approved clicks, inferred signup links and film playback never add library or profile events', () => {
+  for (const [pathname] of VIEW_ONLY_PAGES) {
+    const f = accept(boot({location: {pathname}, videos: ['study-film-web']}));
+    const before = f.calls();
+    assert.equal(pageviews(f).length, 1);
+    f.click('study-cta', 'nav-participate');
+    f.click('inquiry', 'study-participation');
+    f.click('publication-source', 'sleep-extension-2026', {type: 'auxclick', button: 1});
+    f.click('newsletter-cta', 'home_nav');
+    f.click('download', 'study-film-web');
+    const link = clickLink(f, '/newsletter.html?hero_signup_placement=home_nav', {noRead: true});
+    assert.equal(link.hrefReads, 0, pathname);
+    const [film] = f.videos;
+    film.fire('playing');
+    film.ranges = [[0, 100]];
+    film.fire('timeupdate');
+    film.fire('ended');
+    assert.deepEqual(f.calls(), before, pathname);
+    assert.equal(f.window.HERO_NEWSLETTER_ANALYTICS, undefined);
+  }
+});
+
+test('searches, filters and browser history changes leave library analytics and storage untouched', () => {
+  const location = new URL('https://herolabsportsmedicine.com/research/?' + LIBRARY_QUERY + '#private-hash');
+  const landing = {pathname: location.pathname, search: location.search, href: location.href};
+  const f = boot({location: landing});
+  const html = fs.readFileSync(path.join(root, 'research/index.html'), 'utf8');
+  const content = f.document.createElement('div');
+  content.innerHTML = html.match(/<main\b[\s\S]*?<\/main>/)[0];
+  f.document.body.append(content);
+  const form = content.querySelector('form');
+  const input = form.querySelector('#library-query');
+  for (const select of form.querySelectorAll('select')) {
+    select.name = select.getAttribute('name');
+    select.options = select.querySelectorAll('option').map(option => ({value: option.getAttribute('value')}));
+  }
+  // Exercise the library's actual replaceState calls on the same page as the tag.
+  const history = {replaceState(state, title, url) {
+    f.window.location.href = url.href;
+    landing.search = url.search;
+  }};
+  input.value = '';
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'research/library.js'), 'utf8'), {
+    window: f.window, document: f.document, location: f.window.location, history, URL, URLSearchParams
+  });
+  input.value = 'private-form-query';
+  input.dispatchEvent({type: 'input', isTrusted: true});
+  accept(f);
+  assert.equal(pageviews(f).length, 1);
+  const snapshot = () => plain([f.calls(), f.storageWrites, f.sessionWrites, f.document.cookieWrites]);
+  const before = snapshot();
+  assert.doesNotMatch(JSON.stringify(before), /private-|concussion|enrolling|undated/);
+  input.value = 'private-second-query';
+  for (const type of ['input', 'search', 'change']) input.dispatchEvent({type, isTrusted: true});
+  const filters = {topic: 'magnesium', status: 'presented', type: 'presentation', year: '2026'};
+  for (const select of form.querySelectorAll('select')) {
+    select.value = filters[select.name];
+    select.dispatchEvent({type: 'change', isTrusted: true});
+  }
+  const url = new URL(f.window.location.href);
+  for (const [name, value] of Object.entries(filters)) assert.equal(url.searchParams.get(name), value);
+  assert.doesNotMatch(url.href, /private-(?:form|second)-query/);
+  form.dispatchEvent({type: 'submit', isTrusted: true});
+  for (const type of ['popstate', 'hashchange']) f.window.dispatchEvent({type, isTrusted: true});
+  f.fire('visibilitychange');
+  assert.deepEqual(snapshot(), before);
+});
+
+test('rendered library and profiles load shared consent assets in order while participation stays untracked', () => {
+  const origin = 'https://herolabsportsmedicine.com';
+  const expected = ['analytics-consent.css', 'analytics-config.js', 'analytics.js'].map(file => {
+    const hash = require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root, file)));
+    return origin + '/' + file + '?v=' + hash.digest('hex').slice(0, 12);
+  });
+  for (const [pathname] of VIEW_ONLY_PAGES) {
+    const html = fs.readFileSync(path.join(root, pathname, 'index.html'), 'utf8');
+    const page = new URL(pathname, origin);
+    const assets = [...html.matchAll(/<(?:script|link)\b[^>]+(?:src|href)="([^"]*analytics[^"]*)"[^>]*>/g)];
+    assert.deepEqual(assets.map(([, src]) => new URL(src, page).href), expected, pathname);
+    assert.match(html, /<\/nav>\s*<div id="lab-consent"><\/div>\s*<main id="main-content"/, pathname);
+    assert.match(html, /<meta name="referrer" content="no-referrer">/);
+    assert.doesNotMatch(html, /data-analytics(?:-id)?="/);
+    assert.match(assets[0][0], /<link\b[^>]*rel="stylesheet"/);
+    assert.ok(assets.slice(1).every(([tag]) => /\sdefer\b/.test(tag)), pathname);
+    assert.match(html, /<button\b(?=[^>]*data-analytics-preferences)(?=[^>]*\bhidden\b)[^>]*>Analytics preferences<\/button>/);
+    assert.doesNotMatch(html, /<(?:input|textarea|select|form)\b[^>]+data-analytics|googletagmanager\.com|google-analytics\.com/i);
+  }
+  const participation = fs.readFileSync(path.join(root, 'participate/index.html'), 'utf8');
+  assert.doesNotMatch(participation, /<(?:script|link)\b[^>]*analytics|data-analytics\b|lab-consent|googletagmanager\.com|google-analytics\.com|\bgtag\s*\(/i);
+});

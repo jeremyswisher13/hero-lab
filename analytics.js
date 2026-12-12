@@ -33,6 +33,19 @@
     '/summit/': ['summit', 'HERO Summit 2028']
   };
   pages['/summit/index.html'] = pages['/summit/'];
+  // These public pages report just a canonical page view. Keep the list
+  // explicit so participant pages and new routes stay excluded by default.
+  var viewPages = {
+    '/research/': ['research-library', 'HERO Lab research library'],
+    '/team/jeremy-swisher/': ['team-jeremy-swisher', 'Jeremy Swisher | HERO Lab'],
+    '/team/joshua-goldman/': ['team-joshua-goldman', 'Joshua Goldman | HERO Lab'],
+    '/team/kimberly-burbank/': ['team-kimberly-burbank', 'Kimberly Burbank | HERO Lab'],
+    '/team/brian-donohoe/': ['team-brian-donohoe', 'Brian Donohoe | HERO Lab'],
+    '/team/calvin-duffaut/': ['team-calvin-duffaut', 'Calvin Duffaut | HERO Lab'],
+    '/team/nelson-boland/': ['team-nelson-boland', 'Nelson Boland | HERO Lab'],
+    '/team/nicolas-hatamiya/': ['team-nicolas-hatamiya', 'Nicolas Hatamiya | HERO Lab'],
+    '/team/jeremy-vail/': ['team-jeremy-vail', 'Jeremy Vail | HERO Lab']
+  };
   var summitInterestForm = 'https://docs.google.com/forms/d/e/1FAIpQLScW73wTo-y7QrfkWksfaBFM2bTVXdXcJMDpBX958PjF4515jA/viewform';
   // Accept only these public subjects and MailerLite's exact campaign labels.
   var newsletterCampaigns = {
@@ -110,9 +123,10 @@
   var has = function (obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); };
   var initialPath = window.location.pathname;
   var pageOpenedAt = Date.now();
-  if (!has(pages, initialPath)) return;
-  var page = pages[initialPath];
   var pagePath = initialPath.replace(/\/index\.html$/, '/');
+  var viewOnly = has(viewPages, pagePath);
+  if (!viewOnly && !has(pages, initialPath)) return;
+  var page = viewOnly ? viewPages[pagePath] : pages[initialPath];
   var signupSessionKey = 'hero-signup-source-v1';
   var signupSessionLifetime = 30 * 60 * 1000;
 
@@ -370,7 +384,7 @@
       }, campaign));
       active = true;
       pageview();
-      instrumentFilms();
+      if (!viewOnly) instrumentFilms();
     };
     script.onerror = function () { loading = false; script.remove(); };
     document.head.appendChild(script);
@@ -380,23 +394,32 @@
   panel.className = 'hero-analytics-panel';
   panel.setAttribute('aria-labelledby', 'hero-analytics-title');
   panel.innerHTML = '<h2 id="hero-analytics-title">Optional website analytics</h2>' +
-    '<p>Google Analytics cookies help HERO Lab measure visits, referrals from Google, Instagram and UCLA, newsletter signup requests and Summit form clicks.</p>' +
+    (viewOnly
+      ? '<p>With your permission, HERO Lab uses Google Analytics cookies to count visits and referrals from Google, Instagram and UCLA. We keep library searches and filters out of analytics.</p>'
+      : '<p>Google Analytics cookies help HERO Lab measure visits, referrals from Google, Instagram and UCLA, newsletter signup requests and Summit form clicks.</p>') +
     '<p id="hero-analytics-status"></p><div class="hero-analytics-actions"><button type="button" id="hero-analytics-allow">Allow analytics</button>' +
     '<button type="button" id="hero-analytics-decline">Decline</button></div>' +
     '<a class="hero-analytics-details" href="/privacy.html#analytics">Analytics privacy details</a>';
   panel.hidden = !!choice;
-  var skipLink = document.querySelector('body > .skip-link');
-  if (skipLink) skipLink.after(panel);
-  else document.body.prepend(panel);
+  var inlineNotice = viewOnly && document.getElementById('lab-consent');
+  if (inlineNotice) {
+    inlineNotice.appendChild(panel);
+  } else {
+    var skipLink = document.querySelector('body > .skip-link, body > .lab-skip');
+    if (skipLink) skipLink.after(panel);
+    else document.body.prepend(panel);
+  }
 
   function revealFocusedControl(target) {
     if (panel.hidden || target.tabIndex < 0 || !target.matches(':focus-visible') ||
-        target.closest('#navbar, #newsBanner, .skip-link')) return;
+        target.closest('#navbar, #newsBanner, .skip-link, .lab-skip')) return;
     var floating = window.getComputedStyle(panel).position === 'fixed';
     if (floating && panel.contains(target)) return;
     var control = target.getBoundingClientRect();
     var navbar = document.getElementById('navbar');
-    var top = navbar ? navbar.getBoundingClientRect().bottom + 8 : 8;
+    // On a narrow screen the notice sits above the sticky lab navigation.
+    var aboveNav = !inlineNotice && !floating && panel.contains(target) && navbar && navbar.classList.contains('lab-sticky');
+    var top = navbar && !aboveNav ? navbar.getBoundingClientRect().bottom + 8 : 8;
     var bottom = window.innerHeight - 8;
     if (floating) {
       var notice = panel.getBoundingClientRect();
@@ -457,6 +480,7 @@
   // Payloads use fixed labels, never link destinations, dynamic titles,
   // raw referrers or form values. Google also collects standard session information.
   function send(path, title, event, signupPlacement) {
+    if (viewOnly && event) return;
     // A consented signup can finish while its reader switches to their inbox.
     // Only that request's acceptance callback may finish in a hidden tab.
     if (!active || !consented() || !permitted() ||
@@ -561,8 +585,10 @@
     if (!has(clicks, kind) || !has(clicks[kind], id)) return;
     send(kind + ':' + id + ':' + page[0], clicks[kind][id] + ' | ' + page[1], true);
   }
-  document.addEventListener('click', click, true);
-  document.addEventListener('auxclick', click, true);
+  if (!viewOnly) {
+    document.addEventListener('click', click, true);
+    document.addEventListener('auxclick', click, true);
+  }
 
   function instrumentFilms() {
   document.querySelectorAll('video[data-analytics-video]').forEach(function (video) {

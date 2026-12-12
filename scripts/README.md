@@ -21,6 +21,23 @@ Preview locally with `python3 scripts/preview.py` and open
 - Run `python3 scripts/check_site.py` to inspect links and section targets, and
   `python3 scripts/check_link_previews.py` to check the social preview manifest.
 
+## Library and investigator page views
+
+The library and eight named investigator pages count one page view per document
+after permission. The routes and public titles are listed in `viewPages` in
+`analytics.js`. Use the canonical path for each directory and its index file.
+These pages do not register HERO click, film or form tracking. The participation
+page has no analytics scripts. Keep new routes outside the list unless approved.
+
+The library keeps search text in the browser. Its shareable filter parameters
+stay out of the canonical page location sent to GA4. Keep Enhanced Measurement
+off on the web stream, including history changes, site search and form events.
+These automatic settings are independent of the site's manual page views.
+
+Use the GA4 Pages and screens report with Page path and screen class to review
+`/research/` and the eight `/team/` paths. Count these visits from deployment
+onward. Approved campaign and referral rules continue to apply.
+
 ## Referral tracking
 
 On eligible pages, the Google tag loads only after analytics consent. At tag

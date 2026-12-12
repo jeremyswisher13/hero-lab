@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jeremy Swisher, MD | HERO Lab</title>
   <meta name="description" content="Dr. Swisher studies concussion recovery, injury prevention and how wearable devices capture changes in athletes’ physiology.">
@@ -66,8 +67,13 @@
     document.documentElement.classList.add('lab-pending');
     document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('lab-pending'));
   </script>
-  <link rel="stylesheet" href="/lab-navigation.css?v=55b7aac7603e">
+  <link rel="stylesheet" href="/lab-navigation.css?v=1ea297bac6b6">
   <script src="/lab-navigation.js?v=d7c3ee8bfe31" defer></script>
+  <!-- Page analytics -->
+  <link rel="stylesheet" href="/analytics-consent.css?v=3bd3fe42654f">
+  <script src="/analytics-config.js?v=53d42e9a1603" defer></script>
+  <script src="/analytics.js?v=920badd8d0ea" defer></script>
+  <!-- End page analytics -->
 </head>
 <body>
 <a class="lab-skip" href="#main-content">Skip to main content</a>
@@ -130,10 +136,11 @@
           <a href="/press.html">Press &amp; media</a>
         </div>
       </details>
-      <a class="lab-join" href="/participate/" data-analytics="study-cta" data-analytics-id="nav-participate">Participate in Research</a>
+      <a class="lab-join" href="/participate/">Participate in Research</a>
     </div>
   </div>
 </nav>
+<div id="lab-consent"></div>
 <main id="main-content" tabindex="-1" class="profile">
   <header class="profile-header">
     <div class="profile-wrap">
@@ -207,6 +214,7 @@
     <a href="/faq.html">FAQ</a>
     <a href="/#contact">Contact</a>
     <a href="/privacy.html">Privacy</a>
+    <button type="button" data-analytics-preferences hidden>Analytics preferences</button>
   </nav>
 </footer>
 </body>

@@ -249,6 +249,7 @@ def profile_html(person, articles):
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <meta name="description" content="{description}">
@@ -326,7 +327,7 @@ def main():
     for person in PROFILES:
         path = f'team/{person.slug}/index.html'
         target = ROOT / path
-        html = render_page(profile_html(person, articles), path)
+        html = render_page(profile_html(person, articles), path, view_only=True)
         if not target.is_file() or html != target.read_text():
             if args.check:
                 stale.append(path)

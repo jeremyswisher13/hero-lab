@@ -28,7 +28,7 @@ FOOTER = """<footer class="lab-footer">
     <a href="/newsletter.html#subscribe">Subscribe to HERO Brief</a>
     <a href="/faq.html">FAQ</a>
     <a href="/#contact">Contact</a>
-    <a href="/privacy.html">Privacy</a>
+    <a href="/privacy.html">Privacy</a>{preferences}
   </nav>
 </footer>"""
 
@@ -86,31 +86,38 @@ def navigation(path):
       </details>''')
     kind = 'lab-fixed' if path in FIXED else 'lab-sticky'
     here = ' aria-current="page"' if current == '/participate/' else ''
+    study_tracking = ' data-analytics="study-cta" data-analytics-id="nav-participate"' if path in EXISTING else ''
     return f'''<nav class="lab-nav {kind}" id="navbar" aria-label="Primary">
   <div class="lab-inner">
     <a class="lab-brand" href="{home}#home"><img src="/images/herolab-icon.png" alt="" width="30" height="30">HERO Lab</a>
     <button class="lab-toggle" type="button" aria-expanded="false" aria-controls="lab-links">Menu</button>
     <div class="lab-links" id="lab-links">
 {chr(10).join(sections)}
-      <a class="lab-join" href="/participate/" data-analytics="study-cta" data-analytics-id="nav-participate"{here}>Participate in Research</a>
+      <a class="lab-join" href="/participate/"{study_tracking}{here}>Participate in Research</a>
     </div>
   </div>
 </nav>'''
 
 
-def render_page(html, path):
+def render_page(html, path, *, view_only=False):
     """Idempotent. New pages use LAB_NAV and LAB_FOOTER, legacy pages keep local footers."""
     path = str(path)
     new = path not in EXISTING
     if new:
         skip = '<a class="lab-skip" href="#main-content">Skip to main content</a>'
         html = html.replace('<!-- LAB_NAV -->', skip + '\n' + '<!-- LAB_BAR -->')
-        html = html.replace('<!-- LAB_FOOTER -->', FOOTER)
-        html = re.sub(r'<footer class="lab-footer">.*?</footer>', lambda _: FOOTER, html, flags=re.S)
+        preferences = '\n    <button type="button" data-analytics-preferences hidden>Analytics preferences</button>'
+        footer = FOOTER.format(preferences=preferences if view_only else '')
+        html = html.replace('<!-- LAB_FOOTER -->', footer)
+        html = re.sub(r'<footer class="lab-footer">.*?</footer>', lambda _: footer, html, flags=re.S)
+        html = re.sub(r'  <!-- Page analytics -->.*?  <!-- End page analytics -->\n', '', html, flags=re.S)
     nav_pattern = r'<!-- LAB_BAR -->|<nav class="(?:navbar|lab-nav [^"]+)" id="navbar".*?</nav>'
     if path in ('newsletter.html', 'newsletter-archive.html'):
         nav_pattern += r'|<header class="(?:newsletter-header|site-header)">.*?</header>'
-    html, count = re.subn(nav_pattern, lambda _: navigation(path), html, flags=re.S)
+    notice = '\n<div id="lab-consent"></div>'
+    html = html.replace(notice, '')
+    bar = navigation(path) + (notice if view_only else '')
+    html, count = re.subn(nav_pattern, lambda _: bar, html, flags=re.S)
     if count != 1:
         raise ValueError(f'{path} has {count} primary navigation slots')
     # Reserve just the collapsed header during loading. Leave native details
@@ -123,6 +130,13 @@ def render_page(html, path):
     html = html.replace(pending, '')
     assets = pending + f'''  <link rel="stylesheet" href="{asset('lab-navigation.css')}">
   <script src="{asset('lab-navigation.js')}" defer></script>'''
+    if view_only:
+        assets += f'''
+  <!-- Page analytics -->
+  <link rel="stylesheet" href="{asset('analytics-consent.css')}">
+  <script src="{asset('analytics-config.js')}" defer></script>
+  <script src="{asset('analytics.js')}" defer></script>
+  <!-- End page analytics -->'''
     html = re.sub(r'  <link rel="stylesheet" href="/lab-navigation.css[^"]*">\n  <script src="/lab-navigation.js[^"]*" defer></script>\n', '', html)
     html = html.replace('</head>', assets+'\n</head>')
     for script in ('script.js','premium.js'):

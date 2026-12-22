@@ -3148,6 +3148,7 @@ video { max-width:100%; }
 .evidence-text-links { display:flex; flex-wrap:wrap; gap:12px 20px; max-width:450px; }
 .evidence-text-links a { color:#175e6d; font-size:.875rem; text-decoration:underline; text-underline-offset:4px; }
 .premium-home .premium-contact { margin-top:48px; background:#eaf2f3; }
+.premium-home .premium-contact .location p { color:#475569; }
 .premium-home .contact-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .premium-home .contact-card { padding:28px; background:white; border:1px solid #cfdddf; border-radius:5px; box-shadow:none; }
 .premium-home .contact-card:hover { transform:none; box-shadow:none; }

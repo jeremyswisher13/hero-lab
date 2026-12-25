@@ -25,6 +25,7 @@ FOOTER = """<footer class="lab-footer">
     <a href="/research/">Research library</a>
     <a href="/#team">Investigators</a>
     <a href="/participate/">Participate in research</a>
+    <a href="/summit/">HERO Summit 2028</a>
     <a href="/newsletter.html#subscribe">Subscribe to HERO Brief</a>
     <a href="/faq.html">FAQ</a>
     <a href="/#contact">Contact</a>
@@ -57,10 +58,10 @@ def navigation(path):
                       ('Sleep & wearables', '/wearables.html'), ('Athlete travel', '/travel-circadian.html')]),
         ('Our Team', [('Investigators', home+'#team'), ('Research volunteers', '/volunteers/'),
                       ('Volunteer with the lab', home+'#contact-research-team')]),
-        ('HERO App', [('App overview', '/app/'), ('Try a sample trip', home+'#sample-trip'),
+        ('HERO App', [('App overview', '/app/'), ('Try a sample trip', '#sample-trip' if not home else '/app/#sample-trip'),
                       ('Watch the app reel', '/app/#app-reel')]),
         ('HERO Brief', [('Subscribe for free', signup+'#subscribe'), ('Past issues', '/newsletter-archive.html')]),
-        ('Collaborate', [('All opportunities', home+'#contact'), ('Research inquiries', home+'#contact-researchers'),
+        ('Collaborate', [('All opportunities', home+'#contact'), ('HERO Summit 2028', '/summit/'), ('Research inquiries', home+'#contact-researchers'),
                          ('Industry partnerships', home+'#contact-partners'), ('Volunteer opportunities', home+'#contact-research-team'),
                          ('Press & media', '/press.html')]),
     ]
@@ -70,6 +71,11 @@ def navigation(path):
         links = []
         for label, url in entries:
             extra = tracking if url == signup+'#subscribe' else ''
+            if path in EXISTING:
+                action = {'/summit/': 'summit-link', '/app/': 'app-overview',
+                          '#sample-trip': 'app-sample', '/app/#sample-trip': 'app-sample'}.get(url)
+                if action:
+                    extra += f' data-analytics="{action}" data-analytics-id="nav"'
             if current == url:
                 extra += ' aria-current="page"'
             links.append(f'          <a href="{escape(url)}"{extra}>{escape(label)}</a>')

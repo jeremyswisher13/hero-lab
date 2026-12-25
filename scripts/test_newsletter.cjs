@@ -17,6 +17,7 @@ class Element {
     this.children = [];
     this.listeners = {};
     this.hidden = false;
+    this.style = { removeProperty(name) { delete this[name]; } };
     this.value = '';
     this.checked = false;
     this.classList = {
@@ -166,12 +167,13 @@ function boot({ value = '', nativeValid = false, checked = false, online = true,
   const timers = new Map();
   const observers = [];
   let timerId = 0;
+  let now = 0;
   const providerDocument = { on(name, callback) { events.set(name, callback); return this; } };
   const window = {
     addEventListener() {},
     navigator: { onLine: online },
     location: { href: 'https://herolabsportsmedicine.com/newsletter.html' },
-    setTimeout(callback) { timers.set(++timerId, callback); return timerId; },
+    setTimeout(callback, delay) { timers.set(++timerId, { callback, due: now + delay }); return timerId; },
     clearTimeout(id) { timers.delete(id); },
     ml_jQuery: target => target === form ? { data: () => ready } : providerDocument
   };
@@ -189,11 +191,19 @@ function boot({ value = '', nativeValid = false, checked = false, online = true,
     get consentError() { return consentGroup.querySelector('.ml-field-error-message'); },
     get summary() { return form.querySelector('.hero-newsletter-error-summary'); },
     get serverError() { return form.querySelector('.ml-server-error'); },
+    get pendingStatus() { return root.querySelector('.hero-newsletter-pending'); },
     get help() { return form.querySelector('.hero-newsletter-signup-help'); },
     get providerSubmissions() { return providerSubmissions; },
     submit() { return form.dispatch('submit'); },
     providerEvent(name, request, response, url = form.action) { events.get(name + '.heroNewsletter')?.({}, request, { url }, response); },
-    expireTimers() { for (const callback of [...timers.values()]) callback(); },
+    advance(ms) {
+      now += ms;
+      for (const [id, timer] of timers) {
+        if (timer.due > now) continue;
+        timers.delete(id);
+        timer.callback();
+      }
+    },
     observeMutations() { for (const observer of [...observers]) if (observer.connected) observer.callback(); },
     injectProvider() { injectProvider(); this.observeMutations(); },
     injectSuccess() { embed.append(successBody); this.observeMutations(); }
@@ -337,24 +347,66 @@ test('offline browser blocks safely without entering the provider handler', () =
   assert.equal(page.providerSubmissions, 0);
 });
 
-test('in-flight submission guard survives a timeout and clears after provider error', () => {
+test('a held request announces once outside the busy form, guards against repeats and releases after failure', () => {
   const page = boot({ value: 'owner@example.com', nativeValid: true, checked: true });
   page.email.focus();
   page.submit();
   const request = {};
+  page.serverError.style.display = 'none';
   page.providerEvent('ajaxSend', request);
   assert.equal(page.form.getAttribute('aria-busy'), 'true');
   assert.equal(page.submit().defaultPrevented, true);
   assert.equal(page.providerSubmissions, 1);
-  page.expireTimers();
-  assert.match(page.serverError.textContent, /signup is taking longer than expected/);
-  assert.doesNotMatch(page.serverError.textContent, /inbox|confirmation email/i);
-  assert.equal(page.form.getAttribute('aria-busy'), null);
+  page.advance(19999);
+  assert.equal(page.pendingStatus.textContent, '');
+  page.advance(1);
+  const status = page.pendingStatus;
+  assert.equal(page.form.contains(status), false);
+  assert.equal(status.parentElement.querySelectorAll('.hero-newsletter-pending').length, 1);
+  assert.equal(status.getAttribute('role'), 'status');
+  assert.equal(status.getAttribute('aria-live'), 'polite');
+  assert.equal(status.getAttribute('aria-atomic'), 'true');
+  assert.equal(status.hidden, false);
+  assert.equal(status.classList.contains('d-none'), false);
+  assert.equal(status.style.display, undefined);
+  assert.match(status.textContent, /signup is taking longer than expected/);
+  assert.equal(page.serverError.textContent, '');
+  assert.equal(page.serverError.style.display, 'none');
+  assert.equal(page.document.activeElement, page.email);
+  assert.equal(page.help.hidden, false);
+  assert.equal(page.form.getAttribute('aria-busy'), 'true');
   assert.equal(page.submit().defaultPrevented, true);
+  page.providerEvent('ajaxComplete', {});
+  page.advance(30000);
+  assert.match(status.textContent, /wait for a response/);
+  assert.equal(page.providerSubmissions, 1);
   page.providerEvent('ajaxError', request);
+  assert.equal(status.textContent, '');
+  assert.equal(page.form.getAttribute('aria-busy'), null);
   assert.match(page.serverError.textContent, /check your connection and try again/);
+  assert.equal(page.serverError.classList.contains('d-none'), false);
+  assert.equal(page.serverError.style.display, undefined);
   assert.equal(page.submit().defaultPrevented, false);
   assert.equal(page.providerSubmissions, 2);
+});
+
+test('late success clears the pending status, leaves one request and preserves the provider confirmation', () => {
+  const page = boot({ value: 'owner@example.com', nativeValid: true, checked: true });
+  page.submit();
+  const request = {};
+  page.providerEvent('ajaxSend', request);
+  page.advance(21000);
+  assert.match(page.pendingStatus.textContent, /signup is taking longer/);
+  assert.equal(page.submit().defaultPrevented, true);
+  page.providerEvent('ajaxSuccess', request, { success: true });
+  page.providerEvent('ajaxComplete', request);
+  page.advance(60000);
+  assert.equal(page.pendingStatus.textContent, '');
+  assert.equal(page.help.hidden, true);
+  assert.equal(page.form.getAttribute('aria-busy'), null);
+  assert.equal(page.serverError.textContent, '');
+  assert.match(page.successContent.textContent, /Your signup request was received/);
+  assert.equal(page.providerSubmissions, 1);
 });
 
 test('unrelated provider requests do not lock this form', () => {

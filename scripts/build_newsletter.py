@@ -80,6 +80,9 @@ def read_issue(path, sent, base, legacy, today):
             r'href="(?:https://herolabsportsmedicine\.com/|/)?newsletter\.html(?:[?#][^"]*)?"'
             r'[^>]*>Subscribe to The HERO Brief</a>', source):
         raise ValueError('Missing top Subscribe to The HERO Brief button before the greeting')
+    for href, label in re.findall(r'<a [^>]*href="([^"]*newsletter\.html[^"]*)"[^>]*>(.*?)</a>', source, re.S):
+        if re.search(r'\b(?:subscribe|get the next|sign up)\b', label, re.I) and not href.endswith('#subscribe'):
+            raise ValueError('Web signup actions must link directly to #subscribe')
     number = int(one(re.findall(r'The HERO Brief · Issue (\d+)', unescape(source)), 'issue number'))
     title = public_text(article['headline']).removeprefix('The HERO Brief: ')
     description = public_text(legacy.get('description', article['description']))
@@ -92,7 +95,10 @@ def read_issue(path, sent, base, legacy, today):
     fragment = legacy.get('fragment', '')
     if fragment and f'id="{fragment[1:]}"' not in source:
         raise ValueError('Missing linked excerpt section')
-    return Issue(sent, date.fromisoformat(article.get('dateModified', str(sent))), number, url,
+    modified = date.fromisoformat(article.get('dateModified', str(sent)))
+    if not sent <= modified <= today:
+        raise ValueError('Web edition revision must be between publication and today')
+    return Issue(sent, modified, number, url,
                  title, description, [public_text(topic) for topic in topics], excerpt, fragment)
 
 
@@ -125,7 +131,7 @@ def card(issue):
         f'<span class="date-year">{issue.sent.year}</span></div><div class="issue-card-content">'
         f'<p class="status">Sent · <time datetime="{issue.sent}">{issue.label}</time></p>'
         f'<h3><a href="{issue.filename}">{escape(issue.title)}</a></h3><p>{escape(issue.description)}</p>{topics}'
-        f'<a class="read-link" href="{issue.filename}">Read the issue <span aria-hidden="true">→</span></a></div></article>')
+        f'<a class="read-link" href="{issue.filename}" aria-label="Read the issue from {issue.label}">Read the issue <span aria-hidden="true">→</span></a></div></article>')
 
 
 def build(root=ROOT, *, check=False, today=None):

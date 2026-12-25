@@ -29,7 +29,7 @@ class NewsletterTest(unittest.TestCase):
         self.baseline = self.snapshot()
         self.sample = self.read('hero-brief-2026-11-10.html').replace(
             '</head>', MARKER + '</head>').replace('2026-11-10', str(TODAY)).replace(
-            '2026-11-14', str(TODAY)).replace('November 10, 2026', 'January 12, 2027').replace(
+            '2026-12-25', str(TODAY)).replace('November 10, 2026', 'January 12, 2027').replace(
             'Issue 02', 'Issue 03').replace('More sleep, smarter recovery', 'Example & research').replace(
             '"datePublished":', '"abstract": "Sample preview.", "keywords": ["One & two"], "datePublished":')
 
@@ -78,6 +78,7 @@ class NewsletterTest(unittest.TestCase):
             (MARKER, ''), (MARKER, MARKER.replace('published', 'draft')),
             ('index,follow', 'noindex,nofollow'), ('Sent <time', 'Scheduled <time'),
             ('January 12, 2027', 'November 10, 2026'),
+            ('issue_body#subscribe', 'issue_body'),
             ('Issue 03', 'Issue 02'), ('subscribe-row', 'removed'),
             ('"datePublished": "2027-01-12"', '"datePublished": "2027-01-11"'),
             ('Sample preview.', f'Sample &#x{0x2014:x}; preview.'),

@@ -17,6 +17,9 @@ const SOURCE_LIFETIME = 30 * 60 * 1000;
 const ID = 'G-OFFLINE123';
 const NOVEMBER_SUBJECT = 'The HERO Brief: More sleep, smarter recovery';
 const SUMMIT_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScW73wTo-y7QrfkWksfaBFM2bTVXdXcJMDpBX958PjF4515jA/viewform';
+const APP_STORE = 'https://apps.apple.com/us/app/hero-recovery-performance/id6826496101';
+const WEB_APP = 'https://app.herolabsportsmedicine.com/';
+const ISSUES = fs.readdirSync(root).filter(file => /^hero-brief-\d{4}-\d{2}-\d{2}\.html$/.test(file));
 const CAMPAIGN_KEYS = ['campaign_id', 'campaign_name', 'campaign_source', 'campaign_medium', 'campaign_term', 'campaign_content'];
 const granted = () => JSON.stringify({ choice: 'granted', expires: Date.now() + 86400000 });
 const denied = () => JSON.stringify({ choice: 'denied', expires: Date.now() + 86400000 });
@@ -552,9 +555,9 @@ test('newsletter denial and withdrawal prevent campaign events and form input is
   assert.equal(f.window.reloads, 1);
 });
 
-test('newsletter, November issue and Summit HTML load shared consent assets in order and expose preferences', () => {
+test('newsletter, issued editions, app overview and Summit HTML load shared consent assets in order and expose preferences', () => {
   const origin = 'https://herolabsportsmedicine.com';
-  for (const file of ['newsletter.html', 'hero-brief-2026-11-10.html', 'summit/index.html']) {
+  for (const file of ['newsletter.html', 'newsletter-archive.html', ...ISSUES, 'summit/index.html', 'app/index.html']) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     const page = new URL(file, origin);
     const css = html.match(/<link[^>]*href="([^"]*analytics-consent\.css\?[^"]+)"/);
@@ -572,6 +575,30 @@ test('newsletter, November issue and Summit HTML load shared consent assets in o
   assert.doesNotMatch(privacy, /<script[^>]+analytics/);
   assert.match(privacy, /hero_brief_2026_10/);
   assert.match(privacy, /hero_brief_2026_11/);
+  assert.match(privacy, /public sample trip/);
+  assert.match(privacy, /App Store/);
+});
+
+test('each published issue has an exact route, a consent choice and a canonical event free of query data', () => {
+  assert.ok(ISSUES.includes('hero-brief-2026-12-08.html'));
+  for (const file of ISSUES) {
+    const pathname = '/' + file;
+    const f = boot({location: {pathname, search: '?email=private-address&token=private-token'}});
+    assert.ok(f.document.getElementById('hero-analytics-panel'), 'Review this exact route in analytics.js: ' + pathname);
+    assertNoCollection(f, pathname);
+    f.decline();
+    f.click('newsletter-cta', 'issue_body');
+    assertNoCollection(f, pathname);
+    f.preference.click();
+    accept(f);
+    assert.equal(f.events().length, 1);
+    assert.equal(pageviews(f)[0][2].page_location, 'https://herolabsportsmedicine.com' + pathname);
+    f.preference.click();
+    f.decline();
+    f.click('newsletter-cta', 'issue_body');
+    assert.equal(f.events().length, 1);
+    assert.doesNotMatch(JSON.stringify([f.calls(), f.storageWrites, f.sessionWrites]), /private-/);
+  }
 });
 
 test('undecided visitors make no external request and receive explicit allow/decline controls', () => {
@@ -1416,9 +1443,13 @@ test('only the actual valid provider request counts submit, and strict provider 
   const request = beginRequest(f);
   assert.deepEqual(signupEvents(f).map(call => call[1]), ['hero_newsletter_submit']);
   f.providerEvent('ajaxSend', request);
+  f.flushTimers();
+  const status = f.document.querySelector('.hero-newsletter-pending');
+  assert.match(status.textContent, /taking longer/);
   f.providerEvent('ajaxSuccess', {}, {success: true});
   assert.equal(f.submit().defaultPrevented, true, 'pending duplicate attempt remains blocked');
   f.providerEvent('ajaxSuccess', request, {success: true, email: 'private-response@example.com'});
+  assert.equal(status.textContent, '');
   f.providerEvent('ajaxSuccess', request, {success: true});
   const repeat = beginRequest(f);
   f.providerEvent('ajaxSuccess', repeat, {success: true});
@@ -1578,6 +1609,8 @@ test('an eligible visible signup may be accepted after switching tabs, without a
 function clickLink(f, href, extra = {}) {
   const link = f.document.createElement('a');
   link.setAttribute('href', href);
+  if (extra.kind !== undefined) link.setAttribute('data-analytics', extra.kind);
+  if (extra.id !== undefined) link.setAttribute('data-analytics-id', extra.id);
   if (extra.summitPlacement !== undefined) link.setAttribute('data-summit-interest', extra.summitPlacement);
   const nested = f.document.createElement('span');
   link.append(nested);
@@ -1714,10 +1747,11 @@ test('new publication pages use fixed public context and preserve approved campa
   }
 });
 
-test('November issue, archive and Summit organic visits retain canonical page context without email attribution', () => {
+test('archive, issue and Summit organic visits retain canonical page context without email attribution', () => {
   for (const [pathname, canonicalPath, pageId] of [
     ['/newsletter-archive.html', '/newsletter-archive.html', 'newsletter-archive'],
     ['/hero-brief-2026-11-10.html', '/hero-brief-2026-11-10.html', 'hero-brief-2026-11'],
+    ['/hero-brief-2026-12-08.html', '/hero-brief-2026-12-08.html', 'hero-brief-2026-12'],
     ['/summit/', '/summit/', 'summit'],
     ['/summit/index.html', '/summit/', 'summit']
   ]) {
@@ -1732,6 +1766,172 @@ test('November issue, archive and Summit organic visits retain canonical page co
     }
     assert.doesNotMatch(JSON.stringify([f.calls(), f.storageWrites, f.sessionWrites]), /private-reader|private-subscriber/);
   }
+});
+
+test('only the app overview and its index alias emit the fixed public view with no landing or referral reads', () => {
+  for (const pathname of ['/app/', '/app/index.html']) {
+    const f = boot({location: {pathname, search: signupQuery() + '&trip=private-trip'}, referrer: 'https://www.google.com/private-path'});
+    assertNoCollection(f, pathname);
+    accept(f);
+    f.rerun();
+    f.fire('visibilitychange');
+    f.click('study-cta', 'hero-study');
+    f.click('newsletter-cta', 'home_nav');
+    clickLink(f, '/newsletter.html?hero_signup_placement=home_hero');
+    assert.equal(f.events().length, 1);
+    assert.equal(pageviews(f)[0][2].page_id, 'app');
+    for (const params of contexts(f)) {
+      assert.equal(params.page_title, 'HERO app overview');
+      assert.equal(params.page_location, 'https://herolabsportsmedicine.com/app/');
+      assert.equal(params.page_referrer, '');
+      assert.ok(CAMPAIGN_KEYS.every(key => params[key] === ''));
+    }
+    assert.deepEqual([f.queryReads, f.referrerReads, f.sessionReads, f.sessionWrites], [[], [], [], []]);
+  }
+  for (const file of ['confirmed.html', 'privacy.html', 'support.html', 'whoop-preview.html']) {
+    const html = fs.readFileSync(path.join(root, 'app', file), 'utf8');
+    assert.doesNotMatch(html, /<script[^>]+analytics|googletagmanager\.com|google-analytics\.com/i);
+  }
+  for (const location of [
+    {pathname: '/app'}, {pathname: '/app/support.html'}, {pathname: '/app/confirmed.html'},
+    {pathname: '/app/privacy.html'}, {pathname: '/app/whoop-preview.html'}, {pathname: '/app/private/'},
+    {pathname: '/app/%69ndex.html'}, {pathname: '/app/index.html/account'},
+    {pathname: '/', hostname: 'app.herolabsportsmedicine.com'}, {pathname: '/app/', port: '8443'}
+  ]) {
+    const f = boot({stored: granted(), location});
+    assertNoCollection(f, location.pathname);
+    assert.deepEqual(f.storageReads, []);
+  }
+});
+
+function loadOverviewMarkup(f) {
+  const html = fs.readFileSync(path.join(root, 'app/index.html'), 'utf8');
+  assert.match(html, /<meta name="referrer" content="no-referrer">/);
+  const content = f.document.createElement('div');
+  content.innerHTML = html.match(/<body\b[^>]*>([\s\S]*)<\/body>/)[1].replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+  f.document.body.append(content);
+  return content;
+}
+
+test('actual app overview links count only consented placements and never encode sample details', () => {
+  const f = boot({location: {pathname: '/app/'}});
+  const content = loadOverviewMarkup(f);
+  const links = content.querySelectorAll('a[data-analytics]');
+  links.forEach(link => link.click());
+  accept(f);
+  assert.deepEqual(customEvents(f), []);
+  for (const link of links) {
+    link.click();
+    link.dispatchEvent({type: 'auxclick', button: 1, isTrusted: true});
+  }
+  const view = pageviews(f)[0][2];
+  assert.deepEqual(customEvents(f), [
+    ['hero_app_web_click', 'header'], ['hero_app_store_click', 'hero'], ['hero_app_web_click', 'hero'],
+    ['hero_app_sample_click', 'body'], ['hero_app_store_click', 'sample'], ['hero_app_web_click', 'sample']
+  ].map(([name, action_id]) => ['event', name, {...view, action_id}]));
+  const before = f.calls();
+  content.querySelectorAll('button').forEach(button => button.click());
+  assert.deepEqual(f.calls(), before);
+});
+
+test('public link events are fixed, deduplicated by placement and separate from Summit form clicks', () => {
+  const f = accept(boot({location: {pathname: '/hero-brief-2026-12-08.html'}}));
+  const view = pageviews(f)[0][2];
+  const expected = [];
+  for (const [kind, id, href, name] of [
+    ['app-store', 'body', APP_STORE + '?pt=123456&ct=hero_brief&mt=8', 'hero_app_store_click'],
+    ['app-store', 'banner', APP_STORE + '?pt=123456&ct=hero_web&mt=8', 'hero_app_store_click'],
+    ['app-store', 'sample', APP_STORE, 'hero_app_store_click'],
+    ['app-web', 'sample', WEB_APP, 'hero_app_web_click'],
+    ['app-sample', 'body', '/app/#sample-trip', 'hero_app_sample_click'],
+    ['app-sample', 'nav', '/#sample-trip', 'hero_app_sample_click'],
+    ['app-overview', 'nav', '/app/', 'hero_app_overview_click'],
+    ['summit-link', 'body', 'https://herolabsportsmedicine.com/summit/', 'hero_summit_click'],
+    ['summit-link', 'footer', '/summit/#signup', 'hero_summit_click']
+  ]) {
+    const link = clickLink(f, href, {kind, id, type: 'auxclick', button: 1});
+    link.click();
+    expected.push(['event', name, {...view, action_id: id}]);
+  }
+  assert.deepEqual(customEvents(f), expected);
+  assert.doesNotMatch(JSON.stringify([f.calls(), f.storageWrites, f.sessionWrites]), /123456|ct=|mt=|apps\.apple|#sample-trip|app\.herolabsports/);
+});
+
+test('marketing requires a matching public destination, a trusted interaction and fixed labels', () => {
+  const f = accept(boot({location: {pathname: '/wearables.html'}}));
+  for (const [kind, href] of [
+    ['app-store', APP_STORE + '?pt=123456&ct=private-token&mt=8'],
+    ['app-store', APP_STORE + '?pt=123456&ct=hero_web&mt=8&email=private-address'],
+    ['app-store', APP_STORE.replace('apps.apple.com', 'apps.apple.com.example.org')],
+    ['app-store', APP_STORE.replace('https:', 'http:')], ['app-store', APP_STORE + '0'],
+    ['app-store', WEB_APP], ['app-web', WEB_APP + 'account/'], ['app-web', WEB_APP + '?trip=private-trip'],
+    ['app-overview', '/app/support.html'], ['app-sample', '#sample-trip'], ['app-sample', '/app/#private-trip'],
+    ['summit-link', SUMMIT_FORM], ['summit-link', '/summit/?private'], ['constructor', '/app/']
+  ]) clickLink(f, href, {kind, id: 'hero'});
+  for (const extra of [
+    {id: 'private-address'}, {id: 'constructor'}, {id: 'Hero'}, {isTrusted: false}, {type: 'auxclick', button: 2}
+  ]) clickLink(f, APP_STORE, {kind: 'app-store', id: 'hero', ...extra});
+  assert.deepEqual(customEvents(f), []);
+  assert.doesNotMatch(JSON.stringify(f.calls()), /private-/);
+});
+
+test('app clicks stop on refusal, privacy signals or withdrawal and never replay', () => {
+  const location = {pathname: '/app/'};
+  const clickStore = f => clickLink(f, APP_STORE, {kind: 'app-store', id: 'sample', noRead: true});
+  for (const guard of [{stored: denied()}, {navigator: {doNotTrack: '1'}}, {navigator: {globalPrivacyControl: true}}]) {
+    const f = boot({location, stored: granted(), ...guard});
+    clickStore(f);
+    assertNoCollection(f, location.pathname);
+  }
+  for (const stop of [
+    f => f.decline(),
+    f => { f.window.navigator.doNotTrack = '1'; },
+    f => { f.window.navigator.globalPrivacyControl = true; },
+    f => { f.stored.clear(); f.window.dispatchEvent({type: 'storage', key: null}); },
+    f => { f.window.location.pathname = '/app/confirmed.html'; }
+  ]) {
+    const f = boot({location});
+    clickStore(f);
+    f.decline();
+    clickStore(f);
+    f.preference.click();
+    f.allow();
+    clickStore(f);
+    f.load();
+    stop(f);
+    clickStore(f);
+    assert.deepEqual(customEvents(f), []);
+  }
+});
+
+test('the public reel requires a deliberate start after consent and excludes prior footage', () => {
+  const f = boot({location: {pathname: '/app/'}});
+  const content = loadOverviewMarkup(f);
+  const video = content.querySelector('video[data-analytics-video="app-reel"]');
+  const launch = content.querySelector('.study-film-launch[aria-controls="app-film"]');
+  const fire = type => video.dispatchEvent({type, isTrusted: true});
+  let seconds = 0;
+  Object.assign(video, {duration: 100, readyState: 4, paused: false, played: {length: 1, start: () => 0, end: () => seconds}});
+  launch.click();
+  accept(f);
+  fire('playing');
+  seconds = 40;
+  fire('timeupdate');
+  launch.dispatchEvent({type: 'click', isTrusted: false});
+  fire('playing');
+  assert.deepEqual(customEvents(f), []);
+  launch.click();
+  fire('playing');
+  fire('playing');
+  seconds = 65;
+  fire('timeupdate');
+  assert.deepEqual(customEvents(f).map(([, name, params]) => [name, params.film_id, params.percent_watched]), [
+    ['hero_film_play', 'app-reel', undefined], ['hero_film_progress', 'app-reel', 25]
+  ]);
+  f.decline();
+  seconds = 100;
+  fire('ended');
+  assert.equal(customEvents(f).length, 2);
 });
 
 test('the three Summit form links describe the new tab and each emit one consented event with fixed placement', () => {

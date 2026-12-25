@@ -8,7 +8,7 @@
   <meta name="keywords" content="HERO Lab, UCLA sports medicine research, athletic performance research, sleep research athletes, recovery science, WHOOP research, NCAA athlete study, concussion recovery, magnesium L-threonate athletes, cold water immersion study, UCLA UCSF collaboration, wearable technology sports, HRV athletes, sports medicine clinical trials">
   <link rel="canonical" href="https://herolabsportsmedicine.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="home-bundle.css?v=5af334cfd2df">
+  <link rel="stylesheet" href="home-bundle.css?v=ca57019f8d11">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
@@ -392,7 +392,7 @@
     <div class="news-banner-inner">
       <span class="news-banner-tag">New HERO app</span>
       <span class="news-banner-text"><strong>HERO: Recovery &amp; Performance</strong> is free for iPhone and iPad.</span>
-      <a href="https://apps.apple.com/us/app/hero-recovery-performance/id6826496101" class="news-banner-link" aria-label="Get HERO on the App Store">Get it on the App Store <span aria-hidden="true">&nearr;</span></a>
+      <a href="https://apps.apple.com/us/app/hero-recovery-performance/id6826496101" class="news-banner-link" data-analytics="app-store" data-analytics-id="banner" aria-label="Get it on the App Store for HERO">Get it on the App Store <span aria-hidden="true">&nearr;</span></a>
       <button type="button" class="news-banner-close" id="newsBannerClose" aria-label="Dismiss announcement">&times;</button>
     </div>
   </div>
@@ -449,8 +449,8 @@
       <details name="lab-sections">
         <summary>HERO App</summary>
         <div class="lab-options">
-          <a href="/app/">App overview</a>
-          <a href="#sample-trip">Try a sample trip</a>
+          <a href="/app/" data-analytics="app-overview" data-analytics-id="nav">App overview</a>
+          <a href="#sample-trip" data-analytics="app-sample" data-analytics-id="nav">Try a sample trip</a>
           <a href="/app/#app-reel">Watch the app reel</a>
         </div>
       </details>
@@ -465,6 +465,7 @@
         <summary>Collaborate</summary>
         <div class="lab-options">
           <a href="#contact">All opportunities</a>
+          <a href="/summit/" data-analytics="summit-link" data-analytics-id="nav">HERO Summit 2028</a>
           <a href="#contact-researchers">Research inquiries</a>
           <a href="#contact-partners">Industry partnerships</a>
           <a href="#contact-research-team">Volunteer opportunities</a>
@@ -506,13 +507,13 @@
       <h2 id="app-feature-title">Arrive ready<br>to perform.</h2>
       <p class="app-feature-description">Flying across time zones? Enter your flights to see when to sleep, get light and train, from the trip out to the flight home.</p>
       <div class="app-feature-links">
-        <a class="app-feature-details" href="app/">Explore the HERO app <span aria-hidden="true">&rarr;</span></a>
+        <a class="app-feature-details" href="/app/" data-analytics="app-overview" data-analytics-id="body">Explore the HERO app <span aria-hidden="true">&rarr;</span></a>
         <a class="app-feature-details" href="app/#app-reel">Watch the HERO app reel <span aria-hidden="true">▷</span></a>
       </div>
       <div class="app-feature-download">
         <div>
           <p>Free for iPhone and iPad in the U.S.</p>
-          <a class="app-feature-badge" href="https://apps.apple.com/us/app/hero-recovery-performance/id6826496101"><img src="images/app/app-store-badge.svg" width="150" height="50" alt="Download HERO on the App Store"></a>
+          <a class="app-feature-badge" data-analytics="app-store" data-analytics-id="hero" href="https://apps.apple.com/us/app/hero-recovery-performance/id6826496101"><img src="images/app/app-store-badge.svg" width="150" height="50" alt="Download HERO on the App Store"></a>
         </div>
         <figure class="app-feature-qr">
           <img src="images/app/app-store-qr.png" width="94" height="94" alt="QR code for the HERO App Store listing" loading="lazy">
@@ -556,6 +557,14 @@
             <div><dt>1:30 PM</dt><dd>Last caffeine by about <strong>1:30 PM</strong>.</dd></div>
           </dl>
         </section>
+        <section class="sample-next" aria-labelledby="sample-next-title">
+          <h3 id="sample-next-title">Plan your own trip.</h3>
+          <p>Sign in or create a free HERO account.</p>
+          <div class="sample-actions">
+            <a class="store-badge" href="https://apps.apple.com/us/app/hero-recovery-performance/id6826496101" data-analytics="app-store" data-analytics-id="sample"><img src="/app/assets/app-store-badge.svg" width="144" height="48" alt="Download HERO on the App Store"></a>
+            <a class="sample-web-link" href="https://app.herolabsportsmedicine.com/" data-analytics="app-web" data-analytics-id="sample">Open web planner <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
       </div>
       <!-- End sample itinerary -->
     </div>
@@ -565,10 +574,10 @@
 <section class="premium-resource-row" aria-labelledby="summit-promotion-title">
   <div class="container">
     <div>
-      <h2 id="summit-promotion-title"><a href="/summit/">HERO Summit 2028</a></h2>
+      <h2 id="summit-promotion-title"><a href="/summit/" data-analytics="summit-link" data-analytics-id="body">HERO Summit 2028</a></h2>
       <p>A sports medicine and performance gathering planned for January 2028 in Los Angeles. Join the interest list for dates, workshops, and registration updates.</p>
     </div>
-    <a class="btn btn-primary" href="/summit/#signup">Get HERO Summit updates <span aria-hidden="true">&rarr;</span></a>
+    <a class="btn btn-primary" href="/summit/#signup" data-analytics="summit-link" data-analytics-id="body">Get HERO Summit updates <span aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
 
@@ -796,7 +805,7 @@
 <p id="cwi-study-interpretation"><strong>Current public results:</strong> the registry reports different counts for enrollment, the audited schedule, and paired HRV data. Its results and the current manuscript remain separately identified reports pending reconciliation. The 37-athlete AMSSM 2025 presentation is historical and predates the expanded analysis. <a href="cwi-amssm-2025.html#research-status">Read the dated research-status record</a>.</p>
 <div class="evidence-study-actions">
 <a class="btn btn-primary" href="cwi-amssm-2025.html">View Study Details</a>
-<a aria-label="View ClinicalTrials.gov results, opens in a new tab" class="evidence-study-text-link" href="https://clinicaltrials.gov/study/NCT06565468?tab=results" rel="noopener" target="_blank">View Posted Registry Results <span aria-hidden="true">→</span></a>
+<a aria-label="View Posted Registry Results on ClinicalTrials.gov, opens in a new tab" class="evidence-study-text-link" href="https://clinicaltrials.gov/study/NCT06565468?tab=results" rel="noopener" target="_blank">View Posted Registry Results <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </div>
@@ -1083,7 +1092,7 @@
 <h3>Enhancing Sleep in NCAA Division I Athletes: A Study of Sleep Extension Feasibility</h3>
 <p class="pub-venue"><em>Sports Health</em> · 2026 · Published online October 28</p>
 <p class="pub-takeaway">In this uncontrolled UCLA study, daily reminders and a 10-hour sleep target did not significantly increase WHOOP-estimated nighttime sleep. WHOOP's sleep consistency score rose. <a href="sleep-extension-2026.html">Read the findings, limitations, and funding disclosure</a>.</p>
-<a aria-label="Read the sleep extension feasibility publication in PubMed Central" class="pub-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13716884/" rel="noopener noreferrer" target="_blank" data-analytics="publication-source" data-analytics-id="sleep-extension-2026">
+<a aria-label="Read Open-Access Publication on sleep extension in PubMed Central" class="pub-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13716884/" rel="noopener noreferrer" target="_blank" data-analytics="publication-source" data-analytics-id="sleep-extension-2026">
 <span>Read Open-Access Publication</span>
 <span aria-hidden="true">→</span>
 </a>
@@ -1093,7 +1102,7 @@
 <h3>Optimizing Athlete Travel for Performance: A Scientific Blueprint for Athletes, Coaches, and Sports Medicine Staff</h3>
 <p class="pub-venue"><em>Sports Medicine</em> · 2026 · 56(6):1381–1403</p>
 <p class="pub-takeaway">A practical, evidence-informed framework for minimizing long-haul travel’s performance costs, selected for <em>Sports Medicine</em>’s curated 2026 FIFA World Cup collection. <a href="athlete-travel-2026.html">Read the review summary and limitations</a>.</p>
-<a aria-label="Read the athlete travel publication in Sports Medicine" class="pub-link" href="https://link.springer.com/article/10.1007/s40279-026-02455-y" rel="noopener" target="_blank" data-analytics="publication-source" data-analytics-id="athlete-travel-2026">
+<a aria-label="Read Publication on athlete travel in Sports Medicine" class="pub-link" href="https://link.springer.com/article/10.1007/s40279-026-02455-y" rel="noopener" target="_blank" data-analytics="publication-source" data-analytics-id="athlete-travel-2026">
 <span>Read Publication</span>
 <span aria-hidden="true">→</span>
 </a>
@@ -1103,20 +1112,21 @@
 <h3>Baseline Sleep Characteristics in NCAA Division I Collegiate Athletes</h3>
 <p class="pub-venue"><em>Clinical Journal of Sport Medicine</em> · 2024</p>
 <p class="pub-takeaway">In 82 Division I athletes, WHOOP-estimated sleep averaged about 6 hours 49 minutes per night, and mean sleep consistency was 61.6%. <a href="collegiate-athlete-sleep-2024.html">Read the findings and limitations</a>.</p>
-<a aria-label="View the baseline sleep publication on PubMed" class="pub-link" href="https://pubmed.ncbi.nlm.nih.gov/38174994/" rel="noopener" target="_blank" data-analytics="publication-source" data-analytics-id="collegiate-athlete-sleep-2024">
+<a aria-label="View on PubMed for the baseline sleep study" class="pub-link" href="https://pubmed.ncbi.nlm.nih.gov/38174994/" rel="noopener" target="_blank" data-analytics="publication-source" data-analytics-id="collegiate-athlete-sleep-2024">
 <span>View on PubMed</span>
 <span aria-hidden="true">→</span>
 </a>
 </article>
 </div>
 <h2 class="archive-group" id="conferences" tabindex="-1">Conference presentations</h2>
+<p class="conference-invite">Looking for our upcoming event? <a href="/summit/" data-analytics="summit-link" data-analytics-id="body">HERO Summit 2028</a> is planned for January in Los Angeles. Join the interest list for updates.</p>
 <div class="publications-grid">
 <article class="pub-card">
 <div class="pub-type pub-type--presented">Podium Presentation</div>
 <h3>The Impact of Cold Water Immersion on Recovery and Performance in Division I Athletes</h3>
 <p class="pub-venue">AMSSM 34th Annual Meeting · 2025</p>
 <p class="pub-takeaway">Historical AMSSM 2025 presentation from a preliminary 37-athlete analysis. Expanded registry results were posted in August 2026; the study page separates current results from this archive.</p>
-<a aria-label="View the cold water immersion study" class="pub-link" href="cwi-amssm-2025.html">
+<a aria-label="View Study on cold water immersion" class="pub-link" href="cwi-amssm-2025.html">
 <span>View Study</span>
 <span aria-hidden="true">→</span>
 </a>
@@ -1126,7 +1136,7 @@
 <h3>Effects of Magnesium L-Threonate on Sleep, Recovery, and Neurocognitive Performance in Collegiate Athletes</h3>
 <p class="pub-venue">AMSSM 35th Annual Meeting · 2026 · Seattle</p>
 <p class="pub-takeaway">Historical AMSSM presentation from the original MgT trial. Later numerical analyses remain provisional while source records and the analysis plan are reconciled.</p>
-<a aria-label="View the magnesium L-threonate poster study" class="pub-link" href="mgt-amssm-2026.html">
+<a aria-label="View Study on magnesium L-threonate" class="pub-link" href="mgt-amssm-2026.html">
 <span>View Study</span>
 <span aria-hidden="true">→</span>
 </a>
@@ -1136,7 +1146,7 @@
 <h3>Resistance Exercise During Post-Concussion Rehabilitation in NCAA Division I Athletes</h3>
 <p class="pub-venue">AMSSM 35th Annual Meeting · 2026 · Seattle</p>
 <p class="pub-takeaway">This preliminary 11-athlete observational study reported no symptom-score worsening after lifting. Its uncontrolled design cannot establish safety or faster recovery.</p>
-<a aria-label="View the post-concussion resistance exercise study" class="pub-link" href="concussion-amssm-2026.html">
+<a aria-label="View Study on post-concussion resistance exercise" class="pub-link" href="concussion-amssm-2026.html">
 <span>View Study</span>
 <span aria-hidden="true">→</span>
 </a>
@@ -1149,7 +1159,7 @@
 <h3>Magnesium L-Threonate in NCAA Division I Athletes: Full Trial Analysis</h3>
 <p class="pub-venue">NCT07015047 · Manuscript in Preparation</p>
 <p class="pub-takeaway">Data and analysis reconciliation is in progress. Registered primary outcomes are deep sleep duration and HRV; final treatment comparisons remain pending.</p>
-<a aria-label="View the magnesium L-threonate trial record on ClinicalTrials.gov" class="pub-link" href="https://clinicaltrials.gov/study/NCT07015047" rel="noopener" target="_blank">
+<a aria-label="View Trial Record for magnesium L-threonate on ClinicalTrials.gov" class="pub-link" href="https://clinicaltrials.gov/study/NCT07015047" rel="noopener" target="_blank">
 <span>View Trial Record</span>
 <span aria-hidden="true">→</span>
 </a>
@@ -1238,8 +1248,8 @@
           <div class="footer-col">
             <h4>Connect</h4>
             <a href="app/">HERO app for iPhone and iPad</a>
-            <a href="/summit/">HERO Summit 2028</a>
-            <a href="newsletter.html?hero_signup_placement=home_footer" data-analytics="newsletter-cta" data-analytics-id="home_footer">The HERO Brief newsletter</a>
+            <a href="/summit/" data-analytics="summit-link" data-analytics-id="footer">HERO Summit 2028</a>
+            <a href="newsletter.html?hero_signup_placement=home_footer#subscribe" data-analytics="newsletter-cta" data-analytics-id="home_footer">The HERO Brief newsletter</a>
             <a href="https://www.instagram.com/herolabsportsmedicine/" target="_blank" rel="noopener">Instagram</a>
             <a href="https://www.linkedin.com/company/the-human-enhancement-recovery-optimization-hero-lab/" target="_blank" rel="noopener">LinkedIn</a>
             <a href="mailto:jswisher@mednet.ucla.edu">Email</a>
@@ -1267,8 +1277,8 @@
   <script src="/script.js?v=f8a6ee36bcdc" defer></script>
 
 <script src="/premium.js?v=fa731169757f" defer></script>
-  <script src="analytics-config.js?v=20260907-ga4" defer></script>
-  <script src="analytics.js?v=920badd8d0ea" defer></script>
+  <script src="analytics-config.js?v=53d42e9a1603" defer></script>
+  <script src="analytics.js?v=f40c54c7a53b" defer></script>
   <script src="study-film.js?v=20260906-film" defer></script>
 </body>
 </html>

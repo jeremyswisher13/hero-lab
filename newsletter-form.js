@@ -21,7 +21,14 @@
     let awaitingSubmission = false;
     let requestTimer;
     let observedProvider;
-    const pendingMessage = 'Your signup is taking longer than expected. Please wait before trying again.';
+    // Keep this live region outside the busy form. MailerLite can hide its own
+    // error element with an inline style while the request is still pending.
+    const pendingStatus = document.createElement('p');
+    pendingStatus.className = 'hero-newsletter-pending';
+    pendingStatus.setAttribute('role', 'status');
+    pendingStatus.setAttribute('aria-live', 'polite');
+    pendingStatus.setAttribute('aria-atomic', 'true');
+    embed.after(pendingStatus);
 
     function syncSignupSource() {
       // Use MailerLite's native hidden segmentation input. Cached embeds may
@@ -152,7 +159,8 @@
     form.append(signupHelp);
 
     function updateSignupHelp() {
-      const visible = fields.some(item => item.input.getAttribute('aria-invalid') === 'true') || Boolean(serverError.textContent.trim());
+      const visible = fields.some(item => item.input.getAttribute('aria-invalid') === 'true') ||
+        Boolean(serverError.textContent.trim() || pendingStatus.textContent);
       signupHelp.hidden = !visible;
       const descriptions = new Set(email.getAttribute('aria-describedby').split(/\s+/));
       if (visible) descriptions.add(signupHelp.id);
@@ -193,11 +201,13 @@
       serverError.classList.add('d-none');
       updateSignupHelp();
     }
-    function showServerError(message, focus = true) {
+    function showServerError(message) {
       if (serverError.textContent !== message) serverError.textContent = message;
+      // Undo the provider's inline hide when HERO supplies the retry message.
+      serverError.style.removeProperty('display');
       serverError.classList.remove('d-none');
       updateSignupHelp();
-      if (focus) serverError.focus();
+      serverError.focus();
     }
     function finishRequest(request) {
       if (pendingRequest !== request) return;
@@ -205,6 +215,8 @@
       pendingRequest = null;
       pendingAcceptance = null;
       form.removeAttribute('aria-busy');
+      pendingStatus.textContent = '';
+      updateSignupHelp();
     }
     function observeProvider() {
       const provider = window.ml_jQuery;
@@ -231,9 +243,8 @@
         form.setAttribute('aria-busy', 'true');
         requestTimer = window.setTimeout(() => {
           if (pendingRequest !== request) return;
-          // Keep the guard while allowing the notice inside the form to announce.
-          form.removeAttribute('aria-busy');
-          showServerError(pendingMessage, form.contains(document.activeElement));
+          pendingStatus.textContent = 'Your signup is taking longer than expected. Please wait for a response before trying again.';
+          updateSignupHelp();
         }, 20000);
       }).on('ajaxSuccess.heroNewsletter', (event, request, settings, response) => {
         if (!isSubscription(settings) || pendingRequest !== request) return;
@@ -251,7 +262,7 @@
         if (!isSubscription(settings) || pendingRequest !== request) return;
         finishRequest(request);
         const message = serverError.textContent.trim();
-        showServerError(message && message !== pendingMessage ? message : 'We could not complete your signup. Please check your connection and try again.');
+        showServerError(message || 'We could not complete your signup. Please check your connection and try again.');
       }).on('ajaxComplete.heroNewsletter', (event, request, settings) => {
         if (isSubscription(settings)) finishRequest(request);
       });

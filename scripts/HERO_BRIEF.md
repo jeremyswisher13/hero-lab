@@ -18,9 +18,13 @@ without JavaScript.
    can replace the description in the signup preview. A `keywords` array supplies
    optional topic tags. Leave `hero-brief-legacy.json` unchanged. It preserves
    archive copy for the two original editions, which predate the status marker.
-4. Run the [site build](README.md) and include the refreshed pages with the
-   edition. Review the social preview and privacy-safe analytics allowlist for
-   the new URL separately. The newsletter build leaves tracking settings alone.
+4. For approved public analytics, add the edition's exact path and fixed public
+   label to `pages` in [analytics.js](../analytics.js). Keep the shared consent
+   assets and footer preferences. Review any campaign labels separately. The
+   newsletter build never enables analytics on a new path.
+5. Run the [site build](README.md), review the social preview and include the
+   refreshed pages with the edition. Run `node --test scripts/test_analytics.cjs`
+   to check each web edition's consent controls, refusal and canonical page view.
 
 For an isolated refresh run `python3 scripts/build_newsletter.py`. Add `--check`
 to detect stale output without writing. Run `python3 scripts/test_build_newsletter.py`

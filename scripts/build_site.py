@@ -10,22 +10,25 @@ import build_styles
 from site_layout import ROOT, EXISTING, asset, render_page
 
 
-def version_analytics(check):
-    """Refresh existing script references, including web editions and Summit."""
-    versioned = asset('analytics.js').lstrip('/').encode()
-    pattern = rb'(<script\b[^>]*\ssrc="/?)analytics\.js(?:\?v=[^"]*)?"'
+def version_assets(check):
+    """Keep shared assets current on bundled pages and standalone editions alike."""
+    files = ('analytics.js', 'analytics-config.js', 'analytics-consent.css',
+             'newsletter.css', 'newsletter-form.js', 'evidence-guide.css')
+    versions = {name: asset(name).lstrip('/') for name in files}
+    pattern = re.compile(r'(<(?:script|link)\b[^>]*?\s(?:src|href)="/?)('
+                         + '|'.join(map(re.escape, files)) + r')(?:\?v=[^"]*)?"')
     stale = []
     editions = sorted(p.name for p in ROOT.glob('hero-brief-*.html') if build_newsletter.EDITION.fullmatch(p.name))
-    for name in [*EXISTING, 'summit/index.html', *editions]:
+    for name in [*EXISTING, 'summit/index.html', 'app/index.html', *editions]:
         path = ROOT / name
-        current = path.read_bytes()
-        updated = re.sub(pattern, rb'\1' + versioned + b'"', current)
+        current = path.read_text()
+        updated = pattern.sub(lambda m: m[1] + versions[m[2]] + '"', current)
         if updated != current:
             stale.append(name)
             if not check:
-                path.write_bytes(updated)
+                path.write_text(updated)
     if check and stale:
-        raise SystemExit('Run python3 scripts/build_site.py to update analytics in ' + ', '.join(stale))
+        raise SystemExit('Run python3 scripts/build_site.py to update shared assets in ' + ', '.join(stale))
 
 
 def sample_trip(html):
@@ -64,7 +67,7 @@ def build(check):
         raise SystemExit('Run python3 scripts/build_site.py to update ' + ', '.join(stale))
     subprocess.run([sys.executable, str(ROOT / 'scripts/build_profiles.py')] +
                    (['--check'] if check else []), check=True)
-    version_analytics(check)
+    version_assets(check)
     print('Site build verified.' if check else 'Static pages updated.')
 
 

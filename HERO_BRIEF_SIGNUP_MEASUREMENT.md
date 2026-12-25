@@ -2,7 +2,7 @@
 
 Use only these complete URLs for public recruitment. The four UTM values must
 be exact and unique. The fixed labels describe a consented signup journey, not verified first-touch
-attribution. Updated October 30, 2026.
+attribution. Updated December 25, 2026.
 
 | Placement | Fixed MailerLite source | Approved URL |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ The campaign is `hero_brief_signup`. GA receives only the approved fixed
 source, medium, and content from this table, plus fixed public page context.
 The term is empty. Existing approved monthly newsletter campaigns still work.
 Exact recruitment tuples are recognized on the explicitly supported public
-pages, including the newsletter archive and the October and November web editions. After
+pages, including the newsletter archive and the October, November and December 2026 web editions. After
 analytics permission, capture occurs without waiting for Google to load. The
 fixed label and expiry metadata can remain in same-tab session storage for up
 to 30 minutes from the tagged visit. Untagged internal navigation preserves
@@ -153,6 +153,35 @@ No external analytics account settings or GA custom dimensions are configured
 by this code change. Register the fixed event parameters in GA reporting only
 if that is needed for a chosen report; these offline checks cannot verify
 collection or report availability.
+
+## Public app and Summit links
+
+Use the following labels only on links to the listed destinations. Each event
+counts once per placement per page visit after consent and tag readiness.
+The fixed `page_id` identifies the public page. Set `data-analytics-id` to one of
+`header`, `hero`, `body`, `sample`, `footer`, `nav` or `banner` for the `action_id`.
+
+| Destination | data-analytics | Event |
+| --- | --- | --- |
+| HERO listing on the App Store | `app-store` | `hero_app_store_click` |
+| Web app root | `app-web` | `hero_app_web_click` |
+| Public sample on the homepage or app overview | `app-sample` | `hero_app_sample_click` |
+| Public app overview | `app-overview` | `hero_app_overview_click` |
+| Summit page or its signup section | `summit-link` | `hero_summit_click` |
+
+Keep automatic enhanced measurement off. The public overview at `/app/`
+and its index alias share a canonical page view with `page_id=app`.
+The overview skips campaign and referral parsing. For deliberate reel playback,
+filter `hero_film_play`, `hero_film_progress` and `hero_film_complete` to
+`film_id=app-reel`. Progress uses `percent_watched` values of 25, 50 and 75.
+The site code ignores sample day selections and does not run inside HERO.
+
+Report store clicks alongside Apple campaign first downloads for the same
+complete dates. Record each source's time zone and mark unavailable data as
+unmeasured. Apple campaign tags stay out of site events. Never combine clicks
+and downloads into a user-level record or infer a download rate from them.
+For Summit, keep inbound clicks separate from the interest-form clicks and
+private response totals described below.
 
 ## Provider verification and promotion links
 

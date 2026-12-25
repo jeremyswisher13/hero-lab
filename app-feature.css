@@ -202,3 +202,17 @@
 @media(forced-colors:active) {
   .trip-sample input:checked + label { border:3px solid Highlight; }
 }
+
+/* Keep both destinations available after any selected sample day. */
+.trip-sample .sample-next { margin-top:1rem; padding-top:1.1rem; border-top:1px solid #d7e4e3; }
+.trip-sample .sample-next h3 { color:#122f3c; font-size:1.35rem; line-height:1.2; letter-spacing:-.025em; margin:0; }
+.trip-sample .sample-next p { margin:.35rem 0 0; font-size:.94rem; color:#354f55; }
+.trip-sample .sample-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; margin-top:.9rem; }
+.trip-sample .store-badge, .trip-sample .store-badge img { display:block; width:144px; height:48px; }
+.trip-sample .sample-web-link { display:inline-flex; align-items:center; min-height:44px; gap:.3rem; font-weight:600; color:#145762; text-decoration:underline; text-underline-offset:3px; }
+.premium-home .conference-invite { font-size:1rem; color:#354f55; margin:.75rem 0 1rem; }
+.premium-home .conference-invite a { color:#145762; font-weight:650; text-decoration:underline; text-underline-offset:3px; }
+@media (max-width:540px) {
+  .trip-sample .store-badge, .trip-sample .store-badge img { width:132px; height:44px; }
+  .trip-sample .sample-web-link { font-size:.94rem; }
+}

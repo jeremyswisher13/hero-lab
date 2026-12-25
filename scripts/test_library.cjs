@@ -127,3 +127,17 @@ test('nutrition and ongoing group related records without changing enrollment st
   lib.set('status', 'enrolling');
   assert.deepEqual(lib.ids(), ['concussion-recovery']);
 });
+
+test('Division I spellings find the same records and stay local', () => {
+  const lib = library();
+  lib.find('Division I');
+  const reference = lib.ids();
+  assert.equal(reference.length, 6);
+  for (const query of ['D1', 'D-I', 'D-1', 'd i', 'Division 1', 'DⅠ']) {
+    lib.find(query);
+    assert.deepEqual(lib.ids(), reference, query);
+    assert.equal(lib.location.search, '');
+  }
+  lib.clear.send('click');
+  assert.equal(lib.ids().length, 11);
+});

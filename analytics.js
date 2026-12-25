@@ -30,8 +30,11 @@
     '/newsletter-archive.html': ['newsletter-archive', 'The HERO Brief archive'],
     '/hero-brief-2026-10-13.html': ['hero-brief-2026-10', 'The HERO Brief October 2026'],
     '/hero-brief-2026-11-10.html': ['hero-brief-2026-11', 'The HERO Brief November 2026'],
+    '/hero-brief-2026-12-08.html': ['hero-brief-2026-12', 'The HERO Brief December 2026'],
+    '/app/': ['app', 'HERO app overview'],
     '/summit/': ['summit', 'HERO Summit 2028']
   };
+  pages['/app/index.html'] = pages['/app/'];
   pages['/summit/index.html'] = pages['/summit/'];
   // These public pages report just a canonical page view. Keep the list
   // explicit so participant pages and new routes stay excluded by default.
@@ -47,6 +50,14 @@
     '/team/jeremy-vail/': ['team-jeremy-vail', 'Jeremy Vail | HERO Lab']
   };
   var summitInterestForm = 'https://docs.google.com/forms/d/e/1FAIpQLScW73wTo-y7QrfkWksfaBFM2bTVXdXcJMDpBX958PjF4515jA/viewform';
+  var marketingEvents = {
+    'app-store': 'hero_app_store_click',
+    'app-web': 'hero_app_web_click',
+    'app-sample': 'hero_app_sample_click',
+    'app-overview': 'hero_app_overview_click',
+    'summit-link': 'hero_summit_click'
+  };
+  var marketingPlacements = ['header', 'hero', 'body', 'sample', 'footer', 'nav', 'banner'];
   // Accept only these public subjects and MailerLite's exact campaign labels.
   var newsletterCampaigns = {
     'The HERO Brief: What helps recovery?': 'hero_brief_2026_10',
@@ -117,6 +128,7 @@
     clicks['newsletter-cta'][placement] = 'Newsletter signup link: ' + placement;
   });
   var films = {
+    'app-reel': 'HERO app reel',
     'study-film-web': 'Website study film',
     'study-film-vertical': 'Vertical study film'
   };
@@ -127,6 +139,7 @@
   var viewOnly = has(viewPages, pagePath);
   if (!viewOnly && !has(pages, initialPath)) return;
   var page = viewOnly ? viewPages[pagePath] : pages[initialPath];
+  var appOverview = pagePath === '/app/';
   var signupSessionKey = 'hero-signup-source-v1';
   var signupSessionLifetime = 30 * 60 * 1000;
 
@@ -138,7 +151,7 @@
     var nav = window.navigator;
     var dnt = [nav.doNotTrack, window.doNotTrack, nav.msDoNotTrack];
     return config.enabled === true && window.location.protocol === 'https:' &&
-      hosts.indexOf(window.location.hostname) !== -1 &&
+      hosts.indexOf(window.location.hostname) !== -1 && !window.location.port &&
       window.location.pathname === initialPath && window.top === window.self &&
       !nav.webdriver && nav.globalPrivacyControl !== true &&
       !dnt.some(function (value) { return value === '1' || value === 'yes'; }) &&
@@ -278,6 +291,9 @@
       clearSignupSession();
       return emptyContext();
     }
+    // The public app overview uses only its fixed page identity. Do not read
+    // landing queries, signup attribution or referral data on that route.
+    if (appOverview) return emptyContext();
     if (!signupContext) {
       // Capture once after consent, independently of Google's loading state.
       // Only a fixed source, fixed expiry and consent epoch cross page loads.
@@ -394,9 +410,9 @@
   panel.className = 'hero-analytics-panel';
   panel.setAttribute('aria-labelledby', 'hero-analytics-title');
   panel.innerHTML = '<h2 id="hero-analytics-title">Optional website analytics</h2>' +
-    (viewOnly
-      ? '<p>With your permission, HERO Lab uses Google Analytics cookies to count visits and referrals from Google, Instagram and UCLA. We keep library searches and filters out of analytics.</p>'
-      : '<p>Google Analytics cookies help HERO Lab measure visits, referrals from Google, Instagram and UCLA, newsletter signup requests and Summit form clicks.</p>') +
+    '<p>With your permission, HERO Lab uses Google Analytics cookies to count visits, referrals, video plays, newsletter signup requests and clicks on app and Summit links.</p>' +
+    (viewOnly ? '<p>On this page we count visits and referrals only. Library searches and filters stay out of analytics.</p>' : '') +
+    (appOverview ? '<p>This choice covers the public website. It does not enable tracking inside the app.</p>' : '') +
     '<p id="hero-analytics-status"></p><div class="hero-analytics-actions"><button type="button" id="hero-analytics-allow">Allow analytics</button>' +
     '<button type="button" id="hero-analytics-decline">Decline</button></div>' +
     '<a class="hero-analytics-details" href="/privacy.html#analytics">Analytics privacy details</a>';
@@ -456,8 +472,9 @@
     });
   });
   window.addEventListener('storage', function (event) {
-    if (event.key !== consentKey) return;
+    if (event.key !== consentKey && event.key !== null) return;
     choice = readChoice();
+    panel.hidden = !!choice;
     signupContext = null;
     if (!consented()) stop(); else { currentContext(); start(); notifySignup(); }
   });
@@ -504,6 +521,9 @@
         if (signupPlacements.indexOf(parts[1]) !== -1) params.signup_placement = parts[1];
       } else if (parts[0] === 'summit-interest') {
         name = 'hero_summit_form_click';
+        params.action_id = parts[1];
+      } else if (has(marketingEvents, parts[0])) {
+        name = marketingEvents[parts[0]];
         params.action_id = parts[1];
       } else if (parts[0] === 'publication-source') {
         name = 'hero_publication_click';
@@ -564,6 +584,23 @@
     } catch (_) { return ''; }
   }
 
+  // Verify the static destination separately from the event payload. Apple
+  // campaign parameters belong only to Apple and never become GA parameters.
+  function approvedMarketingLink(target, kind) {
+    if (target.tagName !== 'A') return false;
+    var href = target.getAttribute('href');
+    if (!href || href.length > 256 || /\s/.test(href)) return false;
+    if (kind === 'app-store') {
+      return /^https:\/\/apps\.apple\.com\/us\/app\/hero-recovery-performance\/id6826496101(?:\?pt=\d+&ct=hero_(?:web|brief|qr|social)&mt=8)?$/.test(href);
+    }
+    if (kind === 'app-web') return href === 'https://app.herolabsportsmedicine.com/';
+    if (kind === 'app-sample' && href === '#sample-trip') return appOverview || pagePath === '/';
+    var path = href.replace(/^https:\/\/herolabsportsmedicine\.com(?=\/)/, '');
+    if (kind === 'app-sample') return path === '/app/#sample-trip' || path === '/#sample-trip';
+    if (kind === 'app-overview') return path === '/app/';
+    return kind === 'summit-link' && (path === '/summit/' || path === '/summit/#signup');
+  }
+
   function click(event) {
     if (!active || !consented() || !permitted() || document.visibilityState === 'hidden') return;
     if (event.isTrusted === false || (event.type === 'auxclick' && event.button !== 1)) return;
@@ -578,6 +615,13 @@
     }
     var kind = target.getAttribute('data-analytics');
     var id = target.getAttribute('data-analytics-id');
+    if (has(marketingEvents, kind)) {
+      if (event.isTrusted === true && marketingPlacements.indexOf(id) !== -1 && approvedMarketingLink(target, kind)) {
+        send(kind + ':' + id, page[1], true);
+      }
+      return;
+    }
+    if (appOverview) return;
     if (!kind && !id) {
       id = linkedSignupPlacement(target);
       kind = 'newsletter-cta';
@@ -593,7 +637,7 @@
   function instrumentFilms() {
   document.querySelectorAll('video[data-analytics-video]').forEach(function (video) {
     var id = video.getAttribute('data-analytics-video');
-    if (!has(films, id)) return;
+    if (!has(films, id) || (id === 'app-reel') !== appOverview) return;
     var started = false;
 
     function filmEvent(milestone, label) {
@@ -619,20 +663,38 @@
     }
     // Capture old footage even if duration metadata is not available yet.
     var baselineSeconds = watchedSeconds(7200);
+    // The overview reel must be deliberately started after consent. Merely
+    // loading the tag during a playing video is not a new play.
+    var requested = false;
+    if (appOverview) {
+      if (video.id !== 'app-film' || video.hasAttribute('autoplay') || !video.hasAttribute('controls')) return;
+      var launch = document.querySelector('.study-film-launch[aria-controls="app-film"]');
+      var requestPlay = function (event) {
+        if (event.isTrusted !== true || !active || !consented() || !permitted() ||
+            document.visibilityState === 'hidden' || started) return;
+        if (event.type === 'keydown' && [' ', 'Enter', 'k', 'K'].indexOf(event.key) === -1) return;
+        requested = true;
+        baselineSeconds = watchedSeconds(7200);
+      };
+      if (launch) launch.addEventListener('click', requestPlay, true);
+      video.addEventListener('click', requestPlay);
+      video.addEventListener('keydown', requestPlay);
+    }
     function fractionWatched() {
       var duration = video.duration;
       if (!Number.isFinite(duration) || duration <= 0 || duration > 7200) return 0;
       return Math.max(0, watchedSeconds(duration) - baselineSeconds) / duration;
     }
 
-    video.addEventListener('playing', function () {
+    video.addEventListener('playing', function (event) {
       if (document.visibilityState === 'hidden') return;
+      if (appOverview && (!requested || event.isTrusted !== true || video.autoplay || !consented() || !permitted())) return;
       started = true;
       filmEvent('play', 'first play');
     });
     // Playback can already be active when the consented Google tag finishes loading.
     // The baseline above still excludes footage played before instrumentation.
-    if (!video.paused && !video.ended && video.readyState >= 2 && document.visibilityState !== 'hidden') {
+    if (!appOverview && !video.paused && !video.ended && video.readyState >= 2 && document.visibilityState !== 'hidden') {
       started = true;
       filmEvent('play', 'playback active');
     }

@@ -132,7 +132,7 @@ main, .footer { max-width: 1680px; margin-inline: auto; }
 .reel-file-link { display: block; padding: .75rem 1rem; color: #faf7ed; }
 .sample-section { align-items: center; border-top: 0; }
 .itinerary { min-width: 0; background: #fffdf7; border: 1px solid #d4cfc1; border-radius: .6rem; padding: clamp(1rem, 2.5vw, 2.5rem); }
-.day-picker { position: relative; margin: 0 0 1.6rem; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.day-picker { position: relative; min-width: 0; margin: 0 0 1.6rem; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
 .day-picker legend { padding: 0; margin-bottom: .65rem; font-size: .875rem; font-weight: 600; }
 .day-picker label { padding: .65rem .95rem; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; border: 1px solid #9baba3; border-radius: 2rem; font-size: .9rem; }
 .day-picker label:hover { border-color: var(--teal); }
@@ -155,6 +155,11 @@ main, .footer { max-width: 1680px; margin-inline: auto; }
 .plan-rows dt { color: var(--teal); font-weight: 650; font-size: .9rem; }
 .plan-rows > div + div { border-top: 1px solid #e6e1d6; }
 .plan-rows small { display: block; color: var(--muted); font-size: .85rem; }
+.sample-next { margin-top: 1rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
+.sample-next h3 { font: 400 clamp(1.75rem, 2.35vw, 2.4rem)/1.08 var(--serif); color: var(--teal); }
+.sample-next p { margin-top: .35rem; font-size: .95rem; color: var(--muted); }
+.sample-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem clamp(1rem, 2vw, 2rem); margin-top: .9rem; }
+.sample-web-link { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; font-weight: 600; }
 .sleep-section { align-items: center; }
 .sleep-example { max-width: 28rem; width: 100%; justify-self: center; }
 .sleep-example img { width: 100%; }
@@ -164,6 +169,8 @@ main, .footer { max-width: 1680px; margin-inline: auto; }
 .resource-links { display: flex; gap: 1.5rem; margin-top: .9rem; }
 .footer { padding-block: 1.65rem 2.5rem; color: var(--muted); font-size: .85rem; }
 .footer p + p { margin-top: .65rem; max-width: 93ch; }
+.footer .hero-analytics-preferences { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; margin-top: .5rem; color: var(--teal); }
+.footer .hero-analytics-preferences > :not([hidden]) { min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: .23em; }
 @media (min-width: 1680px) {
   .lock-section, .sample-section, .sleep-section, .resources { margin-inline: 5.5rem; }
   .footer { max-width: 1504px; margin-inline: auto; }
@@ -212,7 +219,8 @@ main, .footer { max-width: 1680px; margin-inline: auto; }
   .sample-section, .sleep-section, .resources { gap: 1.6rem; padding-block: 2.6rem; }
   .sample-intro h2, .sleep-copy h2 { margin-block: .65rem 1rem; }
   .day-picker { margin-bottom: 1rem; gap: .3rem; }
-  .day-picker label { flex: 1 1 0; min-width: 0; justify-content: center; text-align: center; font-size: .85rem; padding: .45rem .25rem; line-height: 1.25; }
+  .day-picker label { flex: 1 1 0; min-width: 0; justify-content: center; text-align: center; font-size: .85rem; padding: .45rem .25rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .sample-web-link { font-size: .94rem; }
   .resources { gap: 2.35rem; }
 }
 @media (max-width: 700px), (max-width: 850px) and (orientation: portrait) {
@@ -237,4 +245,14 @@ main, .footer { max-width: 1680px; margin-inline: auto; }
 @media (forced-colors: active) {
   .brand-mark { background: CanvasText; }
   .day-picker input:checked + label { outline: 2px solid SelectedItem; }
+}
+@media (max-width: 700px) {
+  .sample-section { scroll-margin-top: 0; padding-block: 1.5rem 2.6rem; gap: 1rem; }
+  .sample-intro h2 { margin-block: .45rem .6rem; font-size: clamp(2.1rem, 10vw, 2.75rem); }
+  .sample-intro > p:last-child { line-height: 1.45; }
+  .day-panel { padding-top: .9rem; }
+  .day-panel h3 { margin-block: .4rem .65rem; }
+  .day-place { letter-spacing: .1em; }
+  .sample-next { margin-top: .65rem; padding-top: .8rem; }
+  .sample-actions { margin-top: .7rem; }
 }

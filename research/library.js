@@ -11,7 +11,8 @@
 
   function normalize(value) {
     return value.toLowerCase().normalize('NFKD').replace(/\p{M}+/gu, '')
-      .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+      .replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+      .replace(/\b(?:d ?[1i]|division 1)\b/g, 'division i');
   }
 
   const entries = Array.from(document.querySelectorAll('#results article'), article => ({

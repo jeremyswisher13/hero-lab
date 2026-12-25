@@ -2,6 +2,7 @@
 from collections import Counter
 from functools import lru_cache
 from html.parser import HTMLParser
+import re
 from urllib.parse import urljoin, urlsplit, unquote
 from xml.etree import ElementTree
 
@@ -14,6 +15,8 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = Counter()
         self.links = set()
+        self.canonical = []
+        self.downloads = []
         self.headings = 0
         self.primary = 0
         self.labels = set()
@@ -28,6 +31,10 @@ class Page(HTMLParser):
             self.primary += 1
         if tag == 'label' and attrs.get('for'):
             self.labels.add(attrs['for'])
+        if tag == 'link' and attrs.get('rel') == 'canonical':
+            self.canonical.append(attrs.get('href'))
+        if tag == 'a' and 'download' in attrs:
+            self.downloads.append(attrs.get('href'))
         if tag == 'a' and attrs.get('href'):
             self.links.add(attrs['href'])
         for attribute in ('src', 'poster'):
@@ -50,15 +57,37 @@ def main():
     files = [*EXISTING, 'research/index.html', 'participate/index.html', *profiles]
     sitemap = ElementTree.parse(ROOT / 'sitemap.xml')
     urls = Counter(loc.text for loc in sitemap.findall('{*}url/{*}loc'))
+    lastmod = {entry.findtext('{*}loc'): entry.findtext('{*}lastmod') for entry in sitemap.findall('{*}url')}
+    main_site = set(files)
+    files += ['app/index.html', 'summit/index.html', 'privacy.html', 'app/support.html', 'app/privacy.html']
+    files += [page.name for page in ROOT.glob('hero-brief-????-??-??.html')]
     errors = []
     checked = 0
     for filename in files:
         current = BASE + '/' + filename.removesuffix('index.html')
         page = parse(ROOT / filename)
-        if urls[current] != 1:
+        if filename not in ('privacy.html', 'app/privacy.html', 'app/support.html') and urls[current] != 1:
             errors.append(f'{filename}: expected exactly one sitemap entry')
-        if page.headings != 1 or page.primary != 1:
+        if page.headings != 1 or (filename in main_site and page.primary != 1):
             errors.append(f'{filename}: expected one primary navigation and one h1')
+        if page.canonical != [current]:
+            errors.append(f'{filename}: expected one canonical link to {current}')
+        html = (ROOT / filename).read_text()
+        if filename in main_site and (html.count('href="/summit/"') < 2 or
+                                     'href="/summit/"' not in html.partition('<footer')[2]):
+            errors.append(f'{filename}: expected Summit in the main menu and footer')
+        for modified in re.findall(r'"dateModified":\s*"([0-9-]+)"', html):
+            if lastmod.get(current, '') < modified:
+                errors.append(f'{filename}: sitemap predates its recorded revision')
+        if filename == 'press.html':
+            assets = [(ROOT / href).read_bytes() for href in page.downloads]
+            if len(set(assets)) != len(assets):
+                errors.append('Press downloads must have distinct content')
+        if filename in ('app/index.html', 'index.html'):
+            actions = html.partition('class="sample-actions"')[2].partition('</div>')[0]
+            for action in ('app-store', 'app-web'):
+                if f'data-analytics="{action}"' not in actions:
+                    errors.append(f'{filename}: missing {action} action after the itinerary')
         for name, count in page.ids.items():
             if count > 1:
                 errors.append(f'{filename}: duplicate id {name}')
@@ -68,6 +97,8 @@ def main():
             url = urlsplit(urljoin(current, href))
             if url.netloc != urlsplit(BASE).netloc:
                 continue
+            if url.path == '/app/index.html':
+                errors.append(f'{filename}: link to /app/ instead of the index alias')
             target = ROOT / unquote(url.path).lstrip('/')
             if target.is_dir():
                 target /= 'index.html'

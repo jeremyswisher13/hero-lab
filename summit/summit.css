@@ -6,13 +6,6 @@
   font-display:swap
 }
 
-fieldset {
-  border:0;
-  margin:0;
-  padding:0;
-  min-inline-size:0
-}
-
 .visually-hidden {
   position:absolute;
   width:1px;
@@ -58,11 +51,11 @@ a {
   text-decoration:none
 }
 
-button,input {
+button,textarea {
   font:inherit
 }
 
-button,a,input {
+button,a,summary {
   -webkit-tap-highlight-color:transparent
 }
 
@@ -78,7 +71,7 @@ p,h1,h2,h3 {
   margin:0
 }
 
-a:focus-visible,button:focus-visible,input:focus-visible {
+:focus-visible {
   outline:3px solid #b97a00;
   outline-offset:5px
 }
@@ -165,10 +158,18 @@ a:focus-visible,button:focus-visible,input:focus-visible {
   min-height:44px;
   background:var(--ink);
   color:white;
-  padding:12px 18px;
+  padding:9px 18px;
   border-radius:3px;
   font-size:12px;
   font-weight:600
+}
+
+.header-cta small {
+  display:block;
+  margin-top:3px;
+  font-size:11px;
+  font-weight:500;
+  color:var(--aqua)
 }
 
 .header-cta:hover {
@@ -183,10 +184,9 @@ a:focus-visible,button:focus-visible,input:focus-visible {
 
 .hero-grid {
   display:grid;
-  grid-template-columns:1.3fr .9fr;
-  gap:8%;
-  padding-top:74px;
-  padding-bottom:64px;
+  grid-template-columns:1.1fr 1fr;
+  gap:7%;
+  padding-block:58px;
   align-items:center
 }
 
@@ -207,7 +207,7 @@ a:focus-visible,button:focus-visible,input:focus-visible {
 h1 {
   font-weight:650;
   letter-spacing:-.067em;
-  font-size:clamp(64px,6.7vw,100px);
+  font-size:clamp(52px,6.7vw,96px);
   line-height:.99;
   max-width:650px
 }
@@ -218,7 +218,7 @@ h1>span {
 }
 
 .hero h2 {
-  margin-top:29px;
+  margin-top:24px;
   font-size:clamp(24px,2.4vw,33px);
   line-height:1.2;
   font-weight:480;
@@ -261,6 +261,10 @@ h1>span {
   line-height:1.6
 }
 
+.button[hidden] {
+  display:none
+}
+
 .button {
   display:inline-flex;
   justify-content:center;
@@ -291,68 +295,47 @@ h1>span {
 }
 
 .hero-art {
-  align-self:stretch;
-  min-height:520px;
   position:relative;
-  overflow:hidden;
-  border-top:1px solid #54737b;
-  border-bottom:1px solid #54737b;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between
-}
-
-.art-topline,.art-bottomline {
-  position:relative;
-  z-index:2;
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  padding-block:17px;
-  color:#bed4d8;
-  font-size:9px;
-  font-weight:550;
-  letter-spacing:.14em
+  isolation:isolate;
+  min-width:0;
+  margin:0
 }
 
 .contours {
   position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
+  z-index:-1;
+  top:-13%;
+  left:-11%;
+  width:140%;
+  height:132%;
   color:#407880;
   opacity:.65
 }
 
-.art-year {
-  position:absolute;
-  inset:42px -3px 35px;
+.hero-art img {
+  width:100%;
+  height:auto;
+  aspect-ratio:1.1;
+  object-fit:cover;
+  object-position:center 58%
+}
+
+.hero-art figcaption {
   display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:flex-start;
-  pointer-events:none;
-  color:#a6e3e3;
-  font-size:clamp(160px,17.1vw,260px);
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:4px 16px;
+  padding:16px 0;
+  border-bottom:1px solid #54737b;
+  color:#d1e1e4;
+  background:var(--ink);
+  font-size:12px;
+  line-height:1.5
+}
+
+.hero-art strong {
   font-weight:650;
-  line-height:.79;
-  letter-spacing:-.09em;
-  opacity:.92
-}
-
-.art-year>span {
-  display:block
-}
-
-.art-year>span+span {
-  align-self:flex-end;
-  margin-top:22px
-}
-
-.year-dot {
-  font-size:.5em;
-  letter-spacing:-.1em;
-  color:#d6c798
+  color:var(--aqua)
 }
 
 .section-space {
@@ -367,7 +350,7 @@ h1>span {
   margin-bottom:49px
 }
 
-.section-intro h2,.audience h2 {
+.section-intro h2,.audience h2,.faq h2 {
   font-size:clamp(36px,4vw,52px);
   letter-spacing:-.05em;
   line-height:1.1;
@@ -442,7 +425,7 @@ h1>span {
   width:100%;
   margin-top:auto;
   padding-top:17px;
-  font-size:9px;
+  font-size:11px;
   letter-spacing:.13em;
   color:var(--teal);
   font-weight:600
@@ -455,12 +438,6 @@ h1>span {
   padding-bottom:20px
 }
 
-.program-note {
-  margin-top:30px;
-  font-size:11px;
-  color:var(--muted)
-}
-
 .audience {
   background:#eaf0ed;
   border-top:1px solid var(--line);
@@ -469,22 +446,14 @@ h1>span {
 
 .audience-grid {
   display:grid;
-  grid-template-columns:.9fr 1.1fr;
-  gap:100px;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
   align-items:start
-}
-
-.audience-intro>p:last-child {
-  margin-top:25px;
-  font-size:16px;
-  line-height:1.8;
-  color:var(--muted);
-  max-width:360px
 }
 
 .audience-list {
   list-style:none;
-  margin:0;
+  margin:32px 0 0;
   padding:0;
   border-top:1px solid #a8bcb9
 }
@@ -506,6 +475,134 @@ h1>span {
   color:var(--teal);
   flex:none;
   letter-spacing:.02em
+}
+
+.invite {
+  min-width:0;
+  align-self:center;
+  border-left:3px solid var(--teal);
+  padding:8px 0 8px 36px
+}
+
+.invite h3 {
+  font-size:28px;
+  font-weight:580;
+  letter-spacing:-.035em
+}
+
+.invite p,.questions p {
+  font-size:16px;
+  line-height:1.75;
+  color:var(--muted)
+}
+
+#invitation {
+  max-width:460px;
+  margin:16px 0 8px
+}
+
+.invite a,.questions a {
+  color:var(--teal);
+  text-decoration:underline;
+  text-underline-offset:3px
+}
+
+#summit-url {
+  font-size:14px;
+  line-height:1.6;
+  overflow-wrap:anywhere
+}
+
+.invite-actions {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px 20px;
+  margin-top:26px;
+  font-size:14px;
+  font-weight:600
+}
+
+.invite-actions .button {
+  min-height:46px;
+  padding-inline:18px;
+  color:white;
+  background:var(--ink)
+}
+
+.invite-actions .button:hover {
+  background:var(--teal)
+}
+
+#email-invitation {
+  padding-block:12px
+}
+
+#invite-status:not(:empty) {
+  margin-top:12px;
+  font-size:14px;
+  color:var(--ink)
+}
+
+#manual-invitation {
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  color:var(--ink);
+  line-height:1.5;
+  resize:vertical
+}
+
+.faq h2 {
+  max-width:420px
+}
+
+.questions {
+  border-top:1px solid #a8bcb9
+}
+
+.questions details {
+  border-bottom:1px solid #b9cac6
+}
+
+.questions summary {
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding-block:22px;
+  list-style:none;
+  font-size:17px;
+  font-weight:560;
+  line-height:1.45
+}
+
+.questions summary::-webkit-details-marker {
+  display:none
+}
+
+.questions summary:hover,.questions details[open] summary {
+  color:var(--teal)
+}
+
+.questions summary::after {
+  content:'';
+  width:8px;
+  height:8px;
+  flex:none;
+  margin:0 4px 4px 0;
+  border:solid var(--teal);
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg)
+}
+
+.questions details[open] summary::after {
+  transform:rotate(225deg)
+}
+
+.questions p {
+  padding:0 24px 22px 0
 }
 
 .updates {
@@ -547,35 +644,7 @@ h1>span {
   background:#173a44
 }
 
-.signup-label {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  color:var(--aqua);
-  font-size:10px;
-  font-weight:600;
-  letter-spacing:.13em;
-  line-height:1.6
-}
-
-.signup-label>span {
-  width:6px;
-  height:6px;
-  flex:none;
-  border-radius:50%;
-  background:var(--aqua)
-}
-
-.signup-panel h3 {
-  margin-top:20px;
-  font-size:27px;
-  font-weight:550;
-  letter-spacing:-.035em;
-  line-height:1.2
-}
-
 .signup-intro {
-  margin-top:13px;
   color:#c3d7db;
   font-size:14px;
   line-height:1.75
@@ -595,6 +664,7 @@ h1>span {
 }
 
 .signup-privacy {
+  max-width:410px;
   margin-top:23px;
   padding-top:20px;
   border-top:1px solid #46656e;
@@ -603,10 +673,34 @@ h1>span {
   line-height:1.75
 }
 
-.signup-privacy a {
+.signup-privacy a,.form-access a {
   color:var(--aqua);
   text-decoration:underline;
   text-underline-offset:3px
+}
+
+.form-open {
+  grid-template-columns:1fr minmax(0,1.5fr);
+  align-items:start
+}
+
+.form-access {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:8px 16px;
+  margin-bottom:16px;
+  color:#c3d7db;
+  font-size:14px;
+  line-height:1.5
+}
+
+#summit-frame {
+  display:block;
+  border:0;
+  width:100%;
+  height:800px;
+  background:var(--paper)
 }
 
 .footer-inner {
@@ -638,28 +732,15 @@ h1>span {
   text-underline-offset:4px
 }
 
-@media(min-width:1600px) {
-  .hero-grid {
-    gap:100px
-  }
-  .hero-art {
-    min-height:570px
-  }
-}
-
 @media(max-width:1100px) {
   .wrap {
     width:calc(100% - 64px)
   }
   .hero-grid {
-    gap:42px;
-    grid-template-columns:1.2fr .8fr
+    gap:42px
   }
-  .hero-art {
-    min-height:500px
-  }
-  .art-year {
-    font-size:20vw
+  .hero-art img {
+    aspect-ratio:.84
   }
   .hero h2 {
     font-size:26px
@@ -677,7 +758,10 @@ h1>span {
     gap:45px
   }
   .audience-grid {
-    gap:65px
+    gap:42px
+  }
+  .invite {
+    padding-left:24px
   }
   .section-intro {
     gap:45px
@@ -690,6 +774,18 @@ h1>span {
   }
   .workshop-item {
     padding-inline:18px
+  }
+}
+
+@media(max-width:940px) {
+  .form-open {
+    grid-template-columns:100%
+  }
+  .form-open .updates-description,.form-open .signup-privacy {
+    max-width:620px
+  }
+  #summit-frame {
+    height:870px
   }
 }
 
@@ -706,7 +802,7 @@ h1>span {
     display:none
   }
   .header-cta {
-    font-size:10px;
+    font-size:12px;
     gap:14px;
     padding-inline:13px;
     min-height:42px
@@ -733,7 +829,7 @@ h1>span {
     margin-bottom:22px
   }
   h1 {
-    font-size:clamp(52px,12vw,86px);
+    font-size:clamp(42px,13.8vw,86px);
     max-width:560px
   }
   .hero h2 {
@@ -750,39 +846,13 @@ h1>span {
     width:100%;
     gap:16px
   }
-  .hero-art {
-    min-height:0;
-    height:165px;
-    border-bottom:0;
-    border-top:1px solid #41606a
+  .hero-art img {
+    aspect-ratio:1.5;
+    object-position:center 60%
   }
-  .art-topline {
-    padding-top:16px;
-    font-size:8px
-  }
-  .art-bottomline {
-    display:none
-  }
-  .art-year {
-    inset:40px 0 0;
-    flex-direction:row;
-    align-items:center;
-    justify-content:flex-end;
-    font-size:122px;
-    letter-spacing:-.075em;
-    gap:0;
-    opacity:.6
-  }
-  .art-year>span+span {
-    align-self:center;
-    margin-top:0
-  }
-  .contours {
-    inset:-30px 0 auto;
-    width:100%;
-    height:290px;
-    opacity:.6;
-    transform:rotate(-7deg)
+  .hero-art figcaption {
+    font-size:11px;
+    padding:12px 0
   }
   .section-space {
     padding-block:59px
@@ -796,7 +866,7 @@ h1>span {
     font-size:9px;
     margin-bottom:14px
   }
-  .section-intro h2,.audience h2 {
+  .section-intro h2,.audience h2,.faq h2 {
     font-size:37px
   }
   .section-intro>p {
@@ -816,9 +886,6 @@ h1>span {
     margin-top:20px;
     font-size:28px
   }
-  .experience-item h3 br {
-    display:none
-  }
   .experience-item>p {
     max-width:560px;
     font-size:14px;
@@ -827,7 +894,7 @@ h1>span {
   }
   .item-label {
     padding-top:13px;
-    font-size:9px
+    font-size:10px
   }
   .workshop-item {
     padding:23px 20px
@@ -836,18 +903,23 @@ h1>span {
     width:25px;
     height:25px
   }
-  .program-note {
-    font-size:10px;
-    line-height:1.7
-  }
   .audience-grid {
     grid-template-columns:1fr;
     gap:32px
   }
-  .audience-intro>p:last-child {
-    max-width:480px;
-    font-size:14px;
-    margin-top:20px
+  .audience-list {
+    margin-top:24px
+  }
+  .invite {
+    padding:0;
+    border:0
+  }
+  .invite p,.questions p {
+    font-size:15px
+  }
+  .questions summary {
+    font-size:16px;
+    padding-block:18px
   }
   .audience-list li {
     font-size:15px;
@@ -900,18 +972,21 @@ h1>span {
   .signup-panel {
     padding:23px
   }
-  .signup-panel h3 {
-    font-size:25px
-  }
   .signup-button {
-    gap:20px;
-    padding-inline:18px
+    gap:10px;
+    padding-inline:14px
   }
   .experience-item h3 {
     font-size:27px
   }
-  .art-year {
-    font-size:117px
+  .updates .form-open {
+    width:100%
+  }
+  .form-open .updates-copy,.form-access {
+    padding-inline:20px
+  }
+  #summit-frame {
+    height:990px
   }
   .updates h2 {
     font-size:35px
@@ -976,6 +1051,8 @@ h1>span {
     gap:10px
   }
   .header-cta {
+    font-size:11px;
+    padding-inline:9px;
     max-width:150px
   }
   .brand {
@@ -984,8 +1061,5 @@ h1>span {
   .brand img {
     width:26px;
     height:26px
-  }
-  .art-year {
-    font-size:106px
   }
 }

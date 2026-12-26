@@ -31,14 +31,18 @@
     '/hero-brief-2026-10-13.html': ['hero-brief-2026-10', 'The HERO Brief October 2026'],
     '/hero-brief-2026-11-10.html': ['hero-brief-2026-11', 'The HERO Brief November 2026'],
     '/hero-brief-2026-12-08.html': ['hero-brief-2026-12', 'The HERO Brief December 2026'],
+    '/resources/': ['resources', 'HERO Lab free checklists'],
     '/app/': ['app', 'HERO app overview'],
     '/summit/': ['summit', 'HERO Summit 2028']
   };
+  pages['/resources/index.html'] = pages['/resources/'];
   pages['/app/index.html'] = pages['/app/'];
   pages['/summit/index.html'] = pages['/summit/'];
   // These public pages report just a canonical page view. Keep the list
   // explicit so participant pages and new routes stay excluded by default.
   var viewPages = {
+    '/learn/recovery-scores/': ['recovery-scores', 'Understanding recovery scores'],
+    '/learn/wearable-sleep-tracking/': ['sleep-trackers', 'Comparing wearable sleep trackers'],
     '/research/': ['research-library', 'HERO Lab research library'],
     '/team/jeremy-swisher/': ['team-jeremy-swisher', 'Jeremy Swisher | HERO Lab'],
     '/team/joshua-goldman/': ['team-joshua-goldman', 'Joshua Goldman | HERO Lab'],
@@ -88,6 +92,7 @@
     'travel_nav', 'travel_inline', 'travel_footer',
     'archive_nav', 'archive_body', 'archive_footer',
     'issue_nav', 'issue_body', 'issue_footer',
+    'resources_body', 'sleep_trackers_body', 'recovery_scores_body',
     'sleep_extension_nav', 'sleep_extension_inline', 'sleep_extension_footer',
     'athlete_travel_nav', 'athlete_travel_inline', 'athlete_travel_footer',
     'collegiate_sleep_nav', 'collegiate_sleep_inline', 'collegiate_sleep_footer'
@@ -410,7 +415,7 @@
   panel.className = 'hero-analytics-panel';
   panel.setAttribute('aria-labelledby', 'hero-analytics-title');
   panel.innerHTML = '<h2 id="hero-analytics-title">Optional website analytics</h2>' +
-    '<p>With your permission, HERO Lab uses Google Analytics cookies to count visits, referrals, video plays, newsletter signup requests and clicks on app and Summit links.</p>' +
+    '<p>With your permission, HERO Lab uses Google Analytics cookies to count visits, referrals, video plays, resource download clicks, newsletter signup requests and clicks on app and Summit links.</p>' +
     (viewOnly ? '<p>On this page we count visits and referrals only. Library searches and filters stay out of analytics.</p>' : '') +
     (appOverview ? '<p>This choice covers the public website. It does not enable tracking inside the app.</p>' : '') +
     '<p id="hero-analytics-status"></p><div class="hero-analytics-actions"><button type="button" id="hero-analytics-allow">Allow analytics</button>' +
@@ -522,6 +527,9 @@
       } else if (parts[0] === 'summit-interest') {
         name = 'hero_summit_form_click';
         params.action_id = parts[1];
+      } else if (parts[0] === 'resource-download') {
+        name = 'hero_resource_download';
+        params.action_id = parts[1];
       } else if (has(marketingEvents, parts[0])) {
         name = marketingEvents[parts[0]];
         params.action_id = parts[1];
@@ -591,7 +599,8 @@
     var href = target.getAttribute('href');
     if (!href || href.length > 256 || /\s/.test(href)) return false;
     if (kind === 'app-store') {
-      return /^https:\/\/apps\.apple\.com\/us\/app\/hero-recovery-performance\/id6826496101(?:\?pt=\d+&ct=hero_(?:web|brief|qr|social)&mt=8)?$/.test(href);
+      return /^https:\/\/apps\.apple\.com\/app\/apple-store\/id6826496101\?pt=129108088&ct=hero_(?:web|brief|qr|social)&mt=8$/.test(href) ||
+        /^https:\/\/apps\.apple\.com\/us\/app\/hero-recovery-performance\/id6826496101(?:\?pt=\d+&ct=hero_(?:web|brief|qr|social)&mt=8)?$/.test(href);
     }
     if (kind === 'app-web') return href === 'https://app.herolabsportsmedicine.com/';
     if (kind === 'app-sample' && href === '#sample-trip') return appOverview || pagePath === '/';
@@ -610,11 +619,19 @@
     if (!target || !/^(A|BUTTON)$/.test(target.tagName) || target.disabled) return;
     if (page[0] === 'summit' && target.tagName === 'A' && target.getAttribute('href') === summitInterestForm) {
       var placement = target.getAttribute('data-summit-interest');
-      if (placement === 'header' || placement === 'hero' || placement === 'footer') send('summit-interest:' + placement, page[1], true);
+      if (placement === 'header' || placement === 'hero' || placement === 'footer' || placement === 'fallback') send('summit-interest:' + placement, page[1], true);
       return;
     }
     var kind = target.getAttribute('data-analytics');
     var id = target.getAttribute('data-analytics-id');
+    if (kind === 'resource-download') {
+      var guides = ['travel-checklist', 'wearable-guide', 'team-checklist', 'sleep-playbook'];
+      if (page[0] === 'resources' && event.isTrusted === true && guides.indexOf(id) !== -1 &&
+          target.tagName === 'A' && target.getAttribute('href') === '/resources/files/' + id + '.pdf') {
+        send('resource-download:' + id, page[1], true);
+      }
+      return;
+    }
     if (has(marketingEvents, kind)) {
       if (event.isTrusted === true && marketingPlacements.indexOf(id) !== -1 && approvedMarketingLink(target, kind)) {
         send(kind + ':' + id, page[1], true);

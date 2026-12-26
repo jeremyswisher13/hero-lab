@@ -1376,6 +1376,7 @@ test('internal placements remain independent of source evidence, session storage
     'cwi_nav', 'cwi_inline', 'cwi_footer', 'concussion_nav', 'concussion_inline', 'concussion_footer',
     'travel_nav', 'travel_inline', 'travel_footer', 'archive_nav', 'archive_body', 'archive_footer',
     'issue_nav', 'issue_body', 'issue_footer',
+    'resources_body', 'sleep_trackers_body', 'recovery_scores_body',
     'sleep_extension_nav', 'sleep_extension_inline', 'sleep_extension_footer',
     'athlete_travel_nav', 'athlete_travel_inline', 'athlete_travel_footer',
     'collegiate_sleep_nav', 'collegiate_sleep_inline', 'collegiate_sleep_footer'];
@@ -1826,12 +1827,33 @@ test('actual app overview links count only consented placements and never encode
   }
   const view = pageviews(f)[0][2];
   assert.deepEqual(customEvents(f), [
-    ['hero_app_web_click', 'header'], ['hero_app_store_click', 'hero'], ['hero_app_web_click', 'hero'],
+    ['hero_app_web_click', 'header'], ['hero_app_sample_click', 'hero'], ['hero_app_store_click', 'hero'], ['hero_app_web_click', 'hero'],
     ['hero_app_sample_click', 'body'], ['hero_app_store_click', 'sample'], ['hero_app_web_click', 'sample']
   ].map(([name, action_id]) => ['event', name, {...view, action_id}]));
   const before = f.calls();
   content.querySelectorAll('button').forEach(button => button.click());
   assert.deepEqual(f.calls(), before);
+});
+
+test('resource clicks require a matching public PDF and a trusted click on the shelf', () => {
+  const kind = 'resource-download';
+  for (const pathname of ['/resources/', '/resources/index.html', '/']) {
+    const f = accept(boot({location: {pathname}}));
+    const view = pageviews(f)[0][2];
+    const expected = [];
+    for (const id of ['travel-checklist', 'wearable-guide', 'team-checklist', 'sleep-playbook']) {
+      const href = '/resources/files/' + id + '.pdf';
+      clickLink(f, href + '?private-token', {kind, id});
+      clickLink(f, href, {kind, id, isTrusted: false});
+      clickLink(f, href, {kind, id: 'private-token'});
+      assert.deepEqual(customEvents(f), expected);
+      clickLink(f, href, {kind, id});
+      clickLink(f, href, {kind, id});
+      if (pathname !== '/') expected.push(['event', 'hero_resource_download', {...view, action_id: id}]);
+      assert.deepEqual(customEvents(f), expected);
+    }
+    assert.doesNotMatch(JSON.stringify(f.calls()), /private-token|\.pdf/);
+  }
 });
 
 test('public link events are fixed, deduplicated by placement and separate from Summit form clicks', () => {
@@ -1941,7 +1963,7 @@ test('the three Summit form links describe the new tab and each emit one consent
   content.innerHTML = html.match(/<body>([\s\S]*)<\/body>/)[1];
   f.document.body.append(content);
   const links = content.querySelectorAll('a[data-summit-interest]');
-  const placements = ['header', 'hero', 'footer'];
+  const placements = ['header', 'hero', 'footer', 'fallback'];
   assert.deepEqual(links.map(link => link.getAttribute('data-summit-interest')), placements);
   assert.equal(links[0], content.querySelector('header a.header-cta'));
   assert.match(links[0].textContent, /^Join the interest list/);
@@ -2009,6 +2031,8 @@ test('Summit clicks wait for consent and tag readiness and stop after withdrawal
 });
 
 const VIEW_ONLY_PAGES = [
+  ['/learn/recovery-scores/', 'recovery-scores', 'Understanding recovery scores'],
+  ['/learn/wearable-sleep-tracking/', 'sleep-trackers', 'Comparing wearable sleep trackers'],
   ['/research/', 'research-library', 'HERO Lab research library'],
   ...[
     ['brian-donohoe', 'Brian Donohoe'], ['calvin-duffaut', 'Calvin Duffaut'],

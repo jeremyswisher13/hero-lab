@@ -295,5 +295,32 @@
     "width": 1200,
     "height": 630,
     "type": "image/png"
+  },
+  {
+    "path": "learn/wearable-sleep-tracking/index.html",
+    "title": "WHOOP vs Apple Watch vs Oura for Sleep Tracking",
+    "image": "images/social/wearable-sleep-tracking-20261225.png",
+    "alt": "HERO Lab sleep tracking comparison for WHOOP, Apple Watch and Oura. A crescent moon appears on a watch face.",
+    "width": 1200,
+    "height": 630,
+    "type": "image/png"
+  },
+  {
+    "path": "learn/recovery-scores/index.html",
+    "title": "What Wearable Recovery Scores Can and Cannot Tell You",
+    "image": "images/social/recovery-scores-20261225.png",
+    "alt": "HERO Lab guide to recovery scores. A pulse line crosses a dial beside the words “What recovery scores tell you.”",
+    "width": 1200,
+    "height": 630,
+    "type": "image/png"
+  },
+  {
+    "path": "resources/index.html",
+    "title": "Travel, Sleep and Recovery Checklists | HERO Lab",
+    "image": "images/social/resources-20261225.png",
+    "alt": "HERO Lab’s four printable travel, sleep and recovery checklists, illustrated with a clipboard and a paper plane.",
+    "width": 1200,
+    "height": 630,
+    "type": "image/png"
   }
 ]

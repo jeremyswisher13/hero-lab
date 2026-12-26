@@ -18,11 +18,13 @@ FIXED = set(PLACEMENTS) - {'newsletter-archive.html'} | {
     'concussion-amssm-2026.html', 'mgt-amssm-2026.html', 'cwi-amssm-2025.html'
 }
 EXISTING = sorted(FIXED | {'newsletter.html', 'newsletter-archive.html'})
+NEW_GUIDES = ['learn/wearable-sleep-tracking/index.html', 'learn/recovery-scores/index.html', 'resources/index.html']
 FOOTER = """<footer class="lab-footer">
   <div><a class="lab-brand" href="/"><img width="30" height="30" src="/images/herolab-icon.png" alt="">HERO Lab</a>
     <p>Sports medicine research at UCLA and UCSF</p></div>
   <nav aria-label="Footer">
     <a href="/research/">Research library</a>
+    <a href="/resources/">Free checklists</a>
     <a href="/#team">Investigators</a>
     <a href="/participate/">Participate in research</a>
     <a href="/summit/">HERO Summit 2028</a>
@@ -55,7 +57,8 @@ def navigation(path):
                       ('Conference archive', home+'#conferences')]),
         ('Evidence', [('All evidence guides', home+'#evidence'), ('Magnesium & sleep', '/magnesium.html'),
                       ('Cold water immersion', '/cold-water-immersion.html'), ('Concussion recovery', '/concussion.html'),
-                      ('Sleep & wearables', '/wearables.html'), ('Athlete travel', '/travel-circadian.html')]),
+                      ('Sleep & wearables', '/wearables.html'), ('Athlete travel', '/travel-circadian.html'),
+                      ('Free checklists', '/resources/')]),
         ('Our Team', [('Investigators', home+'#team'), ('Research volunteers', '/volunteers/'),
                       ('Volunteer with the lab', home+'#contact-research-team')]),
         ('HERO App', [('App overview', '/app/'), ('Try a sample trip', '#sample-trip' if not home else '/app/#sample-trip'),

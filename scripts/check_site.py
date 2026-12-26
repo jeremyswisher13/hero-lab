@@ -7,7 +7,7 @@ from urllib.parse import urljoin, urlsplit, unquote
 from xml.etree import ElementTree
 
 from build_profiles import BASE, PROFILES
-from site_layout import ROOT, EXISTING
+from site_layout import ROOT, EXISTING, NEW_GUIDES
 
 
 class Page(HTMLParser):
@@ -54,7 +54,7 @@ def parse(path):
 
 def main():
     profiles = [f'team/{person.slug}/index.html' for person in PROFILES]
-    files = [*EXISTING, 'research/index.html', 'participate/index.html', *profiles]
+    files = [*EXISTING, *NEW_GUIDES, 'research/index.html', 'participate/index.html', *profiles]
     sitemap = ElementTree.parse(ROOT / 'sitemap.xml')
     urls = Counter(loc.text for loc in sitemap.findall('{*}url/{*}loc'))
     lastmod = {entry.findtext('{*}loc'): entry.findtext('{*}lastmod') for entry in sitemap.findall('{*}url')}

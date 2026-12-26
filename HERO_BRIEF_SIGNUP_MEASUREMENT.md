@@ -262,6 +262,17 @@ Raw received messages and confirmation evidence remain in private local
 records; no test addresses, subscriber identifiers, or confirmation tokens
 belong in this repository.
 
+## Guides, resources and app campaigns
+
+The two /learn/ articles count consented page views only. The subscription
+links on these articles and /resources/ pass fixed landing placements
+`sleep_trackers_body`, `recovery_scores_body` or `resources_body`.
+On /resources/ each `hero_resource_download` counts one click per PDF per
+consenting visit. The four action_id values match the PDF file stems.
+Never equate clicks with saves. For App Store acquisition use Apple's
+campaign reports for hero_web, hero_qr, hero_brief and hero_social.
+Keep campaign URLs and Apple data out of GA4 events.
+
 ## Reporting limits
 
 For the weekly Summit check, use the same complete dates in the GA4 property's
@@ -269,7 +280,8 @@ reporting time zone and in the private interest-form responses. Filter GA4 to
 the exact page path `/summit/`. Report `page_view` and
 `hero_summit_form_click` event counts separately. The existing `action_id`
 dimension identifies the link in the header (`header`), the introduction
-(`hero`), or the signup section (`footer`). All three open the same form.
+(`hero`), the signup section (`footer`), or the direct link (`fallback`). All
+four lead to the same form.
 Each link can count once per consenting page visit. Count first-time,
 consenting interest-list contacts by submission date, deduplicating across
 prior responses and excluding known tests. Report

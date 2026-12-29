@@ -26,7 +26,6 @@
   joins.forEach(link => {
     link.addEventListener('click', openForm);
     link.setAttribute('aria-controls', panel.id);
-    link.querySelector('[aria-hidden]').textContent = '↓';
   });
   hints.forEach(hint => { hint.textContent = 'This loads a Google Form on this page.'; });
 

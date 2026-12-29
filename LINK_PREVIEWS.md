@@ -4,7 +4,8 @@ The public pages in `scripts/link-previews.json` use static Open Graph and Twitt
 metadata, short page-specific titles and versioned preview images. Each PNG is
 1200 by 630 pixels. Apple touch icons provide a fallback.
 
-The Summit card names HERO Summit and Los Angeles. January 2028 is planned.
+The Summit card uses the HERO Summit logo and the lab bolt over a ridge. Keep
+Los Angeles and 2028 apart on the card. January 2028 is planned.
 Keep the timing qualified and point readers to the interest list until the
 organizers confirm dates and registration.
 
@@ -30,7 +31,8 @@ size and confirm the date and subject are legible.
 
 ## Edit and render
 
-Edit the native SVGs in `images/social/source/`. The Summit lettering uses Inter.
+Edit the native SVGs in `images/social/source/`. The Summit lettering uses
+Fraunces and Inter.
 The issue cards use Inter and Instrument Serif from the site. Convert the
 lettering to paths and keep the SVG title, description and path labels in sync.
 The renderer uses no system fonts. Use a new dated PNG filename when revising

@@ -14,6 +14,7 @@ BUNDLES = {
     "home-bundle.css": ("index.html", [
         "fonts.css", "styles.css", "refresh.css", "premium.css",
         "study-film.css", "analytics-consent.css", "newsletter.css", "app-feature.css",
+        "summit-feature.css",
     ]),
     "study-bundle.css": ("magnesium-formulation-study.html", [
         "fonts.css", "styles.css", "refresh.css", "study-experience.css",

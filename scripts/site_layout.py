@@ -64,18 +64,23 @@ def navigation(path):
         ('HERO App', [('App overview', '/app/'), ('Try a sample trip', '#sample-trip' if not home else '/app/#sample-trip'),
                       ('Watch the app reel', '/app/#app-reel')]),
         ('HERO Brief', [('Subscribe for free', signup+'#subscribe'), ('Past issues', '/newsletter-archive.html')]),
-        ('Collaborate', [('All opportunities', home+'#contact'), ('HERO Summit 2028', '/summit/'), ('Research inquiries', home+'#contact-researchers'),
+        ('HERO Summit', '/summit/'),
+        ('Collaborate', [('All opportunities', home+'#contact'), ('Research inquiries', home+'#contact-researchers'),
                          ('Industry partnerships', home+'#contact-partners'), ('Volunteer opportunities', home+'#contact-research-team'),
                          ('Press & media', '/press.html')]),
     ]
     sections = []
     current = '/' + path.removesuffix('index.html')
     for title, entries in menus:
+        if isinstance(entries, str):
+            extra = ' data-analytics="summit-link" data-analytics-id="nav"' if path in EXISTING else ''
+            sections.append(f'      <a class="lab-link" href="{entries}"{extra}>{title}</a>')
+            continue
         links = []
         for label, url in entries:
             extra = tracking if url == signup+'#subscribe' else ''
             if path in EXISTING:
-                action = {'/summit/': 'summit-link', '/app/': 'app-overview',
+                action = {'/app/': 'app-overview',
                           '#sample-trip': 'app-sample', '/app/#sample-trip': 'app-sample'}.get(url)
                 if action:
                     extra += f' data-analytics="{action}" data-analytics-id="nav"'

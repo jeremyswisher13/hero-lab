@@ -10,6 +10,9 @@ Preview locally with `python3 scripts/preview.py` and open
   The lab uses static HTML so visitors can follow these links even without scripts.
 - Edit the sample trip in `app/index.html`. The build copies its itinerary to the
   homepage. Home styling lives in `app-feature.css`.
+- Edit the homepage's HERO Summit card in `index.html` and `summit-feature.css`.
+  Its artwork matches `/summit/`. The ridge may cover the blue edge of the lab
+  logo, never the white ring. Keep Los Angeles and 2028 apart in the copy.
 - Edit the investigator directory on the homepage and profile information in
   `scripts/build_profiles.py`. The profile builder reuses the directory
   portraits and checks that each image exists. Only list studies and papers with documented investigator credit.

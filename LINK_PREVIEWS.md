@@ -31,8 +31,8 @@ size and confirm the date and subject are legible.
 
 ## Edit and render
 
-Edit the native SVGs in `images/social/source/`. The Summit lettering uses
-Fraunces and Inter.
+Edit the native SVGs in `images/social/source/`. The Summit lettering
+uses Inter.
 The issue cards use Inter and Instrument Serif from the site. Convert the
 lettering to paths and keep the SVG title, description and path labels in sync.
 The renderer uses no system fonts. Use a new dated PNG filename when revising

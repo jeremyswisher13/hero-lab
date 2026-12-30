@@ -12,6 +12,13 @@
         event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (panel.hidden) {
+      let loads = 0;
+      // Google's thank-you message loads at the top of the frame, far above the Submit button.
+      frame.addEventListener('load', () => {
+        if (++loads !== 2) return;
+        document.getElementById('signup').classList.add('form-sent');
+        panel.scrollIntoView({block: 'start'});
+      });
       frame.src = frame.dataset.src;
       document.getElementById('signup-prompt').hidden = true;
       document.getElementById('signup').classList.add('form-open');

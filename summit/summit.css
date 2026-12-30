@@ -581,7 +581,7 @@ h2 {
   display:block;
   border:0;
   width:100%;
-  height:800px;
+  height:1180px;
   background:var(--paper)
 }
 
@@ -666,7 +666,7 @@ h2 {
     max-width:620px
   }
   #summit-frame {
-    height:870px
+    height:1270px
   }
 }
 
@@ -811,8 +811,12 @@ h2 {
 
 @media(max-width:420px) {
   #summit-frame {
-    height:990px
+    height:1400px
   }
+}
+
+.form-sent #summit-frame {
+  height:640px
 }
 
 @media(prefers-reduced-motion:reduce) {

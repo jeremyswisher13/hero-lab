@@ -82,6 +82,21 @@ test('each join link opens and focuses the existing form once, preserving respon
   }
 });
 
+test('the thank-you message comes back into view once, after the form is sent', () => {
+  const {ids, actions} = boot();
+  const sent = [];
+  ids.signup.classList = {add(name) { sent.push(name); }};
+  actions.hero.click({button: 0, preventDefault() {}});
+  const panel = ids['interest-form'];
+  assert.deepEqual(sent, ['form-open']);
+  for (const [load, moved] of [[1, false], [2, true], [3, false]]) {
+    panel.scrolled = false;
+    ids['summit-frame'].load();
+    assert.equal(panel.scrolled, moved, 'load ' + load);
+  }
+  assert.deepEqual(sent, ['form-open', 'form-sent']);
+});
+
 test('copy, native sharing and the email link use the same invitation and public URL', async () => {
   const email = new URL(html.match(/id="email-invitation" href="([^"]+)"/)[1].replace('&amp;', '&'));
   assert.equal(email.protocol, 'mailto:');
